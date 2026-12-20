@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.31.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/) | 2026-12-21 | `archive/` の WARC を WARC Profile 1.9.0 に上げる。`WARC-Block-Digest`・`WARC-Payload-Digest` と索引の `digest` は `sha256:` と小文字の 16 進 64 字 |
 | [1.30.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/) | 2026-11-28 | 時点 `after-behaviors` を `after-capture-scripts` に改め（`snapshots`・`screenshots`・storage と accessibility tree の file）、語 capture scripts を定義し、archive/ の WARC を WARC Profile 1.8.0 に上げる。1.29.0 と後方互換ではない |
 | [1.29.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/) | 2026-11-28 | 取り込みを求めた側が「この URL は `robots.txt` が断っていたが、例外で外した」と申告したとき、その申告を任意の member `robotsOverride` に記録する。producer は `robots.txt` を読まず、申告を確かめない（WARC Profile は 1.7.0 のまま） |
 | [1.28.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/) | 2026-11-28 | `archive/` の WARC を WARC Profile 1.7.0 に上げる。`request`・`response` レコードの HTTP の長さはレコードの持つ payload を言い、`Transfer-Encoding` を持たない。得られなかった要求の本文は `WARC-Truncated: unspecified` が言い、`completeness` には載らない |
@@ -73,6 +74,19 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 合うこと、ja の冒頭の版が置き場の版と合うこと。
 
 ---
+
+## 1.31.0
+
+`archive/` の WARC を BrowserHive WARC Profile 1.9.0 に上げた（CAPTURE-367）。1.9.0 は `WARC-Block-Digest` と
+`WARC-Payload-Digest` の値を、`sha256:` に小文字の 16 進数字 64 字を続けた形に決めた版。1.8.0 までの BrowserHive は
+埋めない base32（52 字）で書いており、warcio（1.8.2 の `check`）と jwarc（0.37.0 の `validate`）がどのレコードでも
+不合格にしていた。
+
+- **archive/ の WARC:** BrowserHive WARC Profile 1.9.0 に上げた
+- **索引の `digest`:** 各行の `digest` は `WARC-Payload-Digest` を写すので、同じ 16 進の形になる。この仕様は索引の
+  `digest` の書き方を別に決めていない
+- **互換:** 1.30.0 と後方互換ではない。1.30.0 までのパッケージの WARC と索引は埋めない base32 のまま。読み手は
+  `conformsTo` の版か、値の長さ（16 進は 64 字、base32 は 52 字）で読み分ける。ほかの決まりは 1.30.0 と同じ
 
 ## 1.30.0
 
