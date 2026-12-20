@@ -85,7 +85,9 @@ CI（`.github/workflows/build.yml`）は公開の経路に居らず、`main` へ
 - 最新の版（`latest/`）の節が、原稿に id を持つこと
 - 例の WARC レコードの `Content-Length` が、本文のバイト数と合うこと
 - 日本語訳の冒頭の版が、置き場の版と合うこと
-- 著者が書いたリンクが 200 を返すこと
+- 著者が書いたリンクが 200 を返すこと。姉妹の仕様（[browserhive-warc-spec](https://github.com/uraitakahito/browserhive-warc-spec) など）の
+  新しい版を指す版は、指す先の PR が merge・公開されるまで linkcheck が赤になる（揺れではない）。PR は先に出してよいが、
+  merge は、指す先の公開の後に linkcheck を流し直して緑にしてから
 
 公開が CI を通らないので、壊れた原稿の merge を止められるのはこの検査だけ —— だから赤は merge を止める。同梱した ReSpec が上流から
 離れていないかは、`.github/workflows/respec-drift.yml` が週に 1 回見る。
