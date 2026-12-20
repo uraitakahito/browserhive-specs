@@ -176,6 +176,17 @@ jobs:
           #   200            通す
           #   429 / 5xx / 0  間を置いて再試行。最後まで駄目なら落とす
           #   その他 4xx     即座に落とす (本物の切れ)
+          #
+          # 姉妹の仕様 (同じ owner の github.io にある、ほかの repo。browserhive-warc-spec
+          # など) の新しい版を指す版は、指す先が merge されて Pages に出るまで 404 になる。
+          # 2026-12-20 に、warc-spec 1.9.0 を指す PR の linkcheck が warc-spec の merge の
+          # 4 分半前に走って落ち、流し直すと通ったので揺れと見られた (CAPTURE-572)。
+          # 404 は正しかったので、待たずに落とす。代わりに、揺れでないと分かる文にする。
+          # (待たない訳: 今回の型は数分待っても緑にならず、Pages の 404 は CDN が cache
+          # するので、待つ長さの根拠も取れない)
+          OWNER=${GITHUB_REPOSITORY%%/*}
+          SIBLING="^https://${OWNER}\.github\.io/[^/]+/"
+
           check() {
             local url=$1 code
             for attempt in 1 2 3; do
@@ -185,6 +196,15 @@ jobs:
               case "$code" in
                 200) echo "  200 $url"; return 0 ;;
                 429|5??|000) sleep $((attempt * 10)) ;;
+                404)
+                  if echo "$url" | grep -qE "$SIBLING"; then
+                    local repo=${url#https://*/}
+                    repo=${repo%%/*}
+                    echo "::error::$url -> 404。指す先 ${repo} にこの版が無い。版の書き違いか、${repo} の PR がまだ merge・公開されていない。揺れではないので、そのまま流し直さない: 版を確かめるか、${repo} の公開を待ってから流し直す"
+                  else
+                    echo "::error::$url -> 404"
+                  fi
+                  return 1 ;;
                 *) echo "::error::$url -> $code"; return 1 ;;
               esac
             done
@@ -201,7 +221,6 @@ jobs:
           # だった。公開先の github.io も、初回 deploy までは必ず 404 になる。
           #
           # 落としたいのは本文中の引用が死んでいる場合なので、そこだけ見る。
-          OWNER=${GITHUB_REPOSITORY%%/*}
           SKIP="^https://(github\.com/${GITHUB_REPOSITORY}|${OWNER}\.github\.io/${GITHUB_REPOSITORY#*/})"
 
           FAIL=0
@@ -210,8 +229,10 @@ jobs:
           DOCS=$(find built -name '*.html' | sort)
           test -n "$DOCS" || { echo "::error::検査対象の HTML が無い"; exit 1; }
           echo "対象: $(echo "$DOCS" | wc -l) 文書"
+          # 錨 (#...) は落としてから重ねを除く。curl は錨を送らないので、錨ごとに
+          # 同じページを引くだけになる (錨が在るかは見ていない)。
           REFS=$(grep -hoE '(href|src)="https?://[^"]*"' $DOCS \
-                 | sed -E 's/^(href|src)="//; s/"$//' | sort -u)
+                 | sed -E 's/^(href|src)="//; s/"$//; s/#.*//' | sort -u)
           for U in $REFS; do
             if echo "$U" | grep -qE "$SKIP"; then
               echo "  skip $U (toolchain が生成した定型リンク)"
