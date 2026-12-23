@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.32.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/) | 2026-12-23 | behavior と preload のスクリプトのコードを、要求がパッケージに入れないよう頼める。行は `source` の代わりに `digest`（nonce とコードの SHA-256）を持つ。行の profile は `/2`、`settings` の項目に `archive` |
 | [1.31.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/) | 2026-12-21 | `archive/` の WARC を WARC Profile 1.9.0 に上げる。`WARC-Block-Digest`・`WARC-Payload-Digest` と索引の `digest` は `sha256:` と小文字の 16 進 64 字 |
 | [1.30.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/) | 2026-11-28 | 時点 `after-behaviors` を `after-capture-scripts` に改め（`snapshots`・`screenshots`・storage と accessibility tree の file）、語 capture scripts を定義し、archive/ の WARC を WARC Profile 1.8.0 に上げる。1.29.0 と後方互換ではない |
 | [1.29.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/) | 2026-11-28 | 取り込みを求めた側が「この URL は `robots.txt` が断っていたが、例外で外した」と申告したとき、その申告を任意の member `robotsOverride` に記録する。producer は `robots.txt` を読まず、申告を確かめない（WARC Profile は 1.7.0 のまま） |
@@ -74,6 +75,26 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 合うこと、ja の冒頭の版が置き場の版と合うこと。
 
 ---
+
+## 1.32.0
+
+capture scripts のコードを、要求がパッケージに入れないよう頼めるようにした（CAPTURE-74）。頁で走らせる事は変えず、
+パッケージがそのコードについて持つ物だけを変える。コードを見せたくない場合が在る一方で、「何を走らせて撮ったか」を
+後から示せなくなるのは避けたいので、コードの代わりに、要求が渡した nonce とコードから作った digest を残す。
+
+- **行の形:** `behaviors/custom.jsonl` と `preload/scripts.jsonl` の行は、`profile`・`id` と、`source` か `digest` の
+  ちょうどどちらか 1 つを持つ。行の `profile` は `browserhive:behaviors/2`・`browserhive:preload/2` になる
+- **digest:** `sha256:` に、「nonce の 64 字（ASCII）の直後に、届いたままのコードのバイト列」の SHA-256 を、小文字の
+  16 進で続けた物。nonce は小文字の 16 進 64 字で、要求が渡す。producer は nonce をパッケージのどのファイルにも書かず、
+  書くことになる取り込みはパッケージを作らない。コードだけから計算した値（nonce なしの SHA-256 など）も書かない
+- **settings:** `behaviors` の `origin` が `custom` の項目と、`preload` の項目に、`archive`（`source` か `digest`）を足した
+- **隠すシークレット:** パッケージに入れないコードも、隠すシークレットの値の検査の相手のまま。値が在ればパッケージを作らない
+- **`settings.behaviors` の文:** 「走った behavior を、走った順に」を、「producer がページに置いた behavior を、要求が
+  並べた順に。走り切ったかは問わない」に直した。BrowserHive は前からこう書いていて、文の方が違っていた。これに合わせて、
+  `behaviors/custom.jsonl` の「対応する項目を持たない行が在ってよい」を、「どの行も項目を持つ」に改めた
+- **新しい節:** `#withheld-sources`
+- **互換:** 1.31.0 と後方互換ではない。1.31.0 までのパッケージの行は `browserhive:behaviors/1`・`browserhive:preload/1` を
+  名乗り、`settings` の項目に `archive` が無い。読み手は `conformsTo` の版で読み分ける。ほかの決まりは 1.31.0 と同じ
 
 ## 1.31.0
 

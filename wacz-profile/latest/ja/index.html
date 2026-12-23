@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>BrowserHive WACZ Profile 1.31.0 (日本語訳)</title>
+<title>BrowserHive WACZ Profile 1.32.0 (日本語訳)</title>
 <!--
   ReSpec は、この repo に同梱した写しを相対パスで読む（../../../assets/js/respec-w3c.js は
   wacz-profile/<版>/ja/ から repo の根まで上る）。Pages は main をそのまま配るので、
@@ -21,7 +21,7 @@
     // 書かなければ行が消えるのではなく、本物の URL を書いたときだけ埋まる。
     //
     // 指す先は動く `latest/ja/` で、その時点で最新の版の写し。転送ではなく、
-    // 版を出すたびに新しい版で上書きする。1.31.0 が出たときにこの文書が最新で
+    // 版を出すたびに新しい版で上書きする。1.33.0 が出たときにこの文書が最新で
     // なくなる —— それを言うのがこの行の役目なので、自分自身ではなく latest を指す。
     latestVersion:
       "https://uraitakahito.github.io/browserhive-specs/wacz-profile/latest/ja/",
@@ -84,7 +84,7 @@
 
 <section id="abstract">
   <p class="note" title="非公式翻訳 (Unofficial translation)">
-    これは BrowserHive WACZ Profile 1.31.0 の日本語訳です。<strong>正典は
+    これは BrowserHive WACZ Profile 1.32.0 の日本語訳です。<strong>正典は
     <a href="../">英語原典</a></strong>であり、判断の根拠にする場面ではそちらを確認してください。
     訳と原典が食い違った場合は原典が優先します。
   </p>
@@ -100,17 +100,22 @@
     これは作業中の草案です。BrowserHive が現在書き出しているものを記述しています。同プロジェクト
     以外での位置づけを持たず、[[WACZ]] の発行者から承認されたものでもありません。
   </p>
-  <p class="note" title="1.31.0 は 1.30.0 と後方互換ではありません">
-    この版は、パッケージの WARC ファイルに BrowserHive WARC Profile 1.9.0 への適合を求めます。
-    1.9.0 は <code>WARC-Block-Digest</code> と <code>WARC-Payload-Digest</code> の欄の書き方を、
-    <code>sha256:</code> に小文字の 16 進数字 64 字を続けた形に決めます。索引の各行の
-    <code>digest</code> は <code>WARC-Payload-Digest</code> の欄を写すので、同じ形になります。
-    ほかは何も変わりません。1.30.0 向けのパッケージの WARC ファイルは WARC Profile 1.8.0 を名乗り、
-    これらの digest を埋めない base32 で書くので、1.31.0 に適合しません。この版のパッケージも
-    1.30.0 に適合しません。これは意図されたもので、
+  <p class="note" title="1.32.0 は 1.31.0 と後方互換ではありません">
+    この版は、behavior や preload のスクリプトのコードを、リクエストがパッケージに入れないよう頼めるように
+    します —— <code>source</code> を運ぶはずの行が、代わりに <code>digest</code> を運びます
+    （<a href="#withheld-sources"></a> を参照）。行がどちらを運ぶかを言うために、
+    <code>behaviors/custom.jsonl</code> と <code>preload/scripts.jsonl</code> の行は
+    <code>"browserhive:behaviors/2"</code> と <code>"browserhive:preload/2"</code> を名乗り、
+    <a>settings</a> の <code>behaviors</code> と <code>preload</code> の各項目に <code>archive</code> が
+    加わります。この版はまた、<a>settings</a> の <code>behaviors</code> が並べる物を書き直します ——
+    producer がページに置いた behavior の全部を、リクエストが並べた順に。走り切ったかどうかは問いません。
+    BrowserHive はずっとそう書いてきましたが、1.31.0 はそれを「走った behavior」と記述していました。
+    ほかは何も変わりません。1.31.0 向けのパッケージは前の行の profile を名乗り、<code>archive</code> を
+    持たないので、1.32.0 に適合しません。この版のパッケージも
+    1.31.0 に適合しません。これは意図されたもので、
     <a>conformsTo</a> が版を名指ししているのはそのためです —— 古い
     パッケージを持つ読み手も、それが何に対して書かれたかを辿れます。
-    以前の版 —— <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/ja/">1.0.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/ja/">1.1.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/ja/">1.2.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/ja/">1.3.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/ja/">1.4.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/ja/">1.5.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/ja/">1.6.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/ja/">1.7.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/ja/">1.8.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/ja/">1.9.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/ja/">1.10.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/ja/">1.11.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/ja/">1.12.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/ja/">1.13.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/ja/">1.14.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/ja/">1.15.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/ja/">1.16.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/ja/">1.17.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/ja/">1.18.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/ja/">1.19.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/ja/">1.20.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/ja/">1.21.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/ja/">1.22.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/ja/">1.23.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/ja/">1.24.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/ja/">1.25.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/ja/">1.26.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/ja/">1.27.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/ja/">1.28.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/ja/">1.29.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/ja/">1.30.0</a> —— がそれぞれの URL で公開され続けるのはこの理由によりますが、
+    以前の版 —— <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/ja/">1.0.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/ja/">1.1.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/ja/">1.2.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/ja/">1.3.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/ja/">1.4.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/ja/">1.5.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/ja/">1.6.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/ja/">1.7.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/ja/">1.8.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/ja/">1.9.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/ja/">1.10.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/ja/">1.11.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/ja/">1.12.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/ja/">1.13.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/ja/">1.14.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/ja/">1.15.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/ja/">1.16.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/ja/">1.17.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/ja/">1.18.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/ja/">1.19.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/ja/">1.20.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/ja/">1.21.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/ja/">1.22.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/ja/">1.23.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/ja/">1.24.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/ja/">1.25.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/ja/">1.26.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/ja/">1.27.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/ja/">1.28.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/ja/">1.29.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/ja/">1.30.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/ja/">1.31.0</a> —— がそれぞれの URL で公開され続けるのはこの理由によりますが、
     BrowserHive はもうそれらを出力しません。
   </p>
   <p class="note" title="なぜ待ちを記録するのか">
@@ -206,7 +211,7 @@
     </p>
     <pre class="json">
 "browserhive:capture": {
-  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/"
+  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/"
 }</pre>
     <p>
       宣言をここに置き、<code>datapackage.json</code> の <code>profile</code> member に置かないのは、
@@ -313,17 +318,23 @@
             <td>取り込みが送った <code>User-Agent</code>。要求が指定した値を解決した後の値で、
             指定が無ければブラウザ自身の値。</td></tr>
         <tr><td><code>behaviors</code></td><td>array of object</td><td>はい</td>
-            <td>読み込み後に走った behavior。走った順のまま。
-            各項目は <code>id</code>（その behavior が走った名前）と
+            <td>producer が読み込み後にページに置いた behavior。リクエストが並べた順のまま。
+            走り切ったかどうかは問いません。
+            各項目は <code>id</code>（その behavior を置いた名前）と
             <code>origin</code>（<code>"builtin"</code>・<code>"site"</code>・
             <code>"custom"</code> のいずれか）を持ちます。自前の behavior を
             持たない producer は、すべての項目に <code>"custom"</code> と書きます。
+            <code>origin</code> が <code>"custom"</code> の項目は <code>archive</code>
+            （<code>"source"</code> か <code>"digest"</code>）も持ちます —— パッケージがその behavior の
+            コードを持つのか、代わりに digest を持つのか（<a href="#withheld-sources"></a> を参照）。
             <a href="#behaviors-directory">behaviors ディレクトリ</a>を参照。</td></tr>
         <tr><td><code>preload</code></td><td>array of object</td><td>はい</td>
             <td>遷移の前に走らせるために持ち込まれたスクリプト。登録した順のまま ——
             <strong>報告したもの</strong>ではありません（それら自身は何も報告できないため）。
-            各項目は <code>id</code>（持ち込まれた名前）を持ちます。空の配列は
-            「1 本も持ち込まれなかった」と述べます。
+            各項目は <code>id</code>（持ち込まれた名前）と <code>archive</code>
+            （<code>"source"</code> か <code>"digest"</code>。パッケージがそのスクリプトのコードを
+            持つのか、代わりに digest を持つのか。<a href="#withheld-sources"></a> を参照）を持ちます。
+            空の配列は「1 本も持ち込まれなかった」と述べます。
             <a href="#preload-directory">preload ディレクトリ</a>を参照。</td></tr>
         <tr><td><code>variables</code></td><td>object</td><td>はい</td>
             <td>behavior が読むために要求が渡した値を、名前ごとに。値はどれも文字列。
@@ -381,7 +392,7 @@
     <p>
       この例の <code>session</code> は、取り込みがそれ自身の context で走ったことを
       表しています。<code>devicePixelRatios</code> の要素が 1 つなのは、ページを
-      1 回だけ読み込んだという意味です。<code>behaviors</code> に並ぶ 2 つは実際に走った
+      1 回だけ読み込んだという意味です。<code>behaviors</code> に並ぶ 2 つは producer がページに置いた
       behavior です —— 有効化されていた
       ものの一覧ではありません。<code>userAgent</code> がブラウザ自身の値なのは、要求が指定
       しなかったからです。<code>acceptLanguage</code> は、この取り込みが設定しなかった
@@ -422,7 +433,7 @@
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 BrowserHive",
   "behaviors": [
     { "id": "autoscroll", "origin": "builtin" },
-    { "id": "example.com:gallery", "origin": "custom" }
+    { "id": "example.com:gallery", "origin": "custom", "archive": "source" }
   ],
   "preload": [],
   "variables": { "query": "gallery" },
@@ -2303,7 +2314,8 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     </p>
     <p>
       WARC ファイルの外では、パッケージのほかのものは何も置き換えません:
-      behavior と preload のスクリプトの <code>source</code>、<code>behaviors/runtime.js</code>、
+      behavior と preload のスクリプトの <code>source</code>（パッケージが digest だけを持つコードも含む。
+      <a href="#withheld-sources"></a>）、<code>behaviors/runtime.js</code>、
       <code>random/recorder.js</code>、
       <code>variables</code> や <a>urlPolicies</a> の項目、<a>tls</a> の host、<a>storage</a> の origin、
       <a>robotsOverride</a> の member、
@@ -2768,7 +2780,8 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     リクエストと共に来て、応答を捨てた時点で失われます —— しかも、それが走った名前は
     提供した側が決めたものなので、同じ名前で中身の違うコードが走った 2 回は
     他の手段では区別が付きません。<code>tls</code> を参照ではなく記録している理由と
-    同じです。
+    同じです。リクエストは、コードの代わりにコードの digest を頼めます
+    （<a href="#withheld-sources"></a>）。そのとき 2 回の区別が付くのは、コードを持ち続けた者にです。
   </p>
 
   <section id="behaviors-runtime">
@@ -2819,39 +2832,44 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     </p>
     <pre class="json">
 {
-  "profile": "browserhive:behaviors/1",
+  "profile": "browserhive:behaviors/2",
   "id": "example.com:gallery",
   "source": "class { static id = \"example.com:gallery\"; … }"
 }
     </pre>
     <p>
-      各行は <code>profile</code>・<code>id</code>・<code>source</code> を
+      各行は <code>profile</code> と <code>id</code>、それに <code>source</code> と
+      <code>digest</code> のちょうどどちらか 1 つを
       持た<em class="rfc2119">なければなりません</em>（MUST）。
     </p>
     <ul>
       <li>
         <code>profile</code> &mdash; その行が従う規則。本仕様のこの版では値は
-        <code>"browserhive:behaviors/1"</code> で
+        <code>"browserhive:behaviors/2"</code> で
         なけれ<em class="rfc2119">ばなりません</em>（MUST）。
       </li>
       <li>
-        <code>id</code> &mdash; その behavior が登録された名前。
+        <code>id</code> &mdash; その behavior を置いた名前。
         <code>settings.behaviors</code> のうち <code>origin</code> が
         <code>"custom"</code> である項目は、すべてここに行を
-        持た<em class="rfc2119">なければなりません</em>（MUST）。
-        <strong>逆は成り立ちません</strong> —— 対応する項目を持たない行が
-        在っ<em class="rfc2119">てもよい</em>（MAY）。behavior はページに置かれた
-        うえで、何もしないことを選べるためです。
+        持た<em class="rfc2119">なければなりません</em>（MUST）。どの行も、そういう項目を
+        持た<em class="rfc2119">なければなりません</em>（MUST）—— 行と、<code>origin</code> が
+        <code>"custom"</code> の項目は、同じ behavior を同じ順で並べます。
       </li>
       <li>
         <code>source</code> &mdash; 届いたままのコード。バイト単位でそのまま。
+        項目の <code>archive</code> が <code>"source"</code> のときに在ります。
+      </li>
+      <li>
+        <code>digest</code> &mdash; 項目の <code>archive</code> が <code>"digest"</code> のとき、
+        <code>source</code> の代わりに在ります。<a href="#withheld-sources"></a> を参照。
       </li>
     </ul>
     <p>
       producer がリクエスト由来の behavior をページに置いたときは
       在ら<em class="rfc2119">なければならず</em>（MUST）、そうでなければ
       在っては<em class="rfc2119">なりません</em>（MUST NOT）。したがってその不在は
-      「このパッケージはリクエストから来たコードを持たない」ことを述べます。
+      「producer はリクエストから来た behavior を 1 つも置かなかった」ことを述べます。
     </p>
     <p class="note" title="Placed, not run">
       条件は「置いたか」であって「走ったか」ではありません ——
@@ -2909,9 +2927,11 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
       preload のスクリプトを走らせた適合パッケージは、それらを
       <code>preload/scripts.jsonl</code> に、1 行 1 つの JSON オブジェクトとして、
       <strong>登録した順</strong>に記録し<em class="rfc2119">なければならない</em>（MUST）。
-      各行は <code>profile</code>（文字列 <code>"browserhive:preload/1"</code>）・
-      <code>id</code>（持ち込まれた名前）・<code>source</code>（評価されたとおりの
-      スクリプト）を持た<em class="rfc2119">なければならない</em>（MUST）。
+      各行は <code>profile</code>（文字列 <code>"browserhive:preload/2"</code>）・
+      <code>id</code>（持ち込まれた名前）と、<code>source</code>（評価されたとおりの
+      スクリプト）か <code>digest</code>（<a>settings</a> の項目の <code>archive</code> が
+      <code>"digest"</code> のとき、その代わりに。<a href="#withheld-sources"></a> を参照）の
+      ちょうどどちらか 1 つを持た<em class="rfc2119">なければならない</em>（MUST）。
     </p>
     <p>
       <code>id</code> が、パッケージの中での項目の名前を決めては
@@ -2939,6 +2959,80 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
       ファイルを持つのに member を欠く（またはその逆の）パッケージは適合しません。
     </p>
   </section>
+</section>
+
+<section id="withheld-sources">
+  <h2>Sources recorded as a digest</h2>
+  <p>
+    リクエストは、behavior や preload のスクリプトのコードをパッケージに入れないよう、producer に
+    頼ん<em class="rfc2119">でもよい</em>（MAY）。producer は、そのコードをほかのコードと同じように
+    走らせます。変わるのは、パッケージがそのコードについて持つ物です ——
+    <code>behaviors/custom.jsonl</code> や <code>preload/scripts.jsonl</code> で <code>source</code> を
+    運ぶはずの行は、その代わりに <code>digest</code> を運び、<a>settings</a> の <code>behaviors</code> や
+    <code>preload</code> の項目は <code>"archive": "digest"</code> を持ちます。
+  </p>
+  <pre class="json">
+{
+  "profile": "browserhive:behaviors/2",
+  "id": "hidden-1",
+  "digest": "sha256:84a728d86d57dc3ba3f7ff356192c49a7a4389342bffdc279031cf712ffaf032"
+}
+  </pre>
+  <p>
+    リクエストは、入れないよう頼むコードごとに <dfn>nonce</dfn> を添えます。nonce は小文字の 16 進数字
+    64 字で、producer は、nonce がそれ以外の形であるリクエストを断ら
+    <em class="rfc2119">なければなりません</em>（MUST）。その数字が書く 256 bit は、リクエストを作る側が
+    一様な乱数として選ば<em class="rfc2119">なければなりません</em>（MUST）。producer はそれを
+    確かめられません —— 当てられる nonce は digest に何も隠させず、パッケージの中の何もそれを示しません。
+  </p>
+  <p>
+    <code>digest</code> は、<code>"sha256:"</code> に、次のバイト列をこの順に、間に何も挟まずに並べた物の
+    SHA-256 を、小文字の 16 進数字で続けた物で<em class="rfc2119">なければなりません</em>（MUST）。
+  </p>
+  <ol>
+    <li>nonce の 64 字（ASCII）</li>
+    <li>届いたままのコード。バイト単位でそのまま —— <code>source</code> の member が持つはずだった UTF-8 のバイト列</li>
+  </ol>
+  <p class="note" title="A worked example">
+    nonce が
+    <code>5f1c2d3e4a5b6c7d8e9f00112233445566778899aabbccddeeff0123456789ab</code>
+    で、コードが 21 バイトの <code>document.title = "x";</code> のとき、SHA-256 は 85 バイトに対して取り、
+    行は <code>"digest": "sha256:84a728d86d57dc3ba3f7ff356192c49a7a4389342bffdc279031cf712ffaf032"</code> を持ちます。
+  </p>
+  <p>
+    この作り方は、行の profile <code>"browserhive:behaviors/2"</code> と
+    <code>"browserhive:preload/2"</code> に属します。ほかの作り方で digest を計算する producer は、
+    <code>profile</code> の値を変え<em class="rfc2119">なければなりません</em>（MUST）。
+  </p>
+  <p>
+    producer は、nonce をパッケージのどのファイルにも書いては<em class="rfc2119">なりません</em>
+    （MUST NOT）。その出現を書くことになる取り込みは、パッケージを作っては
+    <em class="rfc2119">なりません</em>（MUST NOT）。producer は、入れなかったコードも、そのコードだけから
+    計算したほかの値（nonce を混ぜない SHA-256 など）も、パッケージのどこにも書いては
+    <em class="rfc2119">なりません</em>（MUST NOT）—— そういう値は、読み手にコードの当て推量を
+    確かめさせてしまいます。
+  </p>
+  <p>
+    コードを入れないことは、そのコードを <a href="#hidden-secret-values"></a> から外しません。
+    入れなかったコードが隠すシークレットの値の出現を持つ取り込みは、コードを記録した場合と
+    まったく同じく、パッケージを作っては<em class="rfc2119">なりません</em>（MUST NOT）。
+  </p>
+  <p class="note" title="What the digest lets a reader say">
+    digest はパッケージの中に在り、パッケージの digest と、在れば署名に覆われます。コードと nonce を
+    持つ者は、後から、取り込みがページに置いたのがこのコードだと示せます —— 誰でも、2 つを続けて
+    SHA-256 に掛け、行と比べられます:
+    <code>{ printf '%s' "$nonce"; cat code.js; } | shasum -a 256</code>
+    （<code>code.js</code> は、コードのバイト列そのものだけを持ちます。末尾に改行を足した物でもいけません）。
+    nonce を持たない読み手は当て推量を確かめられず、同じコードを別の nonce で置いた 2 つの取り込みの
+    digest は、互いに関わりの無い値になります。nonce を渡すと、その nonce の下で書いた全部の
+    パッケージについて、それが解けます。
+  </p>
+  <p class="note" title="What a digest does not keep out">
+    パッケージから出るのはコードだけです。行の名前はリクエストが送ったそのままなので、名前に何も
+    言わせたくない要求者は、何も言わない名前を送ります。コードがした事は、今までどおり全部記録されます ——
+    書いた行と投げた例外（<a href="#logs-directory"></a>）、出した要求、走った後に撮った写し、渡された
+    変数。digest を運ぶパッケージは、<a>settings</a> の <code>archive</code> で、そうだと名乗ります。
+  </p>
 </section>
 
 <section id="logs-directory">
@@ -4153,6 +4247,13 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     要求者は、それをアーカイブに入れたことになります。2 つの線を引くのは要求の側です ——
     このプロファイルは、秘密だと告げられたものと、そうでないものを、告げられたとおりに
     記録します。
+  </p>
+  <p>
+    リクエストがパッケージに入れないよう頼んだコード（<a href="#withheld-sources"></a>）は、
+    パッケージから出るだけです。リクエストを作った側は、そのコードを nonce と一緒に持ち続けていて、
+    何が走ったかを示す要が在りうる間は、両方を持ち続けなければなりません。コードが書いた行、
+    送った物、ページで変えた物は、ほかのコードと同じに記録され、読み手は、コードがした事から
+    コードについて多くを推せます。
   </p>
   <p>
     <a>browser</a> は記録を行った build を名指しし、これは必須です。origin へ別の身元を
