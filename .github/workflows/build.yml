@@ -13,10 +13,17 @@ name: CI
 #
 # 公開が CI を通らなくなった以上、壊れた原稿の merge を止められるのは下の検査
 # だけになった。だから build は blocking のままにしてある。
+#
+# 外のリンク (linkcheck job) で PR を落とせるのは、その PR が足したリンクだけ。外の
+# サイトは、この repo の変更と関わりなく応えなくなるので、全部のリンクを引いて、切れた
+# 物・応えなくなったサイトを赤にするのは、毎日の回 (linkwatch.yml) の役 (CAPTURE-582)。
 on:
   push:
     branches: [main]
   pull_request:
+  # main のリンクの一覧 (下の linkcheck job が cache に残す) が消えた時に、main で手で
+  # 起こして作り直す。
+  workflow_dispatch:
 
 jobs:
   build:
@@ -158,88 +165,52 @@ jobs:
       - name: ja の冒頭の版が置き場の版と合うこと
         run: python3 scripts/check-ja-version.py
 
+      # linkcheck の判定を、偽の外のサイト (loopback) に当てる。外へは出ない。
+      - name: リンクの判定が、応えないサイト・切れたリンクを正しく分けること
+        run: python3 scripts/test-check-links.py
+
   linkcheck:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          # merge しない。どちらの artifact も index.html という名前なので、
-          # 混ぜると片方が上書きされて検査されないまま緑になる。
+          # merge しない。どの artifact も index.html という名前なので、混ぜると片方が上書きされて
+          # 検査されないまま緑になる。
           pattern: built-*
           path: built
-      - name: Every link in the built document resolves
+
+      # PR は、main のリンクの一覧と比べて、足したリンクだけを引く。一覧は、main の回が下の step で
+      # cache に残した物。cache は既定ブランチの物を PR から読めるが、PR からは既定ブランチの
+      # cache に書けないので、PR が一覧を書き換えて検査を逃れる道は無い。
+      # いちばん新しい一覧を取るために、当たらない key を渡して restore-keys の前方一致で引く。
+      # cache が無ければ（7 日読まれないと消える。毎日の回が読むので、ふつうは残る）、
+      # check-links.py がみな足した物として引く。
+      - name: main のリンクの一覧を取る
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@v6
+        with:
+          path: linkcheck/main-links.txt
+          key: linkcheck-main-links-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: linkcheck-main-links-
+
+      # 判定と、範囲を分ける訳は scripts/check-links.py の頭に書いてある。
+      #   PR                    その PR が足したリンクだけを引く
+      #   main への push・手    引かない（足したリンクは PR が引いている）。一覧を残すだけ
+      - name: Every link this pull request adds resolves
         run: |
-          # 外部リンクの検査は一過性の失敗と本物の切れを見分けないと使いものに
-          # ならない。実際に初回で 429 (GitHub のレート制限) と 503 (w3.org の
-          # 一時障害) を踏んだ。どちらも数十秒後には 200 を返した。
-          #
-          # 判定:
-          #   200            通す
-          #   429 / 5xx / 0  間を置いて再試行。最後まで駄目なら落とす
-          #   その他 4xx     即座に落とす (本物の切れ)
-          #
-          # 姉妹の仕様 (同じ owner の github.io にある、ほかの repo。browserhive-warc-spec
-          # など) の新しい版を指す版は、指す先が merge されて Pages に出るまで 404 になる。
-          # 2026-12-20 に、warc-spec 1.9.0 を指す PR の linkcheck が warc-spec の merge の
-          # 4 分半前に走って落ち、流し直すと通ったので揺れと見られた (CAPTURE-572)。
-          # 404 は正しかったので、待たずに落とす。代わりに、揺れでないと分かる文にする。
-          # (待たない訳: 今回の型は数分待っても緑にならず、Pages の 404 は CDN が cache
-          # するので、待つ長さの根拠も取れない)
-          OWNER=${GITHUB_REPOSITORY%%/*}
-          SIBLING="^https://${OWNER}\.github\.io/[^/]+/"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            python3 scripts/check-links.py --check new --base linkcheck/main-links.txt built
+          else
+            python3 scripts/check-links.py --check none --save linkcheck/main-links.txt built
+          fi
 
-          check() {
-            local url=$1 code
-            for attempt in 1 2 3; do
-              code=$(curl -sL -o /dev/null -w '%{http_code}' \
-                     -A 'Mozilla/5.0 (compatible; browserhive-specs linkcheck)' \
-                     --max-time 30 "$url" || echo 000)
-              case "$code" in
-                200) echo "  200 $url"; return 0 ;;
-                429|5??|000) sleep $((attempt * 10)) ;;
-                404)
-                  if echo "$url" | grep -qE "$SIBLING"; then
-                    local repo=${url#https://*/}
-                    repo=${repo%%/*}
-                    echo "::error::$url -> 404。指す先 ${repo} にこの版が無い。版の書き違いか、${repo} の PR がまだ merge・公開されていない。揺れではないので、そのまま流し直さない: 版を確かめるか、${repo} の公開を待ってから流し直す"
-                  else
-                    echo "::error::$url -> 404"
-                  fi
-                  return 1 ;;
-                *) echo "::error::$url -> $code"; return 1 ;;
-              esac
-            done
-            echo "::error::$url -> $code (3 回試して駄目)"
-            return 1
-          }
-
-          # 検査するのは「著者が書いたリンク」だけにする。
-          #
-          # ReSpec は github: の設定から、リポジトリ・commits・issues・pulls への
-          # リンクを自動生成する。これらは構成から機械的に導かれるので、検査して
-          # 情報が増えない。むしろ実害があって、GitHub は runner からの未認証
-          # アクセスを強くレート制限し、commits/ は 3 回再試行しても 429 のまま
-          # だった。公開先の github.io も、初回 deploy までは必ず 404 になる。
-          #
-          # 落としたいのは本文中の引用が死んでいる場合なので、そこだけ見る。
-          SKIP="^https://(github\.com/${GITHUB_REPOSITORY}|${OWNER}\.github\.io/${GITHUB_REPOSITORY#*/})"
-
-          FAIL=0
-          # 落としたすべての文書を対象にする。ファイルを 1 本も見つけられないまま
-          # 緑になることがないよう、件数を確かめてから回る。
-          DOCS=$(find built -name '*.html' | sort)
-          test -n "$DOCS" || { echo "::error::検査対象の HTML が無い"; exit 1; }
-          echo "対象: $(echo "$DOCS" | wc -l) 文書"
-          # 錨 (#...) は落としてから重ねを除く。curl は錨を送らないので、錨ごとに
-          # 同じページを引くだけになる (錨が在るかは見ていない)。
-          REFS=$(grep -hoE '(href|src)="https?://[^"]*"' $DOCS \
-                 | sed -E 's/^(href|src)="//; s/"$//; s/#.*//' | sort -u)
-          for U in $REFS; do
-            if echo "$U" | grep -qE "$SKIP"; then
-              echo "  skip $U (toolchain が生成した定型リンク)"
-              continue
-            fi
-            check "$U" || FAIL=1
-          done
-          exit $FAIL
+      # 一覧は「main に在るリンク」で、通ったリンクではない（切れたリンクが main に在る間も、
+      # 関わりの無い PR は落とさない。赤にするのは毎日の回）。main の回だけが書く。
+      - name: main のリンクの一覧を残す
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v6
+        with:
+          path: linkcheck/main-links.txt
+          key: linkcheck-main-links-${{ github.run_id }}-${{ github.run_attempt }}
