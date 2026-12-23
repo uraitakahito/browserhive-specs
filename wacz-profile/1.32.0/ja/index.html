@@ -392,7 +392,7 @@
     <p>
       この例の <code>session</code> は、取り込みがそれ自身の context で走ったことを
       表しています。<code>devicePixelRatios</code> の要素が 1 つなのは、ページを
-      1 回だけ読み込んだという意味です。<code>behaviors</code> に並ぶ 2 つは実際に走った
+      1 回だけ読み込んだという意味です。<code>behaviors</code> に並ぶ 2 つは producer がページに置いた
       behavior です —— 有効化されていた
       ものの一覧ではありません。<code>userAgent</code> がブラウザ自身の値なのは、要求が指定
       しなかったからです。<code>acceptLanguage</code> は、この取り込みが設定しなかった
@@ -433,7 +433,7 @@
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 BrowserHive",
   "behaviors": [
     { "id": "autoscroll", "origin": "builtin" },
-    { "id": "example.com:gallery", "origin": "custom" }
+    { "id": "example.com:gallery", "origin": "custom", "archive": "source" }
   ],
   "preload": [],
   "variables": { "query": "gallery" },
@@ -2853,8 +2853,8 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
         <code>settings.behaviors</code> のうち <code>origin</code> が
         <code>"custom"</code> である項目は、すべてここに行を
         持た<em class="rfc2119">なければなりません</em>（MUST）。どの行も、そういう項目を
-        持た<em class="rfc2119">なければなりません</em>（MUST）—— 2 つは、同じ behavior を
-        同じ順で並べます。
+        持た<em class="rfc2119">なければなりません</em>（MUST）—— 行と、<code>origin</code> が
+        <code>"custom"</code> の項目は、同じ behavior を同じ順で並べます。
       </li>
       <li>
         <code>source</code> &mdash; 届いたままのコード。バイト単位でそのまま。
@@ -3008,8 +3008,9 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     producer は、nonce をパッケージのどのファイルにも書いては<em class="rfc2119">なりません</em>
     （MUST NOT）。その出現を書くことになる取り込みは、パッケージを作っては
     <em class="rfc2119">なりません</em>（MUST NOT）。producer は、入れなかったコードも、そのコードだけから
-    計算したほかの値（nonce を混ぜない SHA-256 など）も、パッケージのどこにも書きません ——
-    そういう値は、読み手にコードの当て推量を確かめさせてしまいます。
+    計算したほかの値（nonce を混ぜない SHA-256 など）も、パッケージのどこにも書いては
+    <em class="rfc2119">なりません</em>（MUST NOT）—— そういう値は、読み手にコードの当て推量を
+    確かめさせてしまいます。
   </p>
   <p>
     コードを入れないことは、そのコードを <a href="#hidden-secret-values"></a> から外しません。
@@ -3020,7 +3021,8 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     digest はパッケージの中に在り、パッケージの digest と、在れば署名に覆われます。コードと nonce を
     持つ者は、後から、取り込みがページに置いたのがこのコードだと示せます —— 誰でも、2 つを続けて
     SHA-256 に掛け、行と比べられます:
-    <code>{ printf '%s' "$nonce"; cat code.js; } | shasum -a 256</code>。
+    <code>{ printf '%s' "$nonce"; cat code.js; } | shasum -a 256</code>
+    （<code>code.js</code> は、コードのバイト列そのものだけを持ちます。末尾に改行を足した物でもいけません）。
     nonce を持たない読み手は当て推量を確かめられず、同じコードを別の nonce で置いた 2 つの取り込みの
     digest は、互いに関わりの無い値になります。nonce を渡すと、その nonce の下で書いた全部の
     パッケージについて、それが解けます。

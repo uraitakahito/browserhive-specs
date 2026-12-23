@@ -432,7 +432,8 @@
       context of its own, and the single entry in
       <code>devicePixelRatios</code> that it loaded the page once. The two
       entries under <code>behaviors</code> are the
-      behaviors that ran &mdash; not the ones that were enabled.
+      behaviors the producer placed in the page &mdash; not the ones that were
+      enabled.
       <code>userAgent</code> is the browser's own value because the request
       asked for none.
       <code>acceptLanguage</code> is absent because this capture set none, and
@@ -477,7 +478,7 @@
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 BrowserHive",
   "behaviors": [
     { "id": "autoscroll", "origin": "builtin" },
-    { "id": "example.com:gallery", "origin": "custom" }
+    { "id": "example.com:gallery", "origin": "custom", "archive": "source" }
   ],
   "preload": [],
   "variables": { "query": "gallery" },
@@ -3179,7 +3180,8 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
         Every entry in <code>settings.behaviors</code> whose <code>origin</code>
         is <code>"custom"</code> <em class="rfc2119">MUST</em> have a line here,
         and every line <em class="rfc2119">MUST</em> have such an entry: the
-        two list the same behaviors in the same order.
+        lines and the entries whose <code>origin</code> is
+        <code>"custom"</code> list the same behaviors in the same order.
       </li>
       <li>
         <code>source</code> &mdash; the code as it arrived, byte for byte.
@@ -3352,10 +3354,11 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
   <p>
     The producer <em class="rfc2119">MUST NOT</em> write the nonce in any file
     of the package, and a capture that would write an occurrence of it
-    <em class="rfc2119">MUST NOT</em> produce a package. Nor does the producer
-    write, anywhere in the package, the code it kept out or any other value
-    computed from that code alone, such as its SHA-256 without the nonce: such
-    a value would let a reader test guesses of the code.
+    <em class="rfc2119">MUST NOT</em> produce a package. The producer
+    <em class="rfc2119">MUST NOT</em> write, anywhere in the package, the code
+    it kept out or any other value computed from that code alone, such as its
+    SHA-256 without the nonce: such a value would let a reader test guesses of
+    the code.
   </p>
   <p>
     Keeping the code out does not exempt it from
@@ -3369,7 +3372,9 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     one, its signature. Whoever holds the code and the nonce can later show
     that this code is what the capture placed in the page: anyone can
     concatenate the two and compare the SHA-256 with the line &mdash;
-    <code>{ printf '%s' "$nonce"; cat code.js; } | shasum -a 256</code>.
+    <code>{ printf '%s' "$nonce"; cat code.js; } | shasum -a 256</code>,
+    where <code>code.js</code> holds the bytes of the code and nothing else,
+    not even a newline added at the end.
     Without the nonce a reader cannot test a guess, and two captures that
     placed the same code under different nonces carry unrelated digests.
     Handing over a nonce undoes that for every package written under it.
