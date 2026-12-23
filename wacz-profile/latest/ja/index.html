@@ -361,7 +361,11 @@
             <td>効いていたメディア型のそれぞれに対して取り込みが何をしたか。
             <a>contentTypePolicies</a> を参照。</td></tr>
         <tr><td><code>acceptLanguage</code></td><td>string</td><td>いいえ</td>
-            <td>取り込みが設定したときにのみ存在する。オリジンが返すものが変わるため。</td></tr>
+            <td>要求が取り込みに送らせた <code>Accept-Language</code> の値。オリジンが返すものが
+            変わるため、取り込みが設定したときにのみ存在する。この member は、上の「値は解決した後の値」
+            という決まりの例外です。要求が何も設定しなければ、ブラウザは自身の見出しを送りますが、この
+            member は在りません（その見出しは <code>archive/</code> の <code>request</code> レコードが
+            持ちます）。</td></tr>
       </tbody>
     </table>
     <pre class="json">
