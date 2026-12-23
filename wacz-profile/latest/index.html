@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>BrowserHive WACZ Profile 1.31.0</title>
+<title>BrowserHive WACZ Profile 1.32.0</title>
 <!--
   ReSpec is the copy bundled in this repository, loaded by a relative path:
   ../../assets/js/respec-w3c.js climbs from wacz-profile/<version>/ to the
@@ -27,7 +27,7 @@
     //
     // It points at the moving `latest/`, a copy of whichever version is newest.
     // It is not a redirect: each release overwrites it with the new version. That
-    // is what makes the row still true once 1.31.0 exists: this document would
+    // is what makes the row still true once 1.33.0 exists: this document would
     // then no longer be the latest, and saying so is the row's whole job.
     latestVersion:
       "https://uraitakahito.github.io/browserhive-specs/wacz-profile/latest/",
@@ -103,22 +103,30 @@
     no standing beyond that project and is not endorsed by the publishers of
     [[WACZ]].
   </p>
-  <p class="note" title="1.31.0 is not backward compatible with 1.30.0">
-    This version has the WARC files of a package conform to BrowserHive WARC
-    Profile 1.9.0, which fixes how the <code>WARC-Block-Digest</code> and
-    <code>WARC-Payload-Digest</code> fields are written: <code>sha256:</code>
-    followed by 64 lowercase hexadecimal digits. The <code>digest</code> of
-    each line of the index copies the <code>WARC-Payload-Digest</code> field,
-    so it takes the same form. Nothing else changes. A package written against
-    1.30.0 has WARC files that name WARC Profile 1.8.0 and write those digests
-    in base32 without padding, so it does not conform to 1.31.0, and a package
-    of this version does not conform to 1.30.0.
+  <p class="note" title="1.32.0 is not backward compatible with 1.31.0">
+    This version lets a request keep the code of a behavior or of a preload
+    script out of the package: the line that would carry the
+    <code>source</code> carries a <code>digest</code> in its place (see
+    <a href="#withheld-sources"></a>). To say which of the two a line carries,
+    the lines of <code>behaviors/custom.jsonl</code> and
+    <code>preload/scripts.jsonl</code> now name
+    <code>"browserhive:behaviors/2"</code> and
+    <code>"browserhive:preload/2"</code>, and each entry of
+    <code>behaviors</code> and <code>preload</code> in <a>settings</a> gains
+    <code>archive</code>. This version also restates what
+    <code>behaviors</code> in <a>settings</a> lists: every behavior the
+    producer placed in the page, in the order the request listed them, whether
+    or not it ran to completion. That is what BrowserHive has written all
+    along; 1.31.0 described it as the behaviors that ran. Nothing else
+    changes. A package written against 1.31.0 names the earlier line profiles
+    and has no <code>archive</code>, so it does not conform to 1.32.0, and a
+    package of this version does not conform to 1.31.0.
     That is why
     <a>conformsTo</a> names a version: a reader holding an older package can
     still tell what it was written against.
     Earlier versions &mdash;
     <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/">1.0.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/">1.1.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/">1.2.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/">1.3.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/">1.4.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/">1.5.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/">1.6.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/">1.7.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/">1.8.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/">1.9.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/">1.10.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/">1.11.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/">1.12.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/">1.13.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/">1.14.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/">1.15.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/">1.16.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/">1.17.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/">1.18.0</a>,
-    <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/">1.19.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/">1.20.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/">1.21.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/">1.22.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/">1.23.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/">1.24.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/">1.25.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/">1.26.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/">1.27.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/">1.28.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/">1.29.0</a> and <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/">1.30.0</a> &mdash; remain published at their own URLs for that reason, but BrowserHive no longer produces them.
+    <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/">1.19.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/">1.20.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/">1.21.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/">1.22.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/">1.23.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/">1.24.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/">1.25.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/">1.26.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/">1.27.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/">1.28.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/">1.29.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/">1.30.0</a> and <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/">1.31.0</a> &mdash; remain published at their own URLs for that reason, but BrowserHive no longer produces them.
   </p>
   <p class="note" title="Why the wait is recorded">
     A capture has to decide when a page is ready to be taken, and every way of
@@ -224,7 +232,7 @@
     </p>
     <pre class="json">
 "browserhive:capture": {
-  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/"
+  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/"
 }</pre>
     <p>
       The declaration is carried here rather than in the
@@ -340,17 +348,27 @@
             the request asked for. Without a request for one, the browser's own
             value.</td></tr>
         <tr><td><code>behaviors</code></td><td>array of object</td><td>yes</td>
-            <td>Behaviors that ran after load, in the order they ran. Each entry
-            carries <code>id</code>, the name the behavior was run under, and
-            <code>origin</code>, one of <code>"builtin"</code>,
-            <code>"site"</code> or <code>"custom"</code>. A producer that holds
-            no behaviors of its own writes <code>"custom"</code> for every entry.
+            <td>Behaviors the producer placed in the page after load, in the
+            order the request listed them, whether or not each ran to
+            completion. Each entry carries <code>id</code>, the name the
+            behavior was placed under, and <code>origin</code>, one of
+            <code>"builtin"</code>, <code>"site"</code> or
+            <code>"custom"</code>. A producer that holds no behaviors of its
+            own writes <code>"custom"</code> for every entry. An entry whose
+            <code>origin</code> is <code>"custom"</code> also carries
+            <code>archive</code>, <code>"source"</code> or
+            <code>"digest"</code>: whether the package holds the behavior's
+            code or a digest in its place (see
+            <a href="#withheld-sources"></a>).
             See <a href="#behaviors-directory">the behaviors directory</a>.</td></tr>
         <tr><td><code>preload</code></td><td>array of object</td><td>yes</td>
             <td>Scripts that were supplied to run before navigation, in the
             order they were registered &mdash; <em>not</em> the ones that
             reported something, because these cannot report at all. Each entry
-            carries <code>id</code>, the name the script was supplied under. An
+            carries <code>id</code>, the name the script was supplied under,
+            and <code>archive</code>, <code>"source"</code> or
+            <code>"digest"</code>: whether the package holds the script's code
+            or a digest in its place (see <a href="#withheld-sources"></a>). An
             empty array states that none were supplied.
             See <a href="#preload-directory">the preload directory</a>.</td></tr>
         <tr><td><code>variables</code></td><td>object</td><td>yes</td>
@@ -2603,7 +2621,9 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     </p>
     <p>
       Outside the WARC files, nothing else in a package is replaced: the
-      <code>source</code> of a behavior or a preload script,
+      <code>source</code> of a behavior or a preload script &mdash; including
+      code the package holds only a digest of
+      (<a href="#withheld-sources"></a>) &mdash;
       <code>behaviors/runtime.js</code>, <code>random/recorder.js</code>, an
       entry of <code>variables</code> or
       <a>urlPolicies</a>, a host in <a>tls</a>, an origin in <a>storage</a>,
@@ -3083,7 +3103,10 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     with the request and is gone once the response is discarded &mdash; and the
     name it ran under was chosen by whoever supplied it, so two runs of
     different code under one name are otherwise indistinguishable. This is the
-    same reason <code>tls</code> is recorded rather than referenced.
+    same reason <code>tls</code> is recorded rather than referenced. A request
+    can ask for a digest of the code in place of the code
+    (<a href="#withheld-sources"></a>); the two runs then stay distinguishable
+    to whoever kept the code.
   </p>
 
   <section id="behaviors-runtime">
@@ -3135,38 +3158,45 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     </p>
     <pre class="json">
 {
-  "profile": "browserhive:behaviors/1",
+  "profile": "browserhive:behaviors/2",
   "id": "example.com:gallery",
   "source": "class { static id = \"example.com:gallery\"; … }"
 }
     </pre>
     <p>
       Each line <em class="rfc2119">MUST</em> contain
-      <code>profile</code>, <code>id</code> and <code>source</code>.
+      <code>profile</code> and <code>id</code>, and exactly one of
+      <code>source</code> and <code>digest</code>.
     </p>
     <ul>
       <li>
         <code>profile</code> &mdash; the rules the line follows. For this
         version of this specification the value <em class="rfc2119">MUST</em> be
-        <code>"browserhive:behaviors/1"</code>.
+        <code>"browserhive:behaviors/2"</code>.
       </li>
       <li>
-        <code>id</code> &mdash; the name the behavior was registered under.
+        <code>id</code> &mdash; the name the behavior was placed under.
         Every entry in <code>settings.behaviors</code> whose <code>origin</code>
-        is <code>"custom"</code> <em class="rfc2119">MUST</em> have a line here.
-        The converse does not hold: a line <em class="rfc2119">MAY</em> have no
-        matching entry, because a behavior can be placed in the page and then
-        decline to act.
+        is <code>"custom"</code> <em class="rfc2119">MUST</em> have a line here,
+        and every line <em class="rfc2119">MUST</em> have such an entry: the
+        two list the same behaviors in the same order.
       </li>
       <li>
         <code>source</code> &mdash; the code as it arrived, byte for byte.
+        Present when the entry's <code>archive</code> is
+        <code>"source"</code>.
+      </li>
+      <li>
+        <code>digest</code> &mdash; present in place of <code>source</code>
+        when the entry's <code>archive</code> is <code>"digest"</code>. See
+        <a href="#withheld-sources"></a>.
       </li>
     </ul>
     <p>
       The entry <em class="rfc2119">MUST</em> be present when the producer
       placed any request-supplied behavior in the page, and
       <em class="rfc2119">MUST NOT</em> be present otherwise. Its absence
-      therefore states that the package holds no code that came from the
+      therefore states that the producer placed no behavior that came from the
       request.
     </p>
     <p class="note" title="Placed, not run">
@@ -3229,9 +3259,12 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
       <em class="rfc2119">MUST</em> record them at
       <code>preload/scripts.jsonl</code>, one JSON object per line, in the order
       they were registered. Each line <em class="rfc2119">MUST</em> carry
-      <code>profile</code>, the string <code>"browserhive:preload/1"</code>;
-      <code>id</code>, the name the script was supplied under; and
-      <code>source</code>, the script exactly as it was evaluated.
+      <code>profile</code>, the string <code>"browserhive:preload/2"</code>;
+      <code>id</code>, the name the script was supplied under; and exactly one
+      of <code>source</code>, the script exactly as it was evaluated, and
+      <code>digest</code>, in its place when the entry's <code>archive</code>
+      in <a>settings</a> is <code>"digest"</code> (see
+      <a href="#withheld-sources"></a>).
     </p>
     <p>
       The <code>id</code> <em class="rfc2119">MUST NOT</em> determine the
@@ -3260,6 +3293,96 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
       not conform.
     </p>
   </section>
+</section>
+
+<section id="withheld-sources">
+  <h2>Sources recorded as a digest</h2>
+  <p>
+    A request <em class="rfc2119">MAY</em> ask the producer to keep the code of
+    a behavior or of a preload script out of the package. The producer still
+    runs that code as it runs any other. What changes is what the package
+    holds of it: the line that would carry <code>source</code> in
+    <code>behaviors/custom.jsonl</code> or <code>preload/scripts.jsonl</code>
+    carries <code>digest</code> in its place, and the entry of
+    <code>behaviors</code> or <code>preload</code> in <a>settings</a> carries
+    <code>"archive": "digest"</code>.
+  </p>
+  <pre class="json">
+{
+  "profile": "browserhive:behaviors/2",
+  "id": "hidden-1",
+  "digest": "sha256:84a728d86d57dc3ba3f7ff356192c49a7a4389342bffdc279031cf712ffaf032"
+}
+  </pre>
+  <p>
+    The request supplies a <dfn>nonce</dfn> with each piece of code it asks to
+    keep out. A nonce is 64 lowercase hexadecimal digits, and the producer
+    <em class="rfc2119">MUST</em> refuse a request whose nonce has any other
+    form. The 256 bits those digits write <em class="rfc2119">MUST</em> be
+    drawn uniformly at random by whoever makes the request. The producer
+    cannot check that: a nonce that can be guessed leaves the digest hiding
+    nothing, and nothing in the package shows it.
+  </p>
+  <p>
+    <code>digest</code> <em class="rfc2119">MUST</em> be <code>"sha256:"</code>
+    followed by the lowercase hexadecimal SHA-256 of these bytes, in this
+    order, with nothing between them:
+  </p>
+  <ol>
+    <li>the 64 digits of the nonce, as ASCII;</li>
+    <li>
+      the code as it arrived, byte for byte &mdash; the UTF-8 bytes a
+      <code>source</code> member would have held.
+    </li>
+  </ol>
+  <p class="note" title="A worked example">
+    With the nonce
+    <code>5f1c2d3e4a5b6c7d8e9f00112233445566778899aabbccddeeff0123456789ab</code>
+    and the 21 bytes of code <code>document.title = "x";</code>, the SHA-256
+    is taken over 85 bytes and the line carries
+    <code>"digest": "sha256:84a728d86d57dc3ba3f7ff356192c49a7a4389342bffdc279031cf712ffaf032"</code>.
+  </p>
+  <p>
+    This construction belongs to the line profiles
+    <code>"browserhive:behaviors/2"</code> and
+    <code>"browserhive:preload/2"</code>. A producer that computes the digest
+    any other way <em class="rfc2119">MUST</em> change the value of
+    <code>profile</code>.
+  </p>
+  <p>
+    The producer <em class="rfc2119">MUST NOT</em> write the nonce in any file
+    of the package, and a capture that would write an occurrence of it
+    <em class="rfc2119">MUST NOT</em> produce a package. Nor does the producer
+    write, anywhere in the package, the code it kept out or any other value
+    computed from that code alone, such as its SHA-256 without the nonce: such
+    a value would let a reader test guesses of the code.
+  </p>
+  <p>
+    Keeping the code out does not exempt it from
+    <a href="#hidden-secret-values"></a>. A capture whose kept-out code holds
+    an occurrence of the value of a hidden secret
+    <em class="rfc2119">MUST NOT</em> produce a package, exactly as if the
+    code had been recorded.
+  </p>
+  <p class="note" title="What the digest lets a reader say">
+    The digest sits in the package, covered by its digests and, when it has
+    one, its signature. Whoever holds the code and the nonce can later show
+    that this code is what the capture placed in the page: anyone can
+    concatenate the two and compare the SHA-256 with the line &mdash;
+    <code>{ printf '%s' "$nonce"; cat code.js; } | shasum -a 256</code>.
+    Without the nonce a reader cannot test a guess, and two captures that
+    placed the same code under different nonces carry unrelated digests.
+    Handing over a nonce undoes that for every package written under it.
+  </p>
+  <p class="note" title="What a digest does not keep out">
+    Only the code leaves the package. The name on the line is whatever the
+    request sent, so a requester who wants the name to say nothing sends one
+    that says nothing. Everything the code did is still recorded: the lines it
+    logged and the errors it threw (<a href="#logs-directory"></a>), the
+    requests it made, the snapshot taken after it ran, and the variables it
+    was given. A package that carries a digest says so, through
+    <code>archive</code> in <a>settings</a>.
+  </p>
 </section>
 
 <section id="logs-directory">
@@ -4672,6 +4795,14 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     a requester who puts personal data in one has put it in the archive. The
     line between the two is the request's to draw: this profile records what
     it was told was a secret and what it was not.
+  </p>
+  <p>
+    Code a request asked to keep out of the package
+    (<a href="#withheld-sources"></a>) is out of the package only. Whoever made
+    the request still holds it, with the nonce, and has to keep both for as
+    long as it may need to show what ran. What the code logged, what it sent
+    and what it changed in the page are recorded as for any other code, and a
+    reader can infer a good deal about code from what it did.
   </p>
   <p>
     <a>browser</a> names the build that did the recording, and it is required.
