@@ -96,6 +96,11 @@ capture scripts のコードを、要求がパッケージに入れないよう�
 - **互換:** 1.31.0 と後方互換ではない。1.31.0 までのパッケージの行は `browserhive:behaviors/1`・`browserhive:preload/1` を
   名乗り、`settings` の項目に `archive` が無い。読み手は `conformsTo` の版で読み分ける。ほかの決まりは 1.31.0 と同じ
 
+**訂正（2026-12-24・CAPTURE-585）:** `settings.acceptLanguage` を「要求が送らせた `Accept-Language` の値」と書き直し、
+節の頭の「値は解決した後の値（MUST）」の例外だと明かした。初めの文は「取り込みが設定したときにのみ存在する」とだけ言い、
+節の頭の決まりとぶつかっていた（要求が何も設定しなくても、ブラウザは `en-US,en;q=0.9` などを送る）。BrowserHive は前から
+頼まれた時だけ書いており、既存のパッケージの意味は動かない。
+
 ## 1.31.0
 
 `archive/` の WARC を BrowserHive WARC Profile 1.9.0 に上げた（CAPTURE-367）。1.9.0 は `WARC-Block-Digest` と

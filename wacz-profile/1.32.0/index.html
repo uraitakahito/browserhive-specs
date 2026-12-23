@@ -399,7 +399,12 @@
             <td>What the capture did about each media type that was in force.
             See <a>contentTypePolicies</a>.</td></tr>
         <tr><td><code>acceptLanguage</code></td><td>string</td><td>no</td>
-            <td>Present only when the capture set one, since it changes what origins return.</td></tr>
+            <td>The <code>Accept-Language</code> value the request asked the capture
+            to send. Present only when the capture set one, since it changes what
+            origins return. This member is an exception to the rule above that
+            values are the resolved ones: when the request sets none, the member is
+            absent although the browser still sends its own header, which the
+            <code>request</code> records in <code>archive/</code> carry.</td></tr>
       </tbody>
     </table>
     <pre class="json">
