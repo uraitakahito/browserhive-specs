@@ -3,7 +3,7 @@
 # -e は、GitHub Actions の run の既定の shell（shell を書かない時の `bash -e {0}`。pipefail は付かない）と同じにするため（review-16）。
 set -e
 
-# browserhive の要求の目録は、この profile の節を錨で指し、その錨が在るかを
+# browserhive の要求カタログは、この profile の節を錨で指し、その錨が在るかを
 # ブラウザを起こさずに原稿から読む。
 #
 # ReSpec は id の無い section にも、描くときに見出しから id を作る。読者の
