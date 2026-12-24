@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.33.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/) | 2026-12-25 | `archive/` の WARC を WARC Profile 1.10.0 に上げる。http(s) の URL の `WARC-Target-URI` が RFC 3986 の認めない字を持ちうることを、WACZ 1.1.1 の求めから外れるただ 1 つの例外として Conformance に書く |
 | [1.32.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/) | 2026-12-23 | behavior と preload のスクリプトのコードを、要求がパッケージに入れないよう頼める。行は `source` の代わりに `digest`（nonce とコードの SHA-256）を持つ。行の profile は `/2`、`settings` の項目に `archive` |
 | [1.31.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/) | 2026-12-21 | `archive/` の WARC を WARC Profile 1.9.0 に上げる。`WARC-Block-Digest`・`WARC-Payload-Digest` と索引の `digest` は `sha256:` と小文字の 16 進 64 字 |
 | [1.30.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/) | 2026-11-28 | 時点 `after-behaviors` を `after-capture-scripts` に改め（`snapshots`・`screenshots`・storage と accessibility tree の file）、語 capture scripts を定義し、archive/ の WARC を WARC Profile 1.8.0 に上げる。1.29.0 と後方互換ではない |
@@ -75,6 +76,20 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 合うこと、ja の冒頭の版が置き場の版と合うこと。
 
 ---
+
+## 1.33.0
+
+`archive/` の WARC を BrowserHive WARC Profile 1.10.0 に上げた（CAPTURE-589）。1.10.0 は、`http`・`https` の URL の
+`WARC-Target-URI` をブラウザが知らせた字のまま書くこと（RFC 3986 の認めない字も）を決め、それを WARC 1.1 の求めから
+外れるただ 1 つの例外として Conformance に書いた版。BrowserHive は前からその字で書いていた。
+
+- **archive/ の WARC:** BrowserHive WARC Profile 1.10.0 に上げた
+- **Conformance:** 「適合するパッケージは適合する WACZ パッケージ。取り除かず、緩めない」に、WARC Profile から受け継ぐ
+  この例外を書いた。WACZ 1.1.1 は `archive/` を WARC に適合するファイルと求めるので、その WARC の例外は、パッケージの
+  例外でもある。ほかは緩めない
+- **索引とページ一覧:** 字の形の決まりは変えない。索引の `url` は今までどおり、行が名指すレコードの `WARC-Target-URI`
+- **互換:** 1.32.0 と後方互換ではない。1.32.0 までのパッケージの WARC は WARC Profile 1.9.0 を名乗る。ほかの決まりは
+  1.32.0 と同じ
 
 ## 1.32.0
 
