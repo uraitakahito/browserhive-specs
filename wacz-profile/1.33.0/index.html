@@ -106,9 +106,9 @@
   <p class="note" title="1.33.0 is not backward compatible with 1.32.0">
     This version has the WARC files of a package conform to
     <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.10.0/">BrowserHive WARC Profile 1.10.0</a>,
-    which writes down that the <code>WARC-Target-URI</code> of an
-    <code>http</code> or <code>https</code> URL keeps the characters the
-    browser reported, including ones RFC 3986 does not allow, as BrowserHive
+    which writes down that the <code>WARC-Target-URI</code> of a record whose
+    URI is an <code>http</code> or <code>https</code> URL or ends with one keeps
+    the characters the browser reported, including ones RFC 3986 does not allow, as BrowserHive
     has written all along. Conformance says that this is the one way in which
     a package can depart from what [[WACZ]] requires. Nothing else changes. A
     package written against 1.32.0 names WARC Profile 1.9.0 in its WARC files,
@@ -177,9 +177,9 @@
   <p>
     A conforming package is a conforming [[WACZ]] package, but for one
     exception, which it takes from [[BROWSERHIVE-WARC-PROFILE]]: the WARC files
-    in <code>archive/</code> can hold, in the <code>WARC-Target-URI</code> of an
-    <code>http</code> or <code>https</code> URL, characters that RFC 3986 does
-    not allow, and so fall outside what WARC 1.1 requires of that field (see
+    in <code>archive/</code> can hold, in the <code>WARC-Target-URI</code> of a
+    record whose URI is an <code>http</code> or <code>https</code> URL or ends
+    with one, characters that RFC 3986 does not allow, and so fall outside what WARC 1.1 requires of that field (see
     <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.10.0/#target-uri-characters">Characters of the target URI</a>
     there). This specification adds requirements. Apart from that exception, it
     removes none, and it relaxes none.

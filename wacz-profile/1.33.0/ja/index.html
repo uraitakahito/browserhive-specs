@@ -103,8 +103,8 @@
   <p class="note" title="1.33.0 は 1.32.0 と後方互換ではありません">
     この版は、パッケージの WARC ファイルを
     <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.10.0/ja/">BrowserHive WARC Profile 1.10.0</a>
-    に適合させます。同仕様は、<code>http</code> か <code>https</code> の URL の
-    <code>WARC-Target-URI</code> が、RFC 3986 の認めない字を含めてブラウザが知らせた字を保つことを
+    に適合させます。同仕様は、URI が <code>http</code> か <code>https</code> の URL である（またはそれで
+    終わる）レコードの <code>WARC-Target-URI</code> が、RFC 3986 の認めない字を含めてブラウザが知らせた字を保つことを
     書きます。BrowserHive はずっとそう書いてきました。Conformance は、これがパッケージが [[WACZ]] の
     求めることから外れうるただ 1 つの所だと述べます。ほかは何も変わりません。1.32.0 向けのパッケージは
     WARC ファイルで WARC Profile 1.9.0 を名乗るので、1.33.0 に適合しません。この版のパッケージも
@@ -162,8 +162,8 @@
   <p>
     適合するパッケージは、例外を 1 つ除いて、適合する [[WACZ]] パッケージです。例外は
     [[BROWSERHIVE-WARC-PROFILE]] から受け継ぐ物で、<code>archive/</code> の WARC ファイルは、
-    <code>http</code> か <code>https</code> の URL の <code>WARC-Target-URI</code> に、RFC 3986 が
-    認めない字を持つことがあり、そのとき WARC 1.1 がその欄に求めることから外れます（同仕様の
+    URI が <code>http</code> か <code>https</code> の URL である（またはそれで終わる）レコードの
+    <code>WARC-Target-URI</code> に、RFC 3986 が認めない字を持つことがあり、そのとき WARC 1.1 がその欄に求めることから外れます（同仕様の
     <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.10.0/ja/#target-uri-characters">Characters of the target URI</a>
     を参照）。本仕様は要求を<em>追加</em>します。その例外のほかは、取り除くことも、緩めることもしません。
   </p>
