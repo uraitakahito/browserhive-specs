@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.40.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.40.0/) | 2026-12-27 | `serviceWorkerScripts` を script ごとの object の配列にし、方針と伏せた文書の時は `url` を書かず、隠す値を置き換える（`crashedTargets` と同じ守り） |
 | [1.39.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.39.0/) | 2026-12-27 | ページのリクエストに service worker を答えさせず（迂回）、service worker 自身の交信を記録する。`settings.serviceWorkers`・`serviceWorkerScripts`・索引の行の `target` と、鍵と時刻を同じくする行の並びを足す |
 | [1.38.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/) | 2026-12-27 | 取り込みの shared worker の交信を、ページと同じく記録する（`#recording-scope`）。service worker は引き続き記録しない。`archive/` の WARC を WARC Profile 1.14.0 に上げる |
 | [1.37.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/) | 2026-12-26 | `settings.limits` に 4 つ目の member `maxPendingRequests`（producer がリクエストを追う表の大きさ。超えると追うのを止め、`evictedUrls` に載る）を足し、`limits` が 4 つの member を 1 以上の整数で持つことを MUST にする。WARC Profile は 1.13.0 のまま |
@@ -90,6 +91,19 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 同じ型が戻らないよう、CI（`build.yml` の assets の job）に 2 つの検査を足した: WARC の例の `Content-Length` が本文のバイト数と
 合うこと、ja の冒頭の版が置き場の版と合うこと。
+
+---
+
+## 1.40.0
+
+`serviceWorkerScripts` に、`crashedTargets` と同じ守りを入れる（CAPTURE-598）。1.39.0 は URL そのものの配列で、
+方針（`no-archive`・`deny`）が残さないよう頼んだ URL や、主文書を伏せた取り込みの URL、隠すシークレットの値を持つ URL を、
+そのまま持ち出しえた（browserhive の PR のレビューで見つかった。1.39.0 を名乗る release はまだ無い）。
+
+- **`serviceWorkerScripts`:** script ごとに 1 つの object の配列。member `url`（隠す値は置き換える）は、最初に当たる
+  `urlPolicies` の項が `no-archive` か `deny` の時と、`document` が `withheld` を持つ時は書かない（MUST NOT）。object は残るので、
+  数は動いた script の数を言い続ける。2 つの object が同じ `url` を持たない（MUST NOT）
+- **互換:** 1.39.0 と後方互換ではない。1.39.0 のパッケージはそこに文字列の配列を持つ。`archive/` の WARC は WARC Profile 1.14.0 のまま
 
 ---
 
