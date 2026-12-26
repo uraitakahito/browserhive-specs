@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>BrowserHive WACZ Profile 1.38.0 (日本語訳)</title>
+<title>BrowserHive WACZ Profile 1.39.0 (日本語訳)</title>
 <!--
   ReSpec は、この repo に同梱した写しを相対パスで読む（../../../assets/js/respec-w3c.js は
   wacz-profile/<版>/ja/ から repo の根まで上る）。Pages は main をそのまま配るので、
@@ -21,7 +21,7 @@
     // 書かなければ行が消えるのではなく、本物の URL を書いたときだけ埋まる。
     //
     // 指す先は動く `latest/ja/` で、その時点で最新の版の写し。転送ではなく、
-    // 版を出すたびに新しい版で上書きする。1.39.0 が出たときにこの文書が最新で
+    // 版を出すたびに新しい版で上書きする。1.40.0 が出たときにこの文書が最新で
     // なくなる —— それを言うのがこの行の役目なので、自分自身ではなく latest を指す。
     latestVersion:
       "https://uraitakahito.github.io/browserhive-specs/wacz-profile/latest/ja/",
@@ -84,7 +84,7 @@
 
 <section id="abstract">
   <p class="note" title="非公式翻訳 (Unofficial translation)">
-    これは BrowserHive WACZ Profile 1.38.0 の日本語訳です。<strong>正典は
+    これは BrowserHive WACZ Profile 1.39.0 の日本語訳です。<strong>正典は
     <a href="../">英語原典</a></strong>であり、判断の根拠にする場面ではそちらを確認してください。
     訳と原典が食い違った場合は原典が優先します。
   </p>
@@ -100,17 +100,21 @@
     これは作業中の草案です。BrowserHive が現在書き出しているものを記述しています。同プロジェクト
     以外での位置づけを持たず、[[WACZ]] の発行者から承認されたものでもありません。
   </p>
-  <p class="note" title="1.38.0 は 1.37.0 と後方互換ではありません">
-    この版は、取り込みの shared worker の交信を、ページの交信と同じく記録します（<a href="#recording-scope"></a> を参照）。
-    前の版はそれを記録せず、producer がレスポンスのヘッダ部を見た shared worker のリクエストを <code>unrecordedUrls</code>
-    に載せ、<code>complete</code> は偽でした。service worker の交信は、引き続き記録しません。パッケージの WARC ファイルは
+  <p class="note" title="1.39.0 は 1.38.0 と後方互換ではありません">
+    この版は、取り込みの service worker の交信を記録し、ページ・そのフレーム・それらが起こす dedicated worker の
+    リクエストに service worker を答えさせません: それらは、service worker が無い時と同じく網に出ます
+    （<a href="#recording-scope"></a> を参照）。前の版は service worker に答えさせ、その自身の交信は何も記録せず、
+    そのリクエストを <code>unrecordedUrls</code> に載せていました。service worker がページに返した応答は、本文なしで
+    記録されていました。この版は <a>settings</a> に <code>serviceWorkers</code> を、member
+    <code>serviceWorkerScripts</code> を（<a href="#service-worker-scripts"></a> を参照）、索引の行に member
+    <code>target</code> と、鍵と時刻を同じくする行どうしの並びを（<a href="#archive-files"></a> を参照）足します。
+    パッケージの WARC ファイルは、引き続き
     <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.14.0/ja/">BrowserHive WARC Profile 1.14.0</a>
-    に適合します。その版は、<code>reason</code> が <code>not-recorded</code> の unfinished request のレコードを、交信を記録しない部分を
-    名指さずに述べ、それをこのプロファイルに任せます。1.37.0 向けのパッケージは shared worker の交信を記録せず、
-    WARC ファイルに WARC Profile 1.13.0 を名乗るので、1.38.0 に適合しません。この版のパッケージも 1.37.0 に適合しません。これは意図されたもので、
+    に適合します。1.38.0 向けのパッケージは <code>serviceWorkers</code> も <code>serviceWorkerScripts</code> も持たないので、
+    1.39.0 に適合しません。この版のパッケージも 1.38.0 に適合しません。これは意図されたもので、
     <a>conformsTo</a> が版を名指ししているのはそのためです —— 古い
     パッケージを持つ読み手も、それが何に対して書かれたかを辿れます。
-    以前の版 —— <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/ja/">1.0.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/ja/">1.1.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/ja/">1.2.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/ja/">1.3.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/ja/">1.4.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/ja/">1.5.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/ja/">1.6.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/ja/">1.7.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/ja/">1.8.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/ja/">1.9.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/ja/">1.10.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/ja/">1.11.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/ja/">1.12.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/ja/">1.13.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/ja/">1.14.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/ja/">1.15.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/ja/">1.16.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/ja/">1.17.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/ja/">1.18.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/ja/">1.19.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/ja/">1.20.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/ja/">1.21.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/ja/">1.22.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/ja/">1.23.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/ja/">1.24.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/ja/">1.25.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/ja/">1.26.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/ja/">1.27.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/ja/">1.28.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/ja/">1.29.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/ja/">1.30.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/ja/">1.31.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/ja/">1.32.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/ja/">1.33.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/ja/">1.34.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/ja/">1.35.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/ja/">1.36.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/ja/">1.37.0</a> —— がそれぞれの URL で公開され続けるのはこの理由によりますが、
+    以前の版 —— <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/ja/">1.0.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/ja/">1.1.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/ja/">1.2.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/ja/">1.3.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/ja/">1.4.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/ja/">1.5.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/ja/">1.6.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/ja/">1.7.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/ja/">1.8.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/ja/">1.9.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/ja/">1.10.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/ja/">1.11.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/ja/">1.12.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/ja/">1.13.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/ja/">1.14.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/ja/">1.15.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/ja/">1.16.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/ja/">1.17.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/ja/">1.18.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/ja/">1.19.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/ja/">1.20.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/ja/">1.21.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/ja/">1.22.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/ja/">1.23.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/ja/">1.24.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/ja/">1.25.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/ja/">1.26.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/ja/">1.27.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/ja/">1.28.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/ja/">1.29.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/ja/">1.30.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/ja/">1.31.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/ja/">1.32.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/ja/">1.33.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/ja/">1.34.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/ja/">1.35.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/ja/">1.36.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/ja/">1.37.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/ja/">1.38.0</a> —— がそれぞれの URL で公開され続けるのはこの理由によりますが、
     BrowserHive はもうそれらを出力しません。
   </p>
   <p class="note" title="なぜ待ちを記録するのか">
@@ -210,7 +214,7 @@
     </p>
     <pre class="json">
 "browserhive:capture": {
-  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/"
+  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.39.0/"
 }</pre>
     <p>
       宣言をここに置き、<code>datapackage.json</code> の <code>profile</code> member に置かないのは、
@@ -285,6 +289,25 @@
     </p>
   </section>
 
+  <section id="service-worker-scripts">
+    <h3><code>serviceWorkerScripts</code></h3>
+    <p>
+      <code>browserhive:capture</code> は member <code>serviceWorkerScripts</code> を持た<em class="rfc2119">なければならない</em>:
+      文字列の配列で、取り込みの間に起きた service worker の script の URL を、1 度ずつ、起きた順に並べたもの。
+      空の配列は、1 つも起きなかったと述べます。
+    </p>
+<pre class="json">
+"serviceWorkerScripts": [
+  "https://shop.example/sw.js"
+]</pre>
+    <p>
+      producer は、ページのリクエストに service worker を答えさせません（<a href="#recording-scope"></a> を参照）。
+      service worker が答えの本文を自分で作る・サーバの送った本文を書き替えるページは、その答えの無い見え方で
+      取り込まれます。この一覧は、それがこのパッケージで違いを生みえたかを読み手に伝えます: 空なら、service worker は
+      動いておらず、それから外した物もありません。
+    </p>
+  </section>
+
   <section id="settings">
     <h3><code>settings</code></h3>
     <p>
@@ -316,6 +339,10 @@
         <tr><td><code>userAgent</code></td><td>string</td><td>はい</td>
             <td>取り込みが送った <code>User-Agent</code>。要求が指定した値を解決した後の値で、
             指定が無ければブラウザ自身の値。</td></tr>
+        <tr><td><code>serviceWorkers</code></td><td>string</td><td>はい</td>
+            <td>取り込みが、ページの service worker をどう扱ったか。値は <code>"bypass"</code> だけ:
+            ページ・そのフレーム・それらが起こす dedicated worker のリクエストは service worker を通らず、
+            service worker 自身の交信は記録された（<a href="#recording-scope"></a> を参照）。後の版が値を足しうる。</td></tr>
         <tr><td><code>behaviors</code></td><td>array of object</td><td>はい</td>
             <td>producer が読み込み後にページに置いた behavior。リクエストが並べた順のまま。
             走り切ったかどうかは問いません。
@@ -376,6 +403,7 @@
   "devicePixelRatios": [1],
   "session": "isolated",
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+  "serviceWorkers": "bypass",
   "behaviors": [
     { "id": "autoscroll", "origin": "builtin" },
     { "id": "autofetch", "origin": "builtin" }
@@ -437,6 +465,7 @@
   "devicePixelRatios": [1, 2],
   "session": "isolated",
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 BrowserHive",
+  "serviceWorkers": "bypass",
   "behaviors": [
     { "id": "autoscroll", "origin": "builtin" },
     { "id": "example.com:gallery", "origin": "custom", "archive": "source" }
@@ -507,8 +536,7 @@
       どれも、この値を <code>User-Agent</code> ヘッダに持た<em class="rfc2119">なければならない</em>（MUST）。
     </p>
     <p class="note">
-      決まりが掛かるのはそのレコードだけです。ページ自身のスクリプトが出す要求は別の値を持ちうるし、
-      service worker の要求はパッケージに入らないことがあります。この値が何であれ、<a>browser</a> は
+      決まりが掛かるのはそのレコードだけです。ページ自身のスクリプトが出す要求は別の値を持ちえます。この値が何であれ、<a>browser</a> は
       取り込みを行ったブラウザを名指し続けるので、読み手はオリジンに何と伝えたかと、実際に何が
       取り込んだかを区別できます。
     </p>
@@ -817,11 +845,7 @@
         [[BROWSERHIVE-WARC-PROFILE]] はそれらにこのレコードを与えません。
       </p>
       <p class="note">
-        同じ URL が、ここと <code>uninterceptedUrls</code> の両方に載ることがあります。ページのリクエストを先へ渡す
-        service worker は、その URL のリクエストを 2 つ作ります: 網に出る自分のリクエスト（ここに載る）と、
-        service worker が答えるページのリクエストです。後者の本文は、producer が本文を読む所を通らないので、
-        <code>uninterceptedUrls</code> に載ります。どちらの一覧も、自分のリクエストについて言うことを言っています。
-        より広く、一覧どうしが互いを除くのはリクエストごとで、URL ごとではありません: 同じ URL の別々のリクエストが
+        一覧どうしが互いを除くのはリクエストごとで、URL ごとではありません: 同じ URL の別々のリクエストが
         違う終わり方をすれば、その URL はここと <code>evictedUrls</code> や <code>interruptedUrls</code> の両方に載りえます。
       </p>
     </section>
@@ -2078,12 +2102,20 @@
     <p>
       ブラウザはページを複数の部分で動かします: 別サイトのフレームはページと別に動き、ページは worker を起こせます。
       パッケージの WARC ファイルは、取り込むページと、それが持つどの深さのフレーム（別サイトのフレームも）と、
-      ページとそれらのフレームが起こす、どの深さの dedicated worker（dedicated worker が起こすものも）と、取り込みの shared worker の交信を、ページ自身の交信と同じく —— 同じレコードで、同じ
+      ページとそれらのフレームが起こす、どの深さの dedicated worker（dedicated worker が起こすものも）と、取り込みの shared worker と service worker の交信を、ページ自身の交信と同じく —— 同じレコードで、同じ
       <a>urlPolicies</a>・<a>contentTypePolicies</a>・上限のもとで —— 記録し<em class="rfc2119">なければならない</em>。
-      producer がその部分を聞き始めるのが遅れて聞けなかった交信は、記録しない部分の交信として（下）申告します。
     </p>
     <p>
-      取り込みの service worker の交信は記録しません。それらの部分のリクエストで、producer が
+      producer は、ページ・そのフレーム・それらが起こす dedicated worker のリクエストに、取り込みの service worker を
+      答えさせ<em class="rfc2119">てはならない</em>: それらのリクエストは、service worker が無い時と同じく網に出て、
+      ページ自身のものとして記録されます。service worker は動き続け、その自身のリクエスト（install の間に出す物など）も
+      ほかと一緒に記録されます。だから、ページと service worker の両方が求めた URL は、リクエストごとに 1 度ずつ記録されます
+      （索引の行の並びは <a href="#archive-files"></a> を参照）。ブラウザは service worker の script のリクエストに応答を
+      報せないので、producer は、ブラウザが応答を先へ渡す前に見たレスポンスのヘッダ部からそれを記録します。そのヘッダ部は、
+      ブラウザがそうしたヘッダ部から外しておく <code>Set-Cookie</code> を持ちません。
+    </p>
+    <p>
+      producer がその部分を聞き始めるのが遅れて聞けなかった交信は、記録しません。そのリクエストで、producer が
       レスポンスのヘッダ部を見たものについて、WARC ファイルは <code>reason</code> が <code>not-recorded</code> の
       unfinished request のレコードを持ち（[[BROWSERHIVE-WARC-PROFILE]]）、<code>unrecordedUrls</code> がその URL を
       載せます（<a href="#completeness-unrecorded"></a> を参照）。取り込むページが開くページも記録しません。
@@ -2121,6 +2153,15 @@
     CDXJ の各行の <code>filename</code> field は、<code>archive/</code> からの相対でファイルを
     名指さ<em class="rfc2119">なければならない</em>（<code>data-001.browserhive.warc.gz</code> であって
     <code>archive/data-001.browserhive.warc.gz</code> ではない）。読み手はディレクトリを自分で前置します。
+  </p>
+  <p>
+    producer が取り込みの service worker か shared worker から聞いたレスポンスの CDXJ の行の JSON は、member
+    <code>target</code>（<code>"service_worker"</code> か <code>"shared_worker"</code>）を持た<em class="rfc2119">なければならない</em>。
+    ページ・そのフレーム・それらが起こす dedicated worker のレスポンスの行は、それを持っては<em class="rfc2119">ならない</em>。
+    検索の鍵と時刻を同じくする行どうしでは、<code>target</code> を持たない行が、持つ行の後ろに来<em class="rfc2119">なければならない</em>。
+    それぞれの中では、行は字の順に並びます。アーカイブしたページを配る読み手は、鍵と時刻を同じくする行の最後を残すので、
+    worker がページと同じ秒に同じ URL を取った時、配られるのはページ自身が受けたレスポンスになります。<code>target</code> を
+    知らない読み手は、それを無視します。
   </p>
   <p>
     [[BROWSERHIVE-WARC-PROFILE]] が定める <code>metadata</code> レコード —— body not kept・

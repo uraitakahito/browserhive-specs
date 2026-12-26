@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.39.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.39.0/) | 2026-12-27 | ページのリクエストに service worker を答えさせず（迂回）、service worker 自身の交信を記録する。`settings.serviceWorkers`・`serviceWorkerScripts`・索引の行の `target` と、鍵と時刻を同じくする行の並びを足す |
 | [1.38.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/) | 2026-12-27 | 取り込みの shared worker の交信を、ページと同じく記録する（`#recording-scope`）。service worker は引き続き記録しない。`archive/` の WARC を WARC Profile 1.14.0 に上げる |
 | [1.37.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/) | 2026-12-26 | `settings.limits` に 4 つ目の member `maxPendingRequests`（producer がリクエストを追う表の大きさ。超えると追うのを止め、`evictedUrls` に載る）を足し、`limits` が 4 つの member を 1 以上の整数で持つことを MUST にする。WARC Profile は 1.13.0 のまま |
 | [1.36.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/) | 2026-12-26 | パッケージが記録するブラウザの部分（ページ・どの深さのフレーム・dedicated worker）を節 `#recording-scope` に定め、`completeness` に 7 つ目の一覧 `unrecordedUrls`（記録しない部分へ届いたレスポンスの URL）を足す。`complete` はこれも空のときだけ真。`archive/` の WARC を WARC Profile 1.13.0 に上げる |
@@ -89,6 +90,33 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 同じ型が戻らないよう、CI（`build.yml` の assets の job）に 2 つの検査を足した: WARC の例の `Content-Length` が本文のバイト数と
 合うこと、ja の冒頭の版が置き場の版と合うこと。
+
+---
+
+## 1.39.0
+
+ページ・そのフレーム・それらが起こす dedicated worker のリクエストに、取り込みの service worker を答えさせず、
+service worker 自身の交信を記録する（CAPTURE-598・CEO の決め「案 C」）。1.38.0 までは service worker に答えさせ、
+その自身のリクエストは記録せずに `unrecordedUrls` に載せ、service worker がページに返した応答は本文なしで記録していた。
+再生するビューアは service worker を動かさないので、そうした応答は再生で空になり、同じ取り込みの絵と食い違っていた。
+
+- **`#recording-scope`:** 記録する部分に service worker を足した。producer はページ・フレーム・dedicated worker の
+  リクエストに service worker を答えさせてはならない（MUST NOT）。それらは網に出て、ページのものとして記録する。
+  service worker は動き続け、その自身のリクエスト（install の間の物など）も記録する。service worker の script には
+  ブラウザが応答を報せないので、producer が見たヘッダ部から記録し、そのヘッダ部は `Set-Cookie` を持たない。
+  聞き始めが遅れた交信だけが `not-recorded` で名乗られる
+- **`settings.serviceWorkers`:** 文字列で MUST。値は `"bypass"` だけ（後の版が値を足しうる）
+- **`serviceWorkerScripts`（新しい節 `#service-worker-scripts`）:** 取り込みの間に起きた service worker の script の
+  URL の配列で MUST。空なら service worker は動いておらず、迂回が見え方を変えた所も無い
+- **索引（`#archive-files`）:** service worker か shared worker から聞いたレスポンスの行は `target`
+  （`"service_worker"`・`"shared_worker"`）を持ち（MUST）、ページの木の行は持たない（MUST NOT）。鍵と時刻を同じくする
+  行どうしでは、`target` を持たない行が後ろに来る（MUST）。ビューア（wabac）は同じ URL・同じ秒の行の最後を残すので、
+  worker が同じ秒に同じ URL を取っても、ページ自身が受けたレスポンスが配られる
+- 事実と合わなくなった説明を直した: userAgent の節の「service worker の要求はパッケージに入らないことがある」、
+  unrecordedUrls の節の service worker の素通しの例（同じ URL がここと `uninterceptedUrls` の両方に載る）
+- 例の JSON の `settings` に `"serviceWorkers": "bypass"`
+- **互換:** 1.38.0 と後方互換ではない。1.38.0 までのパッケージは `serviceWorkers` も `serviceWorkerScripts` も持たない。
+  `archive/` の WARC は WARC Profile 1.14.0 のまま
 
 ---
 
