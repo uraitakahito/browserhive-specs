@@ -20,7 +20,8 @@ WARC のレコードの決まりは [browserhive-warc-spec](https://github.com/u
 
 | 仕様 | 版 | 日本語訳 |
 |---|---|---|
-| [BrowserHive WACZ Profile](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/) | **1.38.0** | [あり](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/ja/) |
+| [BrowserHive WACZ Profile](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.39.0/) | **1.39.0** | [あり](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.39.0/ja/) |
+| [BrowserHive WACZ Profile](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/) | 1.38.0 | [あり](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/ja/) |
 | [BrowserHive WACZ Profile](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/) | 1.37.0 | [あり](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/ja/) |
 | [BrowserHive WACZ Profile](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/) | 1.36.0 | [あり](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/ja/) |
 | [BrowserHive WACZ Profile](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/) | 1.35.0 | [あり](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/ja/) |
@@ -102,4 +103,4 @@ CI（`.github/workflows/build.yml`）は公開の経路に居らず、`main` へ
 公開が CI を通らないので、壊れた原稿の merge を止められるのはこの検査だけ —— だから赤は merge を止める。同梱した ReSpec が上流から
 離れていないかは、`.github/workflows/respec-drift.yml` が週に 1 回見る。
 
-ローカルで見るには `wacz-profile/1.38.0/index.html` をブラウザで開く。
+ローカルで見るには `wacz-profile/1.39.0/index.html` をブラウザで開く。
