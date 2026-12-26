@@ -52,6 +52,8 @@ jobs:
           - wacz-profile/1.36.0/ja
           - wacz-profile/1.37.0
           - wacz-profile/1.37.0/ja
+          - wacz-profile/1.38.0
+          - wacz-profile/1.38.0/ja
           - wacz-profile/1.28.0
           - wacz-profile/1.28.0/ja
           - wacz-profile/1.27.0
