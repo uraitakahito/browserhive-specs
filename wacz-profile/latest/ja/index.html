@@ -784,7 +784,8 @@
       <p>
         producer は、ブラウザのある部分の交信を記録し、ほかの部分の交信は記録しません
         （<a href="#recording-scope"></a> を参照）。リクエストを通し、それへのレスポンスのヘッダ部が届いたのを見たのに、
-        ブラウザが交信の残りを記録しない部分へ報せたとき、producer は <code>reason</code> が <code>not-recorded</code> の
+        交信のほかを何も記録しなかったとき —— 多くは、ブラウザが残りを producer の記録しない部分へ報せたため ——
+        producer は <code>reason</code> が <code>not-recorded</code> の
         <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-unfinished-requests">unfinished request のレコード</a>
         （[[BROWSERHIVE-WARC-PROFILE]]）を書き、パッケージはそのレスポンスの本文を持ちません。
       </p>

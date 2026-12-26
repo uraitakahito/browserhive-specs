@@ -895,9 +895,10 @@
       <p>
         The producer records the exchanges of some parts of the browser and not
         of others (see <a href="#recording-scope"></a>). When it lets a request
-        through and sees the header section of a response to it arrive, but the
-        browser reports the rest of the exchange to a part it does not record,
-        it writes a
+        through and sees the header section of a response to it arrive, but
+        records nothing else of the exchange &mdash; typically because the
+        browser reports the rest of it to a part the producer does not record
+        &mdash; it writes a
         <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-unfinished-requests">record of an unfinished request</a>
         whose <code>reason</code> is <code>not-recorded</code>
         ([[BROWSERHIVE-WARC-PROFILE]]), and the package holds no body of that
