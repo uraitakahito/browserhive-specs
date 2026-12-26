@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>BrowserHive WACZ Profile 1.36.0</title>
+<title>BrowserHive WACZ Profile 1.37.0</title>
 <!--
   ReSpec is the copy bundled in this repository, loaded by a relative path:
   ../../assets/js/respec-w3c.js climbs from wacz-profile/<version>/ to the
@@ -27,7 +27,7 @@
     //
     // It points at the moving `latest/`, a copy of whichever version is newest.
     // It is not a redirect: each release overwrites it with the new version. That
-    // is what makes the row still true once 1.36.0 exists: this document would
+    // is what makes the row still true once 1.38.0 exists: this document would
     // then no longer be the latest, and saying so is the row's whole job.
     latestVersion:
       "https://uraitakahito.github.io/browserhive-specs/wacz-profile/latest/",
@@ -103,32 +103,25 @@
     no standing beyond that project and is not endorsed by the publishers of
     [[WACZ]].
   </p>
-  <p class="note" title="1.36.0 is not backward compatible with 1.35.0">
-    This version says which parts of the browser a package records (see
-    <a href="#recording-scope"></a>): the page, the frames it holds at any
-    depth, frames from other sites included, and the dedicated workers they
-    start. It adds a seventh list to <a>completeness</a>,
-    <code>unrecordedUrls</code>: URLs of responses whose header section the
-    producer saw arrive but of whose exchange it recorded nothing else
-    &mdash; typically because they reached a part of the browser it does not
-    record, such as a service worker or a shared worker &mdash; so the package
-    holds none of their bodies (see
-    <a href="#completeness-unrecorded"></a>), and <code>complete</code> is true
-    only when it too is empty. Such a request is not counted in
-    <code>interruptedUrls</code>. The WARC files of a package conform to
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/">BrowserHive WARC Profile 1.13.0</a>,
-    which defines the record of an unfinished request with the reason
-    <code>not-recorded</code> that the list is read against. A package written
-    against 1.35.0 has no <code>unrecordedUrls</code>, does not record the
-    exchanges of frames from other sites and of workers, and names WARC Profile
-    1.12.0 in its WARC files, so it does not conform to 1.36.0, and a package
-    of this version does not conform to 1.35.0.
+  <p class="note" title="1.37.0 is not backward compatible with 1.36.0">
+    This version records a fourth line in <code>limits</code> of
+    <a>settings</a>, <code>maxPendingRequests</code>: the size of the table in
+    which the producer follows requests, past which it stops following some of
+    them (see <a href="#completeness-evicted"></a>), so that a reader of a
+    package whose <code>evictedUrls</code> is not empty can tell which line the
+    capture crossed. It also requires <code>limits</code> to contain its four
+    members, where earlier versions required only that <code>limits</code> be
+    present. The WARC files of a package still conform to
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/">BrowserHive WARC Profile 1.13.0</a>.
+    A package written against 1.36.0 has no <code>maxPendingRequests</code>, so
+    it does not conform to 1.37.0, and a package of this version does not
+    conform to 1.36.0.
     That is why
     <a>conformsTo</a> names a version: a reader holding an older package can
     still tell what it was written against.
     Earlier versions &mdash;
     <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/">1.0.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/">1.1.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/">1.2.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/">1.3.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/">1.4.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/">1.5.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/">1.6.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/">1.7.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/">1.8.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/">1.9.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/">1.10.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/">1.11.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/">1.12.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/">1.13.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/">1.14.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/">1.15.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/">1.16.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/">1.17.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/">1.18.0</a>,
-    <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/">1.19.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/">1.20.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/">1.21.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/">1.22.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/">1.23.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/">1.24.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/">1.25.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/">1.26.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/">1.27.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/">1.28.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/">1.29.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/">1.30.0</a> <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/">1.31.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/">1.32.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/">1.33.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/">1.34.0</a> and <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/">1.35.0</a> &mdash; remain published at their own URLs for that reason, but BrowserHive no longer produces them.
+    <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/">1.19.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/">1.20.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/">1.21.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/">1.22.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/">1.23.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/">1.24.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/">1.25.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/">1.26.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/">1.27.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/">1.28.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/">1.29.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/">1.30.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/">1.31.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/">1.32.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/">1.33.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/">1.34.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/">1.35.0</a> and <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/">1.36.0</a> &mdash; remain published at their own URLs for that reason, but BrowserHive no longer produces them.
   </p>
   <p class="note" title="Why the wait is recorded">
     A capture has to decide when a page is ready to be taken, and every way of
@@ -240,7 +233,7 @@
     </p>
     <pre class="json">
 "browserhive:capture": {
-  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/"
+  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/"
 }</pre>
     <p>
       The declaration is carried here rather than in the
@@ -398,7 +391,11 @@
             <td>The caps that were in force for this capture. Members
             <code>maxResponseBytes</code> and <code>maxTaskBytes</code>, the body caps, and
             <code>maxWarcBytes</code>, the size at which a new WARC file is started
-            (see <a href="#archive-files"></a>). All three integers, in bytes.</td></tr>
+            (see <a href="#archive-files"></a>), all three in bytes; and
+            <code>maxPendingRequests</code>, the size of the table in which the
+            producer follows requests across the page and the frames and workers
+            it records (see <a href="#completeness-evicted"></a>). All four
+            integers, 1 or more.</td></tr>
         <tr><td><code>urlPolicies</code></td><td>array of object</td><td>yes</td>
             <td>What the capture did about each URL pattern that was in force,
             <strong>in the order the patterns were evaluated</strong>. See
@@ -433,7 +430,8 @@
   "limits": {
     "maxResponseBytes": 20971520,
     "maxTaskBytes": 209715200,
-    "maxWarcBytes": 1000000000
+    "maxWarcBytes": 1000000000,
+    "maxPendingRequests": 5000
   },
   "urlPolicies": [
     { "pattern": "*://*.example-analytics.com/*", "action": "deny" }
@@ -501,7 +499,8 @@
   "limits": {
     "maxResponseBytes": 20971520,
     "maxTaskBytes": 209715200,
-    "maxWarcBytes": 1000000000
+    "maxWarcBytes": 1000000000,
+    "maxPendingRequests": 5000
   },
   "urlPolicies": [],
   "contentTypePolicies": [{ "prefix": "video/", "action": "no-body" }]
@@ -531,12 +530,28 @@
       that produced them.
     </p>
     <p>
+      <code>maxPendingRequests</code> is not a body cap either. It is the size of
+      the table in which the producer follows requests that have not ended,
+      counted across the page and the frames and the workers it records (see
+      <a href="#recording-scope"></a>). The main thing the producer does past it
+      is to stop following one of those requests, which is then listed in
+      <code>evictedUrls</code> (see <a href="#completeness-evicted"></a>). It is
+      recorded here so that a reader who finds that list not empty can tell
+      which line the capture crossed, and that a capture made with a higher
+      line could have kept those exchanges.
+    </p>
+    <p>
       <code>limits</code> <em class="rfc2119">MUST</em> be present even when no
-      body was dropped. It is the only place the archive can say
+      body was dropped, and it <em class="rfc2119">MUST</em> contain
+      <code>maxResponseBytes</code>, <code>maxTaskBytes</code>,
+      <code>maxWarcBytes</code> and <code>maxPendingRequests</code>, each an
+      integer, 1 or more. It is the only place the archive can say
       <em>which line</em> a truncated body crossed &mdash; a
       <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-bodies-not-kept">record of a body not kept</a>
       carries the fact and the actual size, but whether that size was too much
-      is only legible next to the line.
+      is only legible next to the line. The same holds for a request the
+      producer stopped following: the record of an unfinished request says that
+      it stopped, not how many requests it was following when it did.
     </p>
     <p class="note">
       The <code>truncatedUrls</code> member of <a>completeness</a> does
@@ -861,7 +876,9 @@
         whose <code>reason</code> is <code>evicted</code>
         ([[BROWSERHIVE-WARC-PROFILE]]), and nothing more about the request.
         Whatever the browser reported about it afterwards, the package holds
-        nothing of its exchange.
+        nothing of its exchange. The size of the table past which the producer
+        stops following requests is recorded in <code>maxPendingRequests</code>
+        of <code>limits</code> (see <a>settings</a>).
       </p>
       <p>
         A URL <em class="rfc2119">MUST</em> be listed in <code>evictedUrls</code>
