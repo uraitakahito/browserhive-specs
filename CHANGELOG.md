@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.37.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/) | 2026-12-26 | `settings.limits` に 4 つ目の member `maxPendingRequests`（producer がリクエストを追う表の大きさ。超えると追うのを止め、`evictedUrls` に載る）を足し、`limits` が 4 つの member を 1 以上の整数で持つことを MUST にする。WARC Profile は 1.13.0 のまま |
 | [1.36.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/) | 2026-12-26 | パッケージが記録するブラウザの部分（ページ・どの深さのフレーム・dedicated worker）を節 `#recording-scope` に定め、`completeness` に 7 つ目の一覧 `unrecordedUrls`（記録しない部分へ届いたレスポンスの URL）を足す。`complete` はこれも空のときだけ真。`archive/` の WARC を WARC Profile 1.13.0 に上げる |
 | [1.35.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/) | 2026-12-26 | `completeness` に 6 つ目の一覧 `evictedUrls`（producer が終わる前に追うのを止めたリクエストの URL）を足し、`complete` はこれも空のときだけ真。そのリクエストは `interruptedUrls` に数えない。`archive/` の WARC を WARC Profile 1.12.0 に上げる |
 | [1.34.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/) | 2026-12-26 | `completeness` に 5 つ目の一覧 `interruptedUrls`（ページが受け始めたのに、リクエストが終わらなかったので持たない本文の URL）を足し、`complete` はこれも空のときだけ真。`archive/` の WARC を WARC Profile 1.11.0 に上げる |
@@ -77,6 +78,25 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 同じ型が戻らないよう、CI（`build.yml` の assets の job）に 2 つの検査を足した: WARC の例の `Content-Length` が本文のバイト数と
 合うこと、ja の冒頭の版が置き場の版と合うこと。
+
+---
+
+## 1.37.0
+
+`settings.limits` に、producer がリクエストを追う表の大きさ（`maxPendingRequests`）を足した（CAPTURE-602）。1.35.0 から、この線を
+超えて追うのを止めたリクエストは `evictedUrls` が名乗るが、どの線で撮ったかはパッケージに無く、読み手は「線を上げて撮り直せば
+戻るか」を読めなかった。
+
+- **`maxPendingRequests`:** `limits` の新しい member。1 以上の整数で、ページと、記録するフレームと worker をまたいで数える。
+  超えて producer がすることの主なものは追い出し（`#completeness-evicted`）で、それだけとは定めない
+- **`limits` の member の MUST:** 1.36.0 までは、`limits` が在ることだけが MUST で、member は表の説明が挙げるだけだった。この版から
+  `limits` は `maxResponseBytes`・`maxTaskBytes`・`maxWarcBytes`・`maxPendingRequests` を、それぞれ 1 以上の整数で持たなければ
+  ならない（MUST）
+- `#completeness-evicted` から、追うのを止める線が `limits` に記録されることを指した。例の JSON 2 つに `maxPendingRequests`
+- **互換:** 1.36.0 と後方互換ではない。1.36.0 までのパッケージは `maxPendingRequests` を持たない。仕様の「認識しない member を
+  無視する」の決まりは `browserhive:capture` の member について言うので、`limits` の中の member には及ぶと書いていない。ただし
+  今の読み手（wacz-validator・capture-player など）は `limits` の member を数えも断りもしないので、この版のパッケージをそのまま
+  読める。`archive/` の WARC は WARC Profile 1.13.0 のまま
 
 ---
 
