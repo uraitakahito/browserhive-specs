@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.35.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/) | 2026-12-26 | `completeness` に 6 つ目の一覧 `evictedUrls`（producer が終わる前に追うのを止めたリクエストの URL）を足し、`complete` はこれも空のときだけ真。そのリクエストは `interruptedUrls` に数えない。`archive/` の WARC を WARC Profile 1.12.0 に上げる |
 | [1.34.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/) | 2026-12-26 | `completeness` に 5 つ目の一覧 `interruptedUrls`（ページが受け始めたのに、リクエストが終わらなかったので持たない本文の URL）を足し、`complete` はこれも空のときだけ真。`archive/` の WARC を WARC Profile 1.11.0 に上げる |
 | [1.33.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/) | 2026-12-25 | `archive/` の WARC を WARC Profile 1.10.0 に上げる。URI が http(s) の URL である（またはそれで終わる）レコードの `WARC-Target-URI` が RFC 3986 の認めない字を持ちうることを、WACZ 1.1.1 の求めから外れるただ 1 つの例外として Conformance に書く |
 | [1.32.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/) | 2026-12-23 | behavior と preload のスクリプトのコードを、要求がパッケージに入れないよう頼める。行は `source` の代わりに `digest`（nonce とコードの SHA-256）を持つ。行の profile は `/2`、`settings` の項目に `archive` |
@@ -77,6 +78,24 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 合うこと、ja の冒頭の版が置き場の版と合うこと。
 
 ---
+
+## 1.35.0
+
+`completeness` に、producer が追うのを止めた（追い出した）リクエストの一覧を足した（CAPTURE-594）。BrowserHive は、同時に進む
+リクエストが上限（`maxPendingRequests`）を超えると古いものから追うのを止め、WARC に何も書かなかった。1.34.0 までの
+`completeness` はそれを言わず、主文書を追い出した取り込みでも `complete` は真のままだった。
+
+- **`evictedUrls`:** 新しい member（節 `#completeness-evicted`）。パッケージの WARC が、`reason` が `evicted` で、`method` が `HEAD` で
+  なく、`status` を持つなら送る本文を持つレスポンスのもので、`endUnobservable` も `bodyOmitted` も持たない unfinished request の
+  レコードを持つ URL を載せる。`status` は求めない。全部を持つ URL は載せない。コードポイント順・同じ URL は 1 度
+- **用心の側に倒す:** `status` の無いレコードは、ページがレスポンスを受けなかったとは言わない（producer が追うのを止めた後に
+  受けたかもしれない）ので載せる。そのため、実は本文を持たずに終わったリクエストの URL も載りうる。冒頭の `completeness` の定めと
+  節「Security and privacy considerations」の「実証的に保持していない本文」に、この一覧の例外を書いた
+- **`interruptedUrls`:** `reason` が `evicted` のレコードを数えない（`evictedUrls` が言う）
+- **`complete`:** 6 つの配列がすべて空のときに限り真
+- **隠すシークレット:** `evictedUrls` の URL も置き換える対象に足した
+- **archive/ の WARC:** BrowserHive WARC Profile 1.12.0 に上げた（追うのを止めたリクエストに `reason: evicted` の記録を求める版）
+- **互換:** 1.34.0 と後方互換ではない。1.34.0 までのパッケージは `evictedUrls` を持たず、WARC で WARC Profile 1.11.0 を名乗る
 
 ## 1.34.0
 
