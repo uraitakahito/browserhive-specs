@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.36.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/) | 2026-12-26 | パッケージが記録するブラウザの部分（ページ・どの深さのフレーム・dedicated worker）を節 `#recording-scope` に定め、`completeness` に 7 つ目の一覧 `unrecordedUrls`（記録しない部分へ届いたレスポンスの URL）を足す。`complete` はこれも空のときだけ真。`archive/` の WARC を WARC Profile 1.13.0 に上げる |
 | [1.35.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/) | 2026-12-26 | `completeness` に 6 つ目の一覧 `evictedUrls`（producer が終わる前に追うのを止めたリクエストの URL）を足し、`complete` はこれも空のときだけ真。そのリクエストは `interruptedUrls` に数えない。`archive/` の WARC を WARC Profile 1.12.0 に上げる |
 | [1.34.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/) | 2026-12-26 | `completeness` に 5 つ目の一覧 `interruptedUrls`（ページが受け始めたのに、リクエストが終わらなかったので持たない本文の URL）を足し、`complete` はこれも空のときだけ真。`archive/` の WARC を WARC Profile 1.11.0 に上げる |
 | [1.33.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/) | 2026-12-25 | `archive/` の WARC を WARC Profile 1.10.0 に上げる。URI が http(s) の URL である（またはそれで終わる）レコードの `WARC-Target-URI` が RFC 3986 の認めない字を持ちうることを、WACZ 1.1.1 の求めから外れるただ 1 つの例外として Conformance に書く |
@@ -76,6 +77,26 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 同じ型が戻らないよう、CI（`build.yml` の assets の job）に 2 つの検査を足した: WARC の例の `Content-Length` が本文のバイト数と
 合うこと、ja の冒頭の版が置き場の版と合うこと。
+
+---
+
+## 1.36.0
+
+パッケージが記録するブラウザの部分を定め、記録しない部分へ届いたレスポンスの一覧を `completeness` に足した（CAPTURE-420）。
+1.35.0 までの BrowserHive は取り込むページの target しか聞かず、別サイトの iframe（文書も中の要求も）と worker の要求は
+WARC に入らないのに、`complete` は真のままだった。
+
+- **記録する範囲:** 新しい節 `#recording-scope`（Archive files の下）。WARC は、取り込むページ・それが持つどの深さのフレーム
+  （別サイトのフレームも）・それらが起こす dedicated worker の交信を、ページ自身と同じレコードと方針・上限で記録しなければ
+  ならない（MUST）。service worker と shared worker の交信は記録せず、レスポンスのヘッダ部を見たリクエストを名乗る。
+  聞き始めるのが遅れて聞けなかった交信も同じく名乗る
+- **`unrecordedUrls`:** 新しい member（節 `#completeness-unrecorded`）。パッケージの WARC が、`reason` が `not-recorded` で、
+  `method` と `status` が本文を送るレスポンスのものである unfinished request のレコードを持つ URL を載せる（全部を持つ URL は除く）。
+  本文を読むためにまだ留めていたレスポンスは載らない（WARC Profile 1.13.0 がそのレコードを与えない）
+- service worker が素通しした要求は、網の側が `unrecordedUrls` に、ページの側が `uninterceptedUrls` に載りうることを注に書いた
+- `interruptedUrls` は `reason: not-recorded` の記録を数えない。`endUnobservable` の注を、この版より前の producer の書いたものに
+- `complete` は 7 つの配列から。例の JSON・整列（URL の配列 6 つ）・別の member にする訳・隠すシークレットの置き換えの対象
+- `archive/` の WARC を WARC Profile 1.13.0 に。sotd の後方互換の注と前の版の一覧
 
 ---
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>BrowserHive WACZ Profile 1.35.0</title>
+<title>BrowserHive WACZ Profile 1.36.0</title>
 <!--
   ReSpec is the copy bundled in this repository, loaded by a relative path:
   ../../assets/js/respec-w3c.js climbs from wacz-profile/<version>/ to the
@@ -77,9 +77,9 @@
       // 固定する —— 名乗る版が変われば、この profile の版も上がる。
       "BROWSERHIVE-WARC-PROFILE": {
         title: "BrowserHive WARC Profile",
-        href: "https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/",
+        href: "https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/",
         publisher: "BrowserHive",
-        version: "1.12.0",
+        version: "1.13.0",
       },
     },
     lint: false,
@@ -103,26 +103,30 @@
     no standing beyond that project and is not endorsed by the publishers of
     [[WACZ]].
   </p>
-  <p class="note" title="1.35.0 is not backward compatible with 1.34.0">
-    This version adds a sixth list to <a>completeness</a>,
-    <code>evictedUrls</code>: URLs of requests the producer stopped tracking
-    before they ended, to bound the memory it uses, so the package holds
-    nothing of their exchange (see <a href="#completeness-evicted"></a>), and
-    <code>complete</code> is true only when it too is empty. Such a request is
-    no longer counted in <code>interruptedUrls</code>. The WARC files of a
-    package conform to
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/">BrowserHive WARC Profile 1.12.0</a>,
-    which requires the record of an unfinished request with the reason
-    <code>evicted</code> that the list is read against. A package written
-    against 1.34.0 has no <code>evictedUrls</code> and names WARC Profile
-    1.11.0 in its WARC files, so it does not conform to 1.35.0, and a package
-    of this version does not conform to 1.34.0.
+  <p class="note" title="1.36.0 is not backward compatible with 1.35.0">
+    This version says which parts of the browser a package records (see
+    <a href="#recording-scope"></a>): the page, the frames it holds at any
+    depth, frames from other sites included, and the dedicated workers they
+    start. It adds a seventh list to <a>completeness</a>,
+    <code>unrecordedUrls</code>: URLs of responses that reached a part of the
+    browser whose exchanges the producer does not record, such as a service
+    worker or a shared worker, so the package holds none of their bodies (see
+    <a href="#completeness-unrecorded"></a>), and <code>complete</code> is true
+    only when it too is empty. Such a request is not counted in
+    <code>interruptedUrls</code>. The WARC files of a package conform to
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/">BrowserHive WARC Profile 1.13.0</a>,
+    which defines the record of an unfinished request with the reason
+    <code>not-recorded</code> that the list is read against. A package written
+    against 1.35.0 has no <code>unrecordedUrls</code>, does not record the
+    exchanges of frames from other sites and of workers, and names WARC Profile
+    1.12.0 in its WARC files, so it does not conform to 1.36.0, and a package
+    of this version does not conform to 1.35.0.
     That is why
     <a>conformsTo</a> names a version: a reader holding an older package can
     still tell what it was written against.
     Earlier versions &mdash;
     <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/">1.0.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/">1.1.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/">1.2.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/">1.3.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/">1.4.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/">1.5.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/">1.6.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/">1.7.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/">1.8.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/">1.9.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/">1.10.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/">1.11.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/">1.12.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/">1.13.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/">1.14.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/">1.15.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/">1.16.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/">1.17.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/">1.18.0</a>,
-    <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/">1.19.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/">1.20.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/">1.21.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/">1.22.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/">1.23.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/">1.24.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/">1.25.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/">1.26.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/">1.27.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/">1.28.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/">1.29.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/">1.30.0</a> <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/">1.31.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/">1.32.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/">1.33.0</a> and <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/">1.34.0</a> &mdash; remain published at their own URLs for that reason, but BrowserHive no longer produces them.
+    <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/">1.19.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/">1.20.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/">1.21.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/">1.22.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/">1.23.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/">1.24.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/">1.25.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/">1.26.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/">1.27.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/">1.28.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/">1.29.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/">1.30.0</a> <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/">1.31.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/">1.32.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/">1.33.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/">1.34.0</a> and <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/">1.35.0</a> &mdash; remain published at their own URLs for that reason, but BrowserHive no longer produces them.
   </p>
   <p class="note" title="Why the wait is recorded">
     A capture has to decide when a page is ready to be taken, and every way of
@@ -183,7 +187,7 @@
     in <code>archive/</code> can hold, in the <code>WARC-Target-URI</code> of a
     record whose URI is an <code>http</code> or <code>https</code> URL or ends
     with one, characters that RFC 3986 does not allow, and so fall outside what WARC 1.1 requires of that field (see
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#target-uri-characters">Characters of the target URI</a>
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#target-uri-characters">Characters of the target URI</a>
     there). This specification adds requirements. Apart from that exception, it
     removes none, and it relaxes none.
   </p>
@@ -234,7 +238,7 @@
     </p>
     <pre class="json">
 "browserhive:capture": {
-  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/"
+  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/"
 }</pre>
     <p>
       The declaration is carried here rather than in the
@@ -528,7 +532,7 @@
       <code>limits</code> <em class="rfc2119">MUST</em> be present even when no
       body was dropped. It is the only place the archive can say
       <em>which line</em> a truncated body crossed &mdash; a
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-bodies-not-kept">record of a body not kept</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-bodies-not-kept">record of a body not kept</a>
       carries the fact and the actual size, but whether that size was too much
       is only legible next to the line.
     </p>
@@ -601,7 +605,8 @@
       <code>browserhive:capture</code> <em class="rfc2119">MUST</em> contain a
       member <dfn>completeness</dfn>, the package's own account of what it does
       not hold: the bodies it is missing, the requests the producer stopped
-      tracking, and the targets that crashed.
+      tracking, the responses that reached a part of the browser it does not
+      record, and the targets that crashed.
     </p>
     <table class="simple">
       <thead>
@@ -616,7 +621,7 @@
         <tr><td><code>uninterceptedUrls</code></td><td>array of string</td><td>yes</td>
             <td>URLs whose body crossed the wire but the producer could not
             obtain as bytes, so the archive holds none (see
-            <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#response-payloads">Response payloads</a> in
+            <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#response-payloads">Response payloads</a> in
             [[BROWSERHIVE-WARC-PROFILE]]).</td></tr>
         <tr><td><code>interruptedUrls</code></td><td>array of string</td><td>yes</td>
             <td>URLs whose response the page began to receive but whose body the
@@ -626,11 +631,15 @@
             <td>URLs of requests the producer stopped tracking before they
             ended, so the archive holds nothing of their exchange (see
             <a href="#completeness-evicted"></a>).</td></tr>
+        <tr><td><code>unrecordedUrls</code></td><td>array of string</td><td>yes</td>
+            <td>URLs of responses that reached a part of the browser whose
+            exchanges the producer does not record, so the archive holds none of
+            their bodies (see <a href="#completeness-unrecorded"></a>).</td></tr>
         <tr><td><code>crashedTargets</code></td><td>array of object</td><td>yes</td>
             <td>Targets other than the main document whose renderer crashed during
             the capture (see <a href="#completeness-crashed-targets"></a>).</td></tr>
         <tr><td><code>complete</code></td><td>boolean</td><td>yes</td>
-            <td><code>true</code> if and only if all six arrays are empty.</td></tr>
+            <td><code>true</code> if and only if all seven arrays are empty.</td></tr>
       </tbody>
     </table>
     <pre class="json">
@@ -640,12 +649,13 @@
   "uninterceptedUrls": [],
   "interruptedUrls": [],
   "evictedUrls": [],
+  "unrecordedUrls": [],
   "crashedTargets": [],
   "complete": true
 }</pre>
     <p>
       A capture that lost no response body and no target takes this shape. <code>complete</code> is
-      derived from the six arrays, so six empty arrays alongside
+      derived from the seven arrays, so seven empty arrays alongside
       <code>false</code> never occur.
     </p>
     <p>
@@ -653,7 +663,7 @@
       producer could not obtain as bytes is not listed here and does not make
       <code>complete</code> false: its <code>request</code> record says it is
       missing, with <code>WARC-Truncated: unspecified</code> (see
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#request-payloads">Request payloads</a> in
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#request-payloads">Request payloads</a> in
       [[BROWSERHIVE-WARC-PROFILE]]).
     </p>
     <p>
@@ -675,6 +685,7 @@
     "https://example.com/media/intro.mp4"
   ],
   "evictedUrls": [],
+  "unrecordedUrls": [],
   "crashedTargets": [],
   "complete": false
 }</pre>
@@ -686,11 +697,11 @@
       request before its body ended. A URL dropped twice still appears once.
     </p>
     <p>
-      The five arrays of URLs <em class="rfc2119">MUST</em> be sorted by code point,
+      The six arrays of URLs <em class="rfc2119">MUST</em> be sorted by code point,
       so that two captures of the same page produce comparable output.
     </p>
     <p>
-      The five are separate members because they call for different responses.
+      The six are separate members because they call for different responses.
       A <code>304</code> is the origin's doing and cannot be recovered from
       here; a body dropped at a limit is this side's doing and returns if the
       limit is raised; a body that was not intercepted is the producer's failure,
@@ -698,7 +709,9 @@
       was cut short by the page or the browser, or by the producer stopping too
       soon, and raising a limit does not bring it back; a request the producer
       stopped tracking was dropped at a limit of the producer on the requests it
-      tracks, and returns if that limit is raised.
+      tracks, and returns if that limit is raised; a response that reached a
+      part of the browser the producer does not record is outside what this
+      producer records, and no setting brings it back.
     </p>
     <p>
       Responses that legitimately carry no body
@@ -722,7 +735,7 @@
     <p>
       The WARC describes the same bodies one record at a time: each response
       recorded without the body the server sent carries a
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-bodies-not-kept">record of a body not kept</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-bodies-not-kept">record of a body not kept</a>
       ([[BROWSERHIVE-WARC-PROFILE]]), whose <code>truncated</code> says why. The
       URLs of bodies dropped at a size limit &mdash; <code>too-large</code> and
       <code>task-cap</code> &mdash; are listed in <code>truncatedUrls</code>,
@@ -771,7 +784,7 @@
         the producer stops recording before the body arrives or before it has
         obtained the body. The producer then writes no <code>response</code>
         record but a
-        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-unfinished-requests">record of an unfinished request</a>
+        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-unfinished-requests">record of an unfinished request</a>
         ([[BROWSERHIVE-WARC-PROFILE]]), and the page used a body the package does
         not hold.
       </p>
@@ -789,7 +802,9 @@
         record gives does not matter, except that a record whose
         <code>reason</code> is <code>evicted</code> is not counted here: its URL
         is listed in <code>evictedUrls</code> instead (see
-        <a href="#completeness-evicted"></a>).
+        <a href="#completeness-evicted"></a>). Nor is a record whose
+        <code>reason</code> is <code>not-recorded</code>: its URL is listed in
+        <code>unrecordedUrls</code> (see <a href="#completeness-unrecorded"></a>).
       </p>
       <p>
         A package <dfn>holds the whole body</dfn> of a URL when one of its
@@ -805,7 +820,7 @@
         length is enough. Here a <code>response</code> record
         holds a body when its method and status are those of a response that
         sends a body and no
-        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-bodies-not-kept">record of a body not kept</a>
+        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-bodies-not-kept">record of a body not kept</a>
         refers to it. <code>ETag</code> values are compared as written, the weak
         prefix <code>W/</code> included; records that all lack the header count as
         carrying the same one. A <code>206</code> whose <code>Content-Range</code>
@@ -822,8 +837,11 @@
       </p>
       <p class="note">
         A request whose end the producer could not observe &mdash; its record
-        carries <code>endUnobservable</code>, as for the document of a frame from
-        another site or the script of a worker &mdash; is outside this member. Its
+        carries <code>endUnobservable</code>, as producers before this version
+        wrote for the document of a frame from another site or the script of a
+        worker &mdash; is outside this member. A producer of this version records
+        those, and writes a record whose <code>reason</code> is
+        <code>not-recorded</code> where the end went to a part it does not record. Its
         record does not say that it did not finish, and this version does not say
         whether the package holds its body.
       </p>
@@ -835,7 +853,7 @@
         The producer can stop tracking a request before it ends, to bound the
         memory it uses when a page has more requests in flight than it tracks.
         It then writes a
-        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-unfinished-requests">record of an unfinished request</a>
+        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-unfinished-requests">record of an unfinished request</a>
         whose <code>reason</code> is <code>evicted</code>
         ([[BROWSERHIVE-WARC-PROFILE]]), and nothing more about the request.
         Whatever the browser reported about it afterwards, the package holds
@@ -869,6 +887,49 @@
         <code>bodyOmitted</code> is not listed, for the reasons given for
         <code>interruptedUrls</code>. Nor is a request withheld by a policy: the
         producer writes no record of an unfinished request for it.
+      </p>
+    </section>
+
+    <section id="completeness-unrecorded">
+      <h4><code>unrecordedUrls</code></h4>
+      <p>
+        The producer records the exchanges of some parts of the browser and not
+        of others (see <a href="#recording-scope"></a>). When it lets a request
+        through and sees the header section of a response to it arrive, but the
+        browser reports the rest of the exchange to a part it does not record,
+        it writes a
+        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-unfinished-requests">record of an unfinished request</a>
+        whose <code>reason</code> is <code>not-recorded</code>
+        ([[BROWSERHIVE-WARC-PROFILE]]), and the package holds no body of that
+        response.
+      </p>
+      <p>
+        A URL <em class="rfc2119">MUST</em> be listed in
+        <code>unrecordedUrls</code> when, and only when, a WARC file of the
+        package holds a record of an unfinished request for it whose
+        <code>reason</code> is <code>not-recorded</code>, whose
+        <code>method</code> and <code>status</code> are those of a response that
+        sends a body (not one to a <code>HEAD</code> request, and not status
+        <code>1xx</code>, <code>204</code>, <code>205</code>, <code>3xx</code> or
+        <code>304</code>) &mdash; unless the package <a>holds the whole body</a>
+        of the URL.
+      </p>
+      <p>
+        A response the producer was still holding back to read its body when it
+        stopped recording is not listed: the page had received nothing of it, and
+        [[BROWSERHIVE-WARC-PROFILE]] gives such a request no record whose
+        <code>reason</code> is <code>not-recorded</code>. Nor is a request
+        withheld by a policy, or one whose body a policy omitted: the producer
+        writes no such record for them.
+      </p>
+      <p class="note">
+        The same URL can be listed both here and in
+        <code>uninterceptedUrls</code>. A service worker that passes a request
+        of the page on makes two requests of it: its own, which reaches the
+        network and is listed here, and the page's, which the service worker
+        answers, so its body does not cross the wire where the producer reads
+        bodies and is listed in <code>uninterceptedUrls</code>. Each list says
+        what it says of its own request.
       </p>
     </section>
 
@@ -910,6 +971,7 @@
   "uninterceptedUrls": [],
   "interruptedUrls": [],
   "evictedUrls": [],
+  "unrecordedUrls": [],
   "crashedTargets": [
     {
       "type": "iframe",
@@ -1329,11 +1391,11 @@
       the capture copies the document, whether it did. A snapshot is a copy of
       the document in the page's main frame as it stood at that stage, recorded
       in the WARC
-      (<a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#snapshots">Snapshots</a>
+      (<a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#snapshots">Snapshots</a>
       in [[BROWSERHIVE-WARC-PROFILE]]). With the snapshot of a stage, the
       producer copies the documents of the page's frames that it can read,
       as frame snapshots
-      (<a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#frame-snapshots">Frame snapshots</a>
+      (<a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#frame-snapshots">Frame snapshots</a>
       there), and the entry of the stage says which. The array
       <em class="rfc2119">MUST</em> hold an entry for <code>"after-load"</code>
       and, when the capture ran a behavior (when <code>behaviors</code> in
@@ -1459,7 +1521,7 @@
         <code>frames</code> and <code>frameCounts</code> say what became of
         the page's frames at the stage of the entry. [[BROWSERHIVE-WARC-PROFILE]]
         says which frames are
-        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#dfn-numbered-frame">numbered frames</a>,
+        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#dfn-numbered-frame">numbered frames</a>,
         how they are numbered, and how a frame snapshot is recorded.
       </p>
       <p>
@@ -1569,7 +1631,7 @@
       the package holds a screenshot of that stage, and why when it holds
       none. A screenshot is a picture of the page as the browser showed it at
       that stage, recorded in the WARC
-      (<a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#screenshots">Screenshots</a>
+      (<a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#screenshots">Screenshots</a>
       in [[BROWSERHIVE-WARC-PROFILE]]) as two records: a <code>resource</code>
       record that holds the picture, under a <code>WARC-Target-URI</code> that
       begins <code>urn:browserhive:screenshot:</code>, and a
@@ -1712,13 +1774,13 @@
           either, as it holds no line the page wrote to the log, whichever
           document wrote it.</li>
       <li>A WARC file in <code>archive/</code> holds a
-          <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-withheld-requests">record of a withheld request</a>
+          <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-withheld-requests">record of a withheld request</a>
           whose <code>action</code> is <code>no-archive</code>, and that
           record either carries the <code>resourceType</code>
           <code>Document</code>, <code>Image</code> or <code>Media</code>, or
           carries no <code>resourceType</code>.</li>
       <li>A WARC file in <code>archive/</code> holds a
-          <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-bodies-not-kept">record of a body not kept</a>
+          <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-bodies-not-kept">record of a body not kept</a>
           whose <code>truncated</code> is <code>url-policy</code>, and the
           line of <code>trace/events.jsonl</code> whose <code>record</code>
           names the <code>response</code> record that record refers to (see
@@ -2064,7 +2126,7 @@
       all is for the requester to decide, and the
       <code>robots-policy: ignore</code> of a <code>warcinfo</code> record
       says so (see
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#warcinfo">The warcinfo record</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#warcinfo">The warcinfo record</a>
       in [[BROWSERHIVE-WARC-PROFILE]]). This member does not change that. Nor
       does the producer check what the declaration claims: not that
       <code>robots.txt</code> disallowed the URL, not that the exemption
@@ -2290,10 +2352,10 @@
   <p>
     Every WARC file in <code>archive/</code> <em class="rfc2119">MUST</em>
     conform to
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/">BrowserHive WARC Profile 1.12.0</a>, and its
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/">BrowserHive WARC Profile 1.13.0</a>, and its
     <code>warcinfo</code> record <em class="rfc2119">MUST</em> name that
     version in <code>conformsTo</code> (see
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#warcinfo">The warcinfo record</a> there). That
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#warcinfo">The warcinfo record</a> there). That
     specification fixes the records: their payloads, the records in which the
     values of hidden secrets are replaced, the records of bodies not
     kept, of unfinished requests, of withheld requests and of windows not
@@ -2303,6 +2365,31 @@
     of one exchange, those of one snapshot, those of one frame snapshot and
     those of one screenshot share a file.
   </p>
+  <section id="recording-scope">
+    <h3>What is recorded</h3>
+    <p>
+      A browser runs a page in more than one part: frames from other sites run
+      apart from the page, and a page can start workers. The WARC files of a
+      package <em class="rfc2119">MUST</em> record the exchanges of the page
+      being captured, of the frames it holds at any depth, frames from other
+      sites included, and of the dedicated workers the page and those frames
+      start, as they record those of the page itself: the same records, under the
+      same <a>urlPolicies</a>, <a>contentTypePolicies</a> and limits. An exchange
+      of those parts that the producer could not hear, because it began to
+      listen to the part too late, is reported as one of a part it does not
+      record (below).
+    </p>
+    <p>
+      They do not record the exchanges of the service workers and shared workers
+      of the capture. For a request of those parts whose response header section
+      the producer saw, a WARC file holds a record of an unfinished request whose
+      <code>reason</code> is <code>not-recorded</code>
+      ([[BROWSERHIVE-WARC-PROFILE]]), and <code>unrecordedUrls</code> lists its
+      URL (see <a href="#completeness-unrecorded"></a>). A page the captured page
+      opens is not recorded either; the producer does not let the page open one
+      (see <a href="#windows"></a>).
+    </p>
+  </section>
   <p>
     The <code>archive/</code> directory <em class="rfc2119">MUST</em> contain
     only files named <code>data-NNN.browserhive.warc.gz</code>, where
@@ -2452,7 +2539,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     which is the document as the server sent it. A reader that reads the
     <code>data-browserhive-snapshot</code> attribute of the frame's element
     may show the frame snapshot that the attribute names instead
-    (<a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#frame-snapshot-references">Naming a frame snapshot from its parent</a>
+    (<a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#frame-snapshot-references">Naming a frame snapshot from its parent</a>
     in [[BROWSERHIVE-WARC-PROFILE]]), and finds it through the CDXJ index.
   </p>
   <p class="note" title="Which entry a reader opens first">
@@ -2532,14 +2619,14 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     </table>
     <p>
       The record a <code>deny</code> or <code>no-archive</code> entry leaves is a
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-withheld-requests">record of a withheld request</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-withheld-requests">record of a withheld request</a>
       ([[BROWSERHIVE-WARC-PROFILE]]). Its <code>action</code> is the entry's
       <code>action</code>, and its <code>pattern</code>
       <em class="rfc2119">MUST</em> be the entry's <code>pattern</code>, spelled
       exactly as it appears here, so that a reader can find the entry. A
       <code>no-body</code> entry leaves no such record: the exchange is recorded
       as usual, and its absent body is described by a
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-bodies-not-kept">record of a body not kept</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-bodies-not-kept">record of a body not kept</a>
       whose <code>truncated</code> is <code>url-policy</code> &mdash; never as a
       body dropped at a size limit (see <a>completeness</a>).
     </p>
@@ -2627,7 +2714,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
   </p>
   <p>
     Each time the page asked for one is recorded in the WARC as a
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-windows-not-opened">record of a window not opened</a>
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-windows-not-opened">record of a window not opened</a>
     ([[BROWSERHIVE-WARC-PROFILE]]). No request was sent for the window's
     document, so the record is written whether or not an entry of
     <a>urlPolicies</a> matches the URL, and it is not a record of a withheld
@@ -2655,7 +2742,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     A request may supply values in confidence for the behaviors to read, and
     <a>settings</a> records their names. A behavior can send such a value over
     the network and a page can show it, so the capture meets it in what it
-    records. The <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#redacted-records">Redacted records</a> section of [[BROWSERHIVE-WARC-PROFILE]] defines the
+    records. The <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#redacted-records">Redacted records</a> section of [[BROWSERHIVE-WARC-PROFILE]] defines the
     terms <em>secret</em>, <em>hidden secret</em>, <em>occurrence</em>,
     <em>redacted record</em> and <em>text body</em>, and says what a single WARC
     file does about them. This section says which secrets of a package are
@@ -2720,8 +2807,8 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     <ul>
       <li><code>url</code> in <a>document</a>;</li>
       <li>the URLs in <code>bodylessUrls</code>, <code>truncatedUrls</code>,
-          <code>uninterceptedUrls</code>, <code>interruptedUrls</code> and
-          <code>evictedUrls</code>, and <code>url</code> in
+          <code>uninterceptedUrls</code>, <code>interruptedUrls</code>,
+          <code>evictedUrls</code> and <code>unrecordedUrls</code>, and <code>url</code> in
           <code>crashedTargets</code> (see <a>completeness</a>);</li>
       <li><code>url</code> on each line and each node of
           <code>accessibility/axtree.jsonl</code>;</li>
@@ -4110,7 +4197,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
       long it took, the trace would be a second place to read what was to be
       left out, and a policy that held for the WARC would not hold for the
       package. The line therefore carries no more than the
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-withheld-requests">record of a withheld request</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-withheld-requests">record of a withheld request</a>
       does &mdash; that the page asked for the URL, by which method, for what
       kind of resource, and what the producer decided &mdash; and when. The
       order of the lines still shows one thing about the response. When the
@@ -4202,7 +4289,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     <p class="note" title="The trace and the records of the WARC">
       A line whose <code>outcome</code> is <code>"not-archived"</code> or
       <code>"denied"</code> is a request for which the WARC holds a
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-withheld-requests">record of a withheld request</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-withheld-requests">record of a withheld request</a>
       whose <code>action</code> is <code>no-archive</code> or
       <code>deny</code>, and a line that carries <code>record</code> is an
       exchange whose records the WARC holds. For a request that failed or had
@@ -4708,12 +4795,12 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     have carried no body. It does not assert that the bodies it
     does hold are what the origin served. Nor does <code>complete</code> say that
     no body was dropped for holding the value of a hidden secret: a
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#records-of-bodies-not-kept">record of a body not kept</a>
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#records-of-bodies-not-kept">record of a body not kept</a>
     whose <code>truncated</code> is <code>secret</code> says that.
   </p>
   <p>
     What a conforming package does assert about the bodies it holds is the
-    subject of the <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/#payloads">Payloads</a> section of
+    subject of the <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/#payloads">Payloads</a> section of
     [[BROWSERHIVE-WARC-PROFILE]]: they are the bytes that crossed the wire,
     so a payload digest is a digest of what the origin sent, not of a copy the
     producer re-encoded. The exception is a redacted record whose
