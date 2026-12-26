@@ -97,7 +97,8 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 取り込みの shared worker の交信を、ページの交信と同じく記録する（CAPTURE-598）。1.36.0 から 1.37.0 までは、shared worker の
 リクエストは記録せず、producer がレスポンスのヘッダ部を見たものを `unrecordedUrls` に載せていたので、shared worker を使う
 ページのパッケージは `complete` が偽になり、再生でも worker が答えなかった。shared worker のリクエストは取り込むページの
-リクエストと重ならない（ページは shared worker を通らない）ので、記録しても同じ URL の記録が 2 つにならない。
+リクエストと重ならない（ページは shared worker を通らない）ので、service worker の素通しと違い、1 つの要求が shared worker の側と
+ページの側の 2 つの記録にならない。
 
 - **`#recording-scope`:** 記録する部分に「取り込みの shared worker」を足した。同じレコードで、同じ `urlPolicies`・
   `contentTypePolicies`・上限のもとで記録する（MUST）。記録しないのは service worker だけになり、その文から shared worker を外した
