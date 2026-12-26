@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>BrowserHive WACZ Profile 1.35.0 (日本語訳)</title>
+<title>BrowserHive WACZ Profile 1.36.0 (日本語訳)</title>
 <!--
   ReSpec は、この repo に同梱した写しを相対パスで読む（../../../assets/js/respec-w3c.js は
   wacz-profile/<版>/ja/ から repo の根まで上る）。Pages は main をそのまま配るので、
@@ -71,9 +71,9 @@
       // 固定する —— 名乗る版が変われば、この profile の版も上がる。参照は英語原典を指す。
       "BROWSERHIVE-WARC-PROFILE": {
         title: "BrowserHive WARC Profile",
-        href: "https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/",
+        href: "https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/",
         publisher: "BrowserHive",
-        version: "1.12.0",
+        version: "1.13.0",
       },
     },
     lint: false,
@@ -84,7 +84,7 @@
 
 <section id="abstract">
   <p class="note" title="非公式翻訳 (Unofficial translation)">
-    これは BrowserHive WACZ Profile 1.35.0 の日本語訳です。<strong>正典は
+    これは BrowserHive WACZ Profile 1.36.0 の日本語訳です。<strong>正典は
     <a href="../">英語原典</a></strong>であり、判断の根拠にする場面ではそちらを確認してください。
     訳と原典が食い違った場合は原典が優先します。
   </p>
@@ -100,19 +100,22 @@
     これは作業中の草案です。BrowserHive が現在書き出しているものを記述しています。同プロジェクト
     以外での位置づけを持たず、[[WACZ]] の発行者から承認されたものでもありません。
   </p>
-  <p class="note" title="1.35.0 は 1.34.0 と後方互換ではありません">
-    この版は、<a>completeness</a> に 6 つ目の一覧 <code>evictedUrls</code> を足します: producer が、
-    使うメモリを抑えるために、終わる前に追うのを止めたリクエストの URL で、パッケージはその交信の何も持ちません
-    （<a href="#completeness-evicted"></a> を参照）。<code>complete</code> は、これも空のときだけ真です。
-    そうしたリクエストは、もう <code>interruptedUrls</code> には数えません。パッケージの WARC ファイルは
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/">BrowserHive WARC Profile 1.12.0</a>
-    に適合します。同仕様が、この一覧と照らす、<code>reason</code> が <code>evicted</code> の
-    unfinished request のレコードを求めます。1.34.0 向けのパッケージは <code>evictedUrls</code> を持たず、
-    WARC ファイルで WARC Profile 1.11.0 を名乗るので、1.35.0 に適合しません。この版のパッケージも
-    1.34.0 に適合しません。これは意図されたもので、
+  <p class="note" title="1.36.0 は 1.35.0 と後方互換ではありません">
+    この版は、パッケージがブラウザのどの部分を記録するかを述べます（<a href="#recording-scope"></a> を参照）:
+    ページと、それが持つどの深さのフレーム（別サイトのフレームも）と、それらが起こす dedicated worker です。
+    また <a>completeness</a> に 7 つ目の一覧 <code>unrecordedUrls</code> を足します: producer がヘッダ部の届いたのを
+    見たのに、交信のほかを何も記録しなかったレスポンスの URL で —— 多くは、producer が記録しないブラウザの部分
+    （service worker や shared worker など）へ届いたもの —— パッケージはその本文を持ちません
+    （<a href="#completeness-unrecorded"></a> を参照）。<code>complete</code> は、これも空のときだけ真です。
+    そうしたリクエストは <code>interruptedUrls</code> には数えません。パッケージの WARC ファイルは
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/">BrowserHive WARC Profile 1.13.0</a>
+    に適合します。同仕様が、この一覧と照らす、<code>reason</code> が <code>not-recorded</code> の
+    unfinished request のレコードを定めます。1.35.0 向けのパッケージは <code>unrecordedUrls</code> を持たず、
+    別サイトのフレームと worker の交信を記録せず、WARC ファイルで WARC Profile 1.12.0 を名乗るので、1.36.0 に
+    適合しません。この版のパッケージも 1.35.0 に適合しません。これは意図されたもので、
     <a>conformsTo</a> が版を名指ししているのはそのためです —— 古い
     パッケージを持つ読み手も、それが何に対して書かれたかを辿れます。
-    以前の版 —— <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/ja/">1.0.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/ja/">1.1.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/ja/">1.2.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/ja/">1.3.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/ja/">1.4.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/ja/">1.5.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/ja/">1.6.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/ja/">1.7.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/ja/">1.8.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/ja/">1.9.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/ja/">1.10.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/ja/">1.11.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/ja/">1.12.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/ja/">1.13.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/ja/">1.14.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/ja/">1.15.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/ja/">1.16.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/ja/">1.17.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/ja/">1.18.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/ja/">1.19.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/ja/">1.20.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/ja/">1.21.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/ja/">1.22.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/ja/">1.23.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/ja/">1.24.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/ja/">1.25.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/ja/">1.26.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/ja/">1.27.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/ja/">1.28.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/ja/">1.29.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/ja/">1.30.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/ja/">1.31.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/ja/">1.32.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/ja/">1.33.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/ja/">1.34.0</a> —— がそれぞれの URL で公開され続けるのはこの理由によりますが、
+    以前の版 —— <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/ja/">1.0.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/ja/">1.1.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/ja/">1.2.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/ja/">1.3.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/ja/">1.4.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/ja/">1.5.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/ja/">1.6.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/ja/">1.7.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/ja/">1.8.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/ja/">1.9.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/ja/">1.10.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/ja/">1.11.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/ja/">1.12.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/ja/">1.13.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/ja/">1.14.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/ja/">1.15.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/ja/">1.16.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/ja/">1.17.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/ja/">1.18.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/ja/">1.19.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/ja/">1.20.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/ja/">1.21.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/ja/">1.22.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/ja/">1.23.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/ja/">1.24.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/ja/">1.25.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/ja/">1.26.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/ja/">1.27.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/ja/">1.28.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/ja/">1.29.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/ja/">1.30.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/ja/">1.31.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/ja/">1.32.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/ja/">1.33.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/ja/">1.34.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/ja/">1.35.0</a> —— がそれぞれの URL で公開され続けるのはこの理由によりますが、
     BrowserHive はもうそれらを出力しません。
   </p>
   <p class="note" title="なぜ待ちを記録するのか">
@@ -165,7 +168,7 @@
     [[BROWSERHIVE-WARC-PROFILE]] から受け継ぐ物で、<code>archive/</code> の WARC ファイルは、
     URI が <code>http</code> か <code>https</code> の URL である（またはそれで終わる）レコードの
     <code>WARC-Target-URI</code> に、RFC 3986 が認めない字を持つことがあり、そのとき WARC 1.1 がその欄に求めることから外れます（同仕様の
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#target-uri-characters">Characters of the target URI</a>
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#target-uri-characters">Characters of the target URI</a>
     を参照）。本仕様は要求を<em>追加</em>します。その例外のほかは、取り除くことも、緩めることもしません。
   </p>
   <p>
@@ -212,7 +215,7 @@
     </p>
     <pre class="json">
 "browserhive:capture": {
-  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/"
+  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/"
 }</pre>
     <p>
       宣言をここに置き、<code>datapackage.json</code> の <code>profile</code> member に置かないのは、
@@ -477,7 +480,7 @@
       本文が 1 つも落とされなかった場合でも <code>limits</code> は存在し
       <em class="rfc2119">なければならない</em>。切り詰めが<em>どの線</em>を超えたのかを
       アーカイブが言える場所は、ここだけです ——
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>は落とした事実と
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>は落とした事実と
       実際の大きさを運びますが、その大きさが多すぎたかどうかは線と並べて初めて分かります。
     </p>
     <p class="note">
@@ -536,7 +539,7 @@
     <h3><code>completeness</code></h3>
     <p>
       <code>browserhive:capture</code> は、そのパッケージが保持していないもの —— 欠けている本文と、
-      producer が追うのを止めたリクエストと、落ちた target —— についての自身の申告である <dfn>completeness</dfn> member を持た<em class="rfc2119">なければならない</em>。
+      producer が追うのを止めたリクエストと、producer が記録しない部分へ届いたレスポンスと、落ちた target —— についての自身の申告である <dfn>completeness</dfn> member を持た<em class="rfc2119">なければならない</em>。
     </p>
     <table class="simple">
       <thead>
@@ -551,18 +554,22 @@
         <tr><td><code>uninterceptedUrls</code></td><td>array of string</td><td>はい</td>
             <td>本文は wire を渡ったが、producer がバイト列として得られなかったので、
             アーカイブが本文を持たない URL（[[BROWSERHIVE-WARC-PROFILE]] の
-            <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#response-payloads">Response payloads</a> を参照）。</td></tr>
+            <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#response-payloads">Response payloads</a> を参照）。</td></tr>
         <tr><td><code>interruptedUrls</code></td><td>array of string</td><td>はい</td>
             <td>ページがレスポンスを受け始めたのに、リクエストが終わらなかったので、アーカイブが本文を
             持たない URL（<a href="#completeness-interrupted"></a> を参照）。</td></tr>
         <tr><td><code>evictedUrls</code></td><td>array of string</td><td>はい</td>
             <td>producer が終わる前に追うのを止めたので、アーカイブがその交信の何も持たない
             リクエストの URL（<a href="#completeness-evicted"></a> を参照）。</td></tr>
+        <tr><td><code>unrecordedUrls</code></td><td>array of string</td><td>はい</td>
+            <td>producer がヘッダ部の届いたのを見たのに、交信のほかを何も記録しなかったので（多くは、記録しない
+            ブラウザの部分へ届いたため）、アーカイブが本文を持たないレスポンスの URL
+            （<a href="#completeness-unrecorded"></a> を参照）。</td></tr>
         <tr><td><code>crashedTargets</code></td><td>array of object</td><td>はい</td>
             <td>取り込みの間に renderer が落ちた、主文書以外の target
             （<a href="#completeness-crashed-targets"></a> を参照）。</td></tr>
         <tr><td><code>complete</code></td><td>boolean</td><td>はい</td>
-            <td>6 つの配列がすべて空のとき、かつそのときに限り <code>true</code>。</td></tr>
+            <td>7 つの配列がすべて空のとき、かつそのときに限り <code>true</code>。</td></tr>
       </tbody>
     </table>
     <pre class="json">
@@ -572,19 +579,20 @@
   "uninterceptedUrls": [],
   "interruptedUrls": [],
   "evictedUrls": [],
+  "unrecordedUrls": [],
   "crashedTargets": [],
   "complete": true
 }</pre>
     <p>
-      レスポンスの本文も target も欠けなかった取り込みはこの形になります。<code>complete</code> は 6 つの配列から
-      導かれるので、空の配列 6 つと <code>false</code> という組み合わせは現れません。
+      レスポンスの本文も target も欠けなかった取り込みはこの形になります。<code>complete</code> は 7 つの配列から
+      導かれるので、空の配列 7 つと <code>false</code> という組み合わせは現れません。
     </p>
     <p>
       これらの member が数える本文は、レスポンスの本文です。producer がバイト列として得られなかった
       リクエストの本文はここに載らず、<code>complete</code> を <code>false</code> にもしません。
       欠けていることは、その <code>request</code> レコードが <code>WARC-Truncated: unspecified</code> で
       言います（[[BROWSERHIVE-WARC-PROFILE]] の
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#request-payloads">Request payloads</a> を参照）。
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#request-payloads">Request payloads</a> を参照）。
     </p>
     <p>
       次は、4 つの理由すべてで本文を欠いた取り込みです:
@@ -605,6 +613,7 @@
     "https://example.com/media/intro.mp4"
   ],
   "evictedUrls": [],
+  "unrecordedUrls": [],
   "crashedTargets": [],
   "complete": false
 }</pre>
@@ -616,16 +625,17 @@
       同じ URL が 2 回落ちても、配列には 1 度だけ現れます。
     </p>
     <p>
-      同じページの 2 つの取り込みを比較できるよう、URL の 5 つの配列はコードポイント順に整列されて
+      同じページの 2 つの取り込みを比較できるよう、URL の 6 つの配列はコードポイント順に整列されて
       <em class="rfc2119">いなければならない</em>。
     </p>
     <p>
-      5 つが別の member なのは、求められる対応が違うからです。<code>304</code> はオリジン側の
+      6 つが別の member なのは、求められる対応が違うからです。<code>304</code> はオリジン側の
       事情でここからは回復できません。上限で落とした本文はこちら側の事情で、上限を上げれば
       戻ります。取り込めなかった本文は producer の失敗で、リクエストの設定をどう変えても戻りません。
       終わらなかった本文は、ページかブラウザが途中で止めたか、producer が記録を止めるのが早かった
       もので、上限を上げても戻りません。producer が追うのを止めたリクエストは、producer が追うリクエストの数の
-      上限で落としたもので、その上限を上げれば戻ります。
+      上限で落としたもので、その上限を上げれば戻ります。producer が記録しない部分へ届いたレスポンスは、
+      この producer の記録する範囲の外にあり、どの設定でも戻りません。
     </p>
     <p>
       正当に本文を持たないレスポンスを列挙しては<em class="rfc2119">ならない</em> ——
@@ -646,7 +656,7 @@
     <p>
       WARC は、同じ本文をレコード 1 つずつで述べます。サーバが送った本文を持たずに記録した
       応答には、それぞれ
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>
       （[[BROWSERHIVE-WARC-PROFILE]]）が付き、その <code>truncated</code> が理由を言います。
       サイズ上限で落とした本文 —— <code>too-large</code> と <code>task-cap</code> —— の URL は
       <code>truncatedUrls</code> に、バイト列として得られなかった本文 ——
@@ -689,7 +699,7 @@
         ページが出したリクエストは、レスポンスを受け始めた後でも、それを受けずに終わることが
         あります: ページかブラウザが取り消す、接続が切れる、あるいは producer が、本文が届く前か
         本文を得る前に記録を止める。そのとき producer は <code>response</code> レコードを書かず、
-        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-unfinished-requests">unfinished request のレコード</a>
+        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-unfinished-requests">unfinished request のレコード</a>
         （[[BROWSERHIVE-WARC-PROFILE]]）を書きます。ページは、パッケージの持たない本文を使ったことに
         なります。
       </p>
@@ -703,7 +713,8 @@
         —— パッケージがその URL の<a>本文を全部持つ</a>ときを除いて。レコードがどの
         <code>reason</code> を言うかは問いません。ただし、<code>reason</code> が <code>evicted</code> の
         レコードはここに数えず、その URL は <code>evictedUrls</code> に載せます
-        （<a href="#completeness-evicted"></a> を参照）。
+        （<a href="#completeness-evicted"></a> を参照）。<code>reason</code> が <code>not-recorded</code> の
+        レコードも数えず、その URL は <code>unrecordedUrls</code> に載せます（<a href="#completeness-unrecorded"></a> を参照）。
       </p>
       <p>
         パッケージがある URL の<dfn data-lt="holds the whole body|本文を全部持つ">本文を全部持つ</dfn>のは、
@@ -714,7 +725,7 @@
         覆うときです。長さか <code>ETag</code> の違うほかの <code>206</code> が同じ URL に在っても妨げません:
         そうした組ごとに別々に足し合わせ、どれか 1 組が自分の長さを覆えば足ります。ここで <code>response</code> レコードが本文を持つとは、そのメソッドとステータスが
         送る本文を持つレスポンスのもので、それを指す
-        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>が
+        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>が
         無いことです。<code>ETag</code> の値は書かれたとおりに比べ、弱い印の <code>W/</code> も含めます。
         どれもヘッダを持たないレコードは、同じものを持つと数えます。<code>Content-Range</code> が範囲を
         持たない（<code>bytes */N</code>）か長さが分からない（<code>/*</code>）<code>206</code> は、何も
@@ -728,7 +739,9 @@
       </p>
       <p class="note">
         producer が終わりを観測できなかったリクエスト —— そのレコードが <code>endUnobservable</code> を
-        持つもの。別サイトのフレームの文書や worker の script など —— は、この member の外にあります。
+        持つもの。この版より前の producer が、別サイトのフレームの文書や worker の script に書いたもの —— は、
+        この member の外にあります。この版の producer はそれらを記録し、終わりが記録しない部分へ行ったものには
+        <code>reason</code> が <code>not-recorded</code> のレコードを書きます。
         そのレコードはリクエストが終わらなかったとは言わず、この版は、パッケージがその本文を持つかを
         言いません。
       </p>
@@ -740,7 +753,7 @@
         producer は、ページが同時に進めているリクエストが producer の追う数より多いとき、使うメモリを抑えるために、
         終わる前のリクエストを追うのを止めることがあります。そのとき producer は、<code>reason</code> が
         <code>evicted</code> の
-        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-unfinished-requests">unfinished request のレコード</a>
+        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-unfinished-requests">unfinished request のレコード</a>
         （[[BROWSERHIVE-WARC-PROFILE]]）を書き、そのリクエストについてはそれ以上何も書きません。その後に
         ブラウザが何を報せても、パッケージはその交信の何も持ちません。
       </p>
@@ -765,6 +778,39 @@
         レコードが <code>endUnobservable</code> か <code>bodyOmitted</code> を持つリクエストは、
         <code>interruptedUrls</code> と同じ理由で載せません。方針によって差し止めたリクエストも載せません:
         producer はそれに unfinished request のレコードを書きません。
+      </p>
+    </section>
+
+    <section id="completeness-unrecorded">
+      <h4><code>unrecordedUrls</code></h4>
+      <p>
+        producer は、ブラウザのある部分の交信を記録し、ほかの部分の交信は記録しません
+        （<a href="#recording-scope"></a> を参照）。リクエストを通し、それへのレスポンスのヘッダ部が届いたのを見たのに、
+        交信のほかを何も記録しなかったとき —— 多くは、ブラウザが残りを producer の記録しない部分へ報せたため ——
+        producer は <code>reason</code> が <code>not-recorded</code> の
+        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-unfinished-requests">unfinished request のレコード</a>
+        （[[BROWSERHIVE-WARC-PROFILE]]）を書き、パッケージはそのレスポンスの本文を持ちません。
+      </p>
+      <p>
+        URL は、パッケージの WARC ファイルが、その URL について、<code>reason</code> が <code>not-recorded</code> で、
+        <code>method</code> と <code>status</code> が本文を送るレスポンスのもの（<code>HEAD</code> リクエストへのものでなく、
+        ステータスが <code>1xx</code>・<code>204</code>・<code>205</code>・<code>3xx</code>・<code>304</code> でない）である
+        unfinished request のレコードを持つとき、かつそのときに限り、<code>unrecordedUrls</code> に載ら
+        <em class="rfc2119">なければならない</em> —— パッケージがその URL の<a>本文を全部持つ</a>ときを除いて。
+      </p>
+      <p>
+        producer が記録を止めたとき、本文を読むためにまだ留めていたレスポンスは載りません: ページはその何も受けておらず、
+        [[BROWSERHIVE-WARC-PROFILE]] はそうしたリクエストに <code>reason</code> が <code>not-recorded</code> のレコードを
+        与えません。方針で差し止めたリクエストと、方針で本文を省いたリクエストも載りません:
+        [[BROWSERHIVE-WARC-PROFILE]] はそれらにこのレコードを与えません。
+      </p>
+      <p class="note">
+        同じ URL が、ここと <code>uninterceptedUrls</code> の両方に載ることがあります。ページのリクエストを先へ渡す
+        service worker は、その URL のリクエストを 2 つ作ります: 網に出る自分のリクエスト（ここに載る）と、
+        service worker が答えるページのリクエストです。後者の本文は、producer が本文を読む所を通らないので、
+        <code>uninterceptedUrls</code> に載ります。どちらの一覧も、自分のリクエストについて言うことを言っています。
+        より広く、一覧どうしが互いを除くのはリクエストごとで、URL ごとではありません: 同じ URL の別々のリクエストが
+        違う終わり方をすれば、その URL はここと <code>evictedUrls</code> や <code>interruptedUrls</code> の両方に載りえます。
       </p>
     </section>
 
@@ -803,6 +849,7 @@
   "uninterceptedUrls": [],
   "interruptedUrls": [],
   "evictedUrls": [],
+  "unrecordedUrls": [],
   "crashedTargets": [
     {
       "type": "iframe",
@@ -1184,10 +1231,10 @@
       述べる配列の <dfn>snapshots</dfn> member を持たなければなりません
       （<em class="rfc2119">MUST</em>）。写しは、その時点のページの主フレームの文書の姿を写した
       もので、WARC に記録されます（[[BROWSERHIVE-WARC-PROFILE]] の
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#snapshots">Snapshots</a>）。
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#snapshots">Snapshots</a>）。
       ある時点の写しと一緒に、producer はページのフレームのうち読める文書をフレームの写しとして
       写し（同仕様の
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#frame-snapshots">Frame snapshots</a>）、
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#frame-snapshots">Frame snapshots</a>）、
       その時点の項目がどれを写したかを述べます。配列は、<code>"after-load"</code> の項目と、取り込みが behavior を走らせたとき
       （<a>settings</a> の <code>behaviors</code> が空でないとき）はその後に
       <code>"after-capture-scripts"</code> の項目を持たなければならず（<em class="rfc2119">MUST</em>）、
@@ -1297,7 +1344,7 @@
       <p>
         <code>frames</code> と <code>frameCounts</code> は、その項目の時点でページのフレームが
         どうなったかを述べます。どのフレームが
-        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#dfn-numbered-frame">番号を付けるフレーム</a>か、
+        <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#dfn-numbered-frame">番号を付けるフレーム</a>か、
         番号の付け方、フレームの写しの記録の仕方は [[BROWSERHIVE-WARC-PROFILE]] が述べます。
       </p>
       <p>
@@ -1390,7 +1437,7 @@
       述べる配列の <dfn>screenshots</dfn> member を持たなければなりません
       （<em class="rfc2119">MUST</em>）。スクリーンショットは、その時点に browser が見せていた、
       取り込んだページの画像で、WARC に 2 つのレコードで記録されます（[[BROWSERHIVE-WARC-PROFILE]] の
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#screenshots">Screenshots</a>）:
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#screenshots">Screenshots</a>）:
       画像を持つ <code>resource</code> レコード —— その <code>WARC-Target-URI</code> は
       <code>urn:browserhive:screenshot:</code> で始まります —— と、その画像が何であるかを述べる
       <code>metadata</code> レコードです。配列は、<code>"after-load"</code> の項目と、
@@ -1512,13 +1559,13 @@
           書いた行を持たないのと同じです。</li>
       <li><code>archive/</code> の WARC ファイルが、<code>action</code> が
           <code>no-archive</code> の
-          <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-withheld-requests">withheld request のレコード</a>を持ち、
+          <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-withheld-requests">withheld request のレコード</a>を持ち、
           そのレコードの <code>resourceType</code> が <code>Document</code>・<code>Image</code>・
           <code>Media</code> のどれかであるか、そのレコードが <code>resourceType</code> を
           持たない。</li>
       <li><code>archive/</code> の WARC ファイルが、<code>truncated</code> が
           <code>url-policy</code> の
-          <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>を持ち、
+          <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>を持ち、
           そのレコードが指す <code>response</code> レコードを <code>record</code> で名指す
           <code>trace/events.jsonl</code> の行（<a href="#trace-lines"></a> を参照）の
           <code>resourceType</code> が <code>Document</code>・<code>Image</code>・
@@ -1804,7 +1851,7 @@
       <code>robots.txt</code> を読みません: ページを取り込むかどうかを決めるのは要求者で、
       <code>warcinfo</code> レコードの <code>robots-policy: ignore</code> がそれを言います
       （[[BROWSERHIVE-WARC-PROFILE]] の
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#warcinfo">The warcinfo record</a> を参照）。この member はそれを変えません。
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#warcinfo">The warcinfo record</a> を参照）。この member はそれを変えません。
       producer は、申告が主張することも確かめません: <code>robots.txt</code> がその URL を断っていたことも、
       例外が在ることも、例外がその URL に当たることも、取り込みが走ったときに例外が効いていたことも。
     </p>
@@ -2004,23 +2051,40 @@
   </p>
   <p>
     <code>archive/</code> のどの WARC ファイルも
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/">BrowserHive WARC Profile 1.12.0</a> に適合し
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/">BrowserHive WARC Profile 1.13.0</a> に適合し
     <em class="rfc2119">なければならず</em>、その <code>warcinfo</code> レコードは
     <code>conformsTo</code> でその版を名乗ら<em class="rfc2119">なければならない</em>
-    （同仕様の <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#warcinfo">The warcinfo record</a> を参照）。レコードについては
+    （同仕様の <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#warcinfo">The warcinfo record</a> を参照）。レコードについては
     同仕様が定めます —— ペイロード、隠すシークレットの値を置き換えるレコード、
     body not kept・unfinished request・withheld request・window not opened の
     レコード、文書とそのフレームの写しと取り込んだページのスクリーンショット、各ファイルの先頭の
     <code>warcinfo</code> レコード、1 つの交信のレコード・1 つの写しのレコード・1 つのフレームの
     写しのレコード・1 つのスクリーンショットのレコードが、それぞれ同じファイルに入ること。
   </p>
+  <section id="recording-scope">
+    <h3>What is recorded</h3>
+    <p>
+      ブラウザはページを複数の部分で動かします: 別サイトのフレームはページと別に動き、ページは worker を起こせます。
+      パッケージの WARC ファイルは、取り込むページと、それが持つどの深さのフレーム（別サイトのフレームも）と、
+      ページとそれらのフレームが起こす、どの深さの dedicated worker（dedicated worker が起こすものも）の交信を、ページ自身の交信と同じく —— 同じレコードで、同じ
+      <a>urlPolicies</a>・<a>contentTypePolicies</a>・上限のもとで —— 記録し<em class="rfc2119">なければならない</em>。
+      producer がその部分を聞き始めるのが遅れて聞けなかった交信は、記録しない部分の交信として（下）申告します。
+    </p>
+    <p>
+      取り込みの service worker と shared worker の交信は記録しません。それらの部分のリクエストで、producer が
+      レスポンスのヘッダ部を見たものについて、WARC ファイルは <code>reason</code> が <code>not-recorded</code> の
+      unfinished request のレコードを持ち（[[BROWSERHIVE-WARC-PROFILE]]）、<code>unrecordedUrls</code> がその URL を
+      載せます（<a href="#completeness-unrecorded"></a> を参照）。取り込むページが開くページも記録しません。
+      producer はページにそれを開かせません（<a href="#windows"></a> を参照）。
+    </p>
+  </section>
   <p>
     <code>archive/</code> ディレクトリは、<code>data-NNN.browserhive.warc.gz</code> という名前の
     ファイルだけを含ま<em class="rfc2119">なければならない</em>。<code>NNN</code> は 10 進 3 桁で、
     <code>000</code> から飛びなく番号を振ります。レコードが 1 本に収まる取り込みは、ちょうど
     <code>data-000.browserhive.warc.gz</code> を持ちます。名前は [[WACZ]] が求める拡張子の前に
     印 <code>browserhive</code> を置きます。パッケージから取り出した WARC ファイルも、名前で
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#dfn-browserhive-warc">BrowserHive WARC</a> ファイルと
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#dfn-browserhive-warc">BrowserHive WARC</a> ファイルと
     分かるようにするためです。パッケージの名前と同じく（<a href="#package-name"></a> を参照）、
     印は手がかりであって、名乗りではありません。
   </p>
@@ -2144,7 +2208,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     <code>src</code> の URL について記録したもの、つまりサーバが送ったとおりの文書を見せます。
     フレームの要素の <code>data-browserhive-snapshot</code> 属性を読む読み手は、代わりに、その
     属性が名指すフレームの写しを見せることがあり（[[BROWSERHIVE-WARC-PROFILE]] の
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#frame-snapshot-references">Naming a frame snapshot from its parent</a>）、
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#frame-snapshot-references">Naming a frame snapshot from its parent</a>）、
     それを CDXJ 索引で見つけます。
   </p>
   <p class="note" title="読み手が最初に開くエントリ">
@@ -2218,13 +2282,13 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     </table>
     <p>
       <code>deny</code> と <code>no-archive</code> の項目が残す記録は、
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-withheld-requests">withheld request のレコード</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-withheld-requests">withheld request のレコード</a>
       （[[BROWSERHIVE-WARC-PROFILE]]）です。その <code>action</code> は項目の
       <code>action</code> で、<code>pattern</code> は、読み手が項目を見つけられるよう、項目の
       <code>pattern</code> をここに現れるとおりの綴りで書か<em class="rfc2119">なければならない</em>。
       <code>no-body</code> の項目はこの記録を残しません。交信はいつもどおり記録され、無い本文は
       <code>truncated</code> が <code>url-policy</code> の
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>が述べます ——
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>が述べます ——
       サイズ上限で落とした本文としては扱いません（<a>completeness</a> を参照）。
     </p>
     <p>
@@ -2307,7 +2371,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
   </p>
   <p>
     ページが求めた 1 回ごとに、WARC には
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-windows-not-opened">window not opened のレコード</a>
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-windows-not-opened">window not opened のレコード</a>
     （[[BROWSERHIVE-WARC-PROFILE]]）が残ります。ウィンドウの文書のリクエストは送られて
     いないので、このレコードは <a>urlPolicies</a> の項目が URL に当たるかどうかに関わらず
     書かれ、withheld request のレコードではありません。
@@ -2334,7 +2398,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     要求は、behavior に読ませる値を秘密として渡すことができ、<a>settings</a> がその名前を記録します。
     behavior はその値をネットワークへ送ることができ、ページはそれを表示できるので、
     取り込みは記録するものの中でその値に出会います。[[BROWSERHIVE-WARC-PROFILE]] の
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#redacted-records">Redacted records</a> の節が、シークレット・隠すシークレット・出現・redacted のレコード・文字の本文という
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#redacted-records">Redacted records</a> の節が、シークレット・隠すシークレット・出現・redacted のレコード・文字の本文という
     語を定め、1 本の WARC ファイルがそれらをどう扱うかを述べます。この節は、パッケージの
     シークレットのどれを隠すのかと、パッケージの残りがそれらをどう扱うかを述べます。
   </p>
@@ -2388,7 +2452,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     </p>
     <ul>
       <li><a>document</a> の <code>url</code>。</li>
-      <li><code>bodylessUrls</code>・<code>truncatedUrls</code>・<code>uninterceptedUrls</code>・<code>interruptedUrls</code>・<code>evictedUrls</code> の
+      <li><code>bodylessUrls</code>・<code>truncatedUrls</code>・<code>uninterceptedUrls</code>・<code>interruptedUrls</code>・<code>evictedUrls</code>・<code>unrecordedUrls</code> の
           URL と、<code>crashedTargets</code> の <code>url</code>（<a>completeness</a> を参照）。</li>
       <li><code>accessibility/axtree.jsonl</code> の各行と各ノードの <code>url</code>。</li>
       <li>CDXJ の索引の各行の <code>url</code> と searchable key。<code>url</code> は、その行が名指す
@@ -3644,7 +3708,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
       status や大きさや、掛かった時間を運んだなら、trace は、残さないはずだったものを読める
       2 つ目の場所になり、WARC については守られた方針が、パッケージについては守られないことに
       なります。そこで行は、
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-withheld-requests">withheld request のレコード</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-withheld-requests">withheld request のレコード</a>
       が述べること —— 取り込んだページがその URL を、どの method で、どの種類の資源として
       求めたか、producer がどう決めたか —— と、それがいつだったかのほかは、何も運びません。
       それでも、行の並びは、応答について 1 つのことを示します。<code>no-archive</code> の項目に
@@ -3725,7 +3789,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     </p>
     <p class="note" title="trace と WARC のレコード">
       <code>outcome</code> が <code>"not-archived"</code> か <code>"denied"</code> の行は、WARC が
-      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-withheld-requests">withheld request のレコード</a>
+      <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-withheld-requests">withheld request のレコード</a>
       を持つ要求で、そのレコードの <code>action</code> は <code>no-archive</code> か
       <code>deny</code> です。<code>record</code> を持つ行は、WARC がレコードを持つ交信です。
       失敗した要求と終わっていなかった要求については、このプロファイルも
@@ -4163,11 +4227,11 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
     —— その中には、実は本文を持たなかったものもありうる —— を報告します。保持している本文がオリジンの配信したものである、
     とは主張しません。<code>complete</code> も、隠すシークレットの値を持つので落とした本文が無い、
     とは言いません。それを言うのは、<code>truncated</code> が <code>secret</code> の
-    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>です。
+    <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>です。
   </p>
   <p>
     適合するパッケージが、保持している本文について主張するのは
-    [[BROWSERHIVE-WARC-PROFILE]] の <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.12.0/ja/#payloads">Payloads</a> の節の
+    [[BROWSERHIVE-WARC-PROFILE]] の <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/#payloads">Payloads</a> の節の
     内容です —— それは wire を渡ったバイト列なので、payload digest はオリジンが送ったものの
     digest であり、producer が符号を変えた写しのものではありません。例外は、
     <code>BrowserHive-Redacted</code> の欄が <code>payload</code> を挙げる redacted のレコードです。
