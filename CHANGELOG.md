@@ -102,7 +102,8 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 - **`serviceWorkerScripts`:** script ごとに 1 つの object の配列。member `url`（隠す値は置き換える）は、最初に当たる
   `urlPolicies` の項が `no-archive` か `deny` の時と、`document` が `withheld` を持つ時は書かない（MUST NOT）。object は残るので、
-  数は動いた script の数を言い続ける。2 つの object が同じ `url` を持たない（MUST NOT）
+  数は動いた script の数を言い続ける。script ごとに 1 つなので、置き換える前の URL は重ならない（置き換えた後は同じ `url` になりうる）。
+  `#secret-values` の置き換える URL の一覧に足した
 - **互換:** 1.39.0 と後方互換ではない。1.39.0 のパッケージはそこに文字列の配列を持つ。`archive/` の WARC は WARC Profile 1.14.0 のまま
 
 ---

@@ -309,7 +309,8 @@
       <a>document</a> が <code>withheld</code> を持つ時には、書いては<em class="rfc2119">ならない</em>
       （<a>completeness</a> の <code>crashedTargets</code> と同じ）: URL はページから来るので、要求した側が残さないよう頼んだ物を
       持ち出しては<em class="rfc2119">ならない</em>。object は残るので、object の数は、いくつの script が動いたかを言い続けます。
-      2 つの object が同じ <code>url</code> を持っては<em class="rfc2119">ならない</em>。
+      script ごとに object は 1 つなので、隠す値を置き換える前の URL は 2 つの object で同じになりません。置き換えた後は、
+      2 つの object が同じ <code>url</code> を持つことがあります。
     </p>
     <p>
       producer は、ページのリクエストに service worker を答えさせません（<a href="#recording-scope"></a> を参照）。
@@ -2521,6 +2522,7 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
       <li><a>document</a> の <code>url</code>。</li>
       <li><code>bodylessUrls</code>・<code>truncatedUrls</code>・<code>uninterceptedUrls</code>・<code>interruptedUrls</code>・<code>evictedUrls</code>・<code>unrecordedUrls</code> の
           URL と、<code>crashedTargets</code> の <code>url</code>（<a>completeness</a> を参照）。</li>
+      <li><code>serviceWorkerScripts</code> の <code>url</code>（<a href="#service-worker-scripts"></a> を参照）。</li>
       <li><code>accessibility/axtree.jsonl</code> の各行と各ノードの <code>url</code>。</li>
       <li>CDXJ の索引の各行の <code>url</code> と searchable key。<code>url</code> は、その行が名指す
           レコードの <code>WARC-Target-URI</code> で、key は置き換えた後のそれから作ります。</li>

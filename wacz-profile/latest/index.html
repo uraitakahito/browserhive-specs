@@ -344,8 +344,9 @@
       (<code>crashedTargets</code>): the URL comes from the page, so it
       <em class="rfc2119">MUST NOT</em> carry out what the requester asked not to
       keep. The object is still there, so the number of objects still says how
-      many scripts ran. Two objects <em class="rfc2119">MUST NOT</em> carry the
-      same <code>url</code>.
+      many scripts ran. Each script has one object, so before its hidden values
+      are replaced no two scripts have the same URL; after the replacement, two
+      objects can carry the same <code>url</code>.
     </p>
     <p>
       The producer does not let a service worker answer the requests of the page
@@ -2913,6 +2914,8 @@ indexes/index.cdxj                      &hellip; {"filename":"data-001.browserhi
           <code>uninterceptedUrls</code>, <code>interruptedUrls</code>,
           <code>evictedUrls</code> and <code>unrecordedUrls</code>, and <code>url</code> in
           <code>crashedTargets</code> (see <a>completeness</a>);</li>
+      <li><code>url</code> in <code>serviceWorkerScripts</code> (see
+          <a href="#service-worker-scripts"></a>);</li>
       <li><code>url</code> on each line and each node of
           <code>accessibility/axtree.jsonl</code>;</li>
       <li><code>url</code> and the searchable key of each line of the CDXJ index;
