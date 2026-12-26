@@ -856,7 +856,7 @@
       <p>
         Unlike <code>interruptedUrls</code>, this member does not require
         <code>status</code>. A record of an evicted request without it does not
-        say that the page received no response: the producer stopped listening,
+        say that the page received no response: the producer stopped tracking it,
         and the page may have received one afterwards. Listing it is the side
         of caution, so this member can name a URL whose request in fact ended
         with no body &mdash; one that failed, or was answered without a body,
