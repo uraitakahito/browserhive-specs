@@ -324,8 +324,10 @@
     <p>
       <code>browserhive:capture</code> <em class="rfc2119">MUST</em> contain a
       member <code>serviceWorkerScripts</code>: an array of strings, the URLs of
-      the scripts of the service workers that started during the capture, each
-      once, in the order they started. An empty array states that none started.
+      the scripts of the service workers that ran during the capture &mdash;
+      those that started during it, and those already running when it began
+      &mdash; each once, in the order the producer found them. An empty array
+      states that none ran.
     </p>
 <pre class="json">
 "serviceWorkerScripts": [
@@ -337,7 +339,11 @@
       the bodies it answers with, or changes the ones the server sent, is
       therefore captured as it looks without that answer. This list tells a reader
       whether that can have made a difference for this package: when it is empty,
-      no service worker ran, and nothing was turned away from one.
+      no service worker ran, and nothing was turned away from one. One case is
+      outside what it can tell: in a capture whose browser context outlives it
+      (see <code>session</code> in <a>settings</a>), a service worker an earlier
+      capture registered can control the page without running, since the page's
+      requests no longer reach it.
     </p>
   </section>
 
@@ -2435,15 +2441,16 @@
       The producer <em class="rfc2119">MUST NOT</em> let a service worker of the
       capture answer a request of the page, of its frames or of the dedicated
       workers they start: those requests reach the network as they would with no
-      service worker, and are recorded as the page's own. The service workers
+      service worker, and are recorded as the page's own. The requests of a shared
+      worker are outside this rule and can still go through a service worker. The service workers
       still run, and their own requests (such as the ones they make while they
       install) are recorded with the rest. A URL that both the page and a service
       worker asked for is therefore recorded once for each request (see the order
       of their index lines in <a href="#archive-files"></a>). The browser reports
       no response for the request of the script of a service worker; the producer
       records it from the response header section it saw before the browser
-      passed the response on, which lacks the <code>Set-Cookie</code> fields the
-      browser keeps from such sections.
+      passed the response on, which can lack the <code>Set-Cookie</code> fields
+      the browser keeps from such sections.
     </p>
     <p>
       An exchange that the producer could not hear, because it began to listen to
@@ -2505,9 +2512,10 @@
     timestamp, the lines without <code>target</code>
     <em class="rfc2119">MUST</em> follow those with it; within each of the two,
     the lines are in the order of their characters. A reader that serves archived
-    pages keeps the last of the lines with the same key and timestamp, so when a
-    worker fetched a URL in the same second as the page did, the response the
-    page itself received is the one it serves. A reader that does not know
+    pages keeps the last of the lines of the same kind with the same key and
+    timestamp (wabac keeps a 2xx line over a 3xx one wherever they are), so when a
+    worker fetched a URL in the same second as the page did and both got the same
+    kind of answer, the response the page itself received is the one it serves. A reader that does not know
     <code>target</code> ignores it.
   </p>
   <p>

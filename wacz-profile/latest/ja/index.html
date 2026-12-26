@@ -293,8 +293,8 @@
     <h3><code>serviceWorkerScripts</code></h3>
     <p>
       <code>browserhive:capture</code> は member <code>serviceWorkerScripts</code> を持た<em class="rfc2119">なければならない</em>:
-      文字列の配列で、取り込みの間に起きた service worker の script の URL を、1 度ずつ、起きた順に並べたもの。
-      空の配列は、1 つも起きなかったと述べます。
+      文字列の配列で、取り込みの間に動いていた service worker（取り込みの間に起きた物と、始まった時にもう動いていた物）の
+      script の URL を、1 度ずつ、producer が見つけた順に並べたもの。空の配列は、1 つも動いていなかったと述べます。
     </p>
 <pre class="json">
 "serviceWorkerScripts": [
@@ -304,7 +304,9 @@
       producer は、ページのリクエストに service worker を答えさせません（<a href="#recording-scope"></a> を参照）。
       service worker が答えの本文を自分で作る・サーバの送った本文を書き替えるページは、その答えの無い見え方で
       取り込まれます。この一覧は、それがこのパッケージで違いを生みえたかを読み手に伝えます: 空なら、service worker は
-      動いておらず、それから外した物もありません。
+      動いておらず、それから外した物もありません。ただ 1 つ、伝えられない場面があります: browser context が取り込みより
+      長く残る取り込み（<a>settings</a> の <code>session</code> を参照）では、前の取り込みが登録した service worker が、
+      動かないまま（ページのリクエストがもう届かないので）ページを支配していることがあります。
     </p>
   </section>
 
@@ -2108,11 +2110,11 @@
     <p>
       producer は、ページ・そのフレーム・それらが起こす dedicated worker のリクエストに、取り込みの service worker を
       答えさせ<em class="rfc2119">てはならない</em>: それらのリクエストは、service worker が無い時と同じく網に出て、
-      ページ自身のものとして記録されます。service worker は動き続け、その自身のリクエスト（install の間に出す物など）も
+      ページ自身のものとして記録されます。shared worker のリクエストはこの決まりの外で、service worker を通りえます。service worker は動き続け、その自身のリクエスト（install の間に出す物など）も
       ほかと一緒に記録されます。だから、ページと service worker の両方が求めた URL は、リクエストごとに 1 度ずつ記録されます
       （索引の行の並びは <a href="#archive-files"></a> を参照）。ブラウザは service worker の script のリクエストに応答を
       報せないので、producer は、ブラウザが応答を先へ渡す前に見たレスポンスのヘッダ部からそれを記録します。そのヘッダ部は、
-      ブラウザがそうしたヘッダ部から外しておく <code>Set-Cookie</code> を持ちません。
+      ブラウザがそうしたヘッダ部から外しておく <code>Set-Cookie</code> を持たないことがあります。
     </p>
     <p>
       producer がその部分を聞き始めるのが遅れて聞けなかった交信は、記録しません。そのリクエストで、producer が
@@ -2159,8 +2161,9 @@
     <code>target</code>（<code>"service_worker"</code> か <code>"shared_worker"</code>）を持た<em class="rfc2119">なければならない</em>。
     ページ・そのフレーム・それらが起こす dedicated worker のレスポンスの行は、それを持っては<em class="rfc2119">ならない</em>。
     検索の鍵と時刻を同じくする行どうしでは、<code>target</code> を持たない行が、持つ行の後ろに来<em class="rfc2119">なければならない</em>。
-    それぞれの中では、行は字の順に並びます。アーカイブしたページを配る読み手は、鍵と時刻を同じくする行の最後を残すので、
-    worker がページと同じ秒に同じ URL を取った時、配られるのはページ自身が受けたレスポンスになります。<code>target</code> を
+    それぞれの中では、行は字の順に並びます。アーカイブしたページを配る読み手は、鍵と時刻を同じくする同じ種類の行の最後を残すので
+    （wabac は、位置によらず 2xx の行を 3xx の行より残す）、worker がページと同じ秒に同じ URL を取り、どちらも同じ種類の答えを受けた時、
+    配られるのはページ自身が受けたレスポンスになります。<code>target</code> を
     知らない読み手は、それを無視します。
   </p>
   <p>

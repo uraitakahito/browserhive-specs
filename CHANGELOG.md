@@ -103,15 +103,18 @@ service worker 自身の交信を記録する（CAPTURE-598・CEO の決め「�
 - **`#recording-scope`:** 記録する部分に service worker を足した。producer はページ・フレーム・dedicated worker の
   リクエストに service worker を答えさせてはならない（MUST NOT）。それらは網に出て、ページのものとして記録する。
   service worker は動き続け、その自身のリクエスト（install の間の物など）も記録する。service worker の script には
-  ブラウザが応答を報せないので、producer が見たヘッダ部から記録し、そのヘッダ部は `Set-Cookie` を持たない。
+  ブラウザが応答を報せないので、producer が見たヘッダ部から記録し、そのヘッダ部は `Set-Cookie` を持たないことがある。
+  shared worker のリクエストはこの決まりの外で、service worker を通りうる。
   聞き始めが遅れた交信だけが `not-recorded` で名乗られる
 - **`settings.serviceWorkers`:** 文字列で MUST。値は `"bypass"` だけ（後の版が値を足しうる）
-- **`serviceWorkerScripts`（新しい節 `#service-worker-scripts`）:** 取り込みの間に起きた service worker の script の
-  URL の配列で MUST。空なら service worker は動いておらず、迂回が見え方を変えた所も無い
+- **`serviceWorkerScripts`（新しい節 `#service-worker-scripts`）:** 取り込みの間に動いていた service worker（起きた物と、
+  始まった時にもう動いていた物）の script の URL の配列で MUST。空なら service worker は動いておらず、迂回が見え方を変えた所も無い。
+  ただし browser context を持ち越す取り込みでは、前の取り込みが登録した service worker が動かないままページを支配しうる
 - **索引（`#archive-files`）:** service worker か shared worker から聞いたレスポンスの行は `target`
   （`"service_worker"`・`"shared_worker"`）を持ち（MUST）、ページの木の行は持たない（MUST NOT）。鍵と時刻を同じくする
-  行どうしでは、`target` を持たない行が後ろに来る（MUST）。ビューア（wabac）は同じ URL・同じ秒の行の最後を残すので、
-  worker が同じ秒に同じ URL を取っても、ページ自身が受けたレスポンスが配られる
+  行どうしでは、`target` を持たない行が後ろに来る（MUST）。ビューア（wabac）は同じ URL・同じ秒の同じ種類の行の最後を残す
+  （2xx は位置によらず 3xx より残す）ので、worker が同じ秒に同じ URL を取り、どちらも同じ種類の答えを受けた時、ページ自身が
+  受けたレスポンスが配られる
 - 事実と合わなくなった説明を直した: userAgent の節の「service worker の要求はパッケージに入らないことがある」、
   unrecordedUrls の節の service worker の素通しの例（同じ URL がここと `uninterceptedUrls` の両方に載る）
 - 例の JSON の `settings` に `"serviceWorkers": "bypass"`
