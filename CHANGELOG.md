@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.38.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/) | 2026-12-27 | 取り込みの shared worker の交信を、ページと同じく記録する（`#recording-scope`）。service worker は引き続き記録しない。`archive/` の WARC を WARC Profile 1.14.0 に上げる |
 | [1.37.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/) | 2026-12-26 | `settings.limits` に 4 つ目の member `maxPendingRequests`（producer がリクエストを追う表の大きさ。超えると追うのを止め、`evictedUrls` に載る）を足し、`limits` が 4 つの member を 1 以上の整数で持つことを MUST にする。WARC Profile は 1.13.0 のまま |
 | [1.36.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/) | 2026-12-26 | パッケージが記録するブラウザの部分（ページ・どの深さのフレーム・dedicated worker）を節 `#recording-scope` に定め、`completeness` に 7 つ目の一覧 `unrecordedUrls`（記録しない部分へ届いたレスポンスの URL）を足す。`complete` はこれも空のときだけ真。`archive/` の WARC を WARC Profile 1.13.0 に上げる |
 | [1.35.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/) | 2026-12-26 | `completeness` に 6 つ目の一覧 `evictedUrls`（producer が終わる前に追うのを止めたリクエストの URL）を足し、`complete` はこれも空のときだけ真。そのリクエストは `interruptedUrls` に数えない。`archive/` の WARC を WARC Profile 1.12.0 に上げる |
@@ -88,6 +89,22 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 同じ型が戻らないよう、CI（`build.yml` の assets の job）に 2 つの検査を足した: WARC の例の `Content-Length` が本文のバイト数と
 合うこと、ja の冒頭の版が置き場の版と合うこと。
+
+---
+
+## 1.38.0
+
+取り込みの shared worker の交信を、ページの交信と同じく記録する（CAPTURE-598）。1.36.0 から 1.37.0 までは、shared worker の
+リクエストは記録せず、producer がレスポンスのヘッダ部を見たものを `unrecordedUrls` に載せていたので、shared worker を使う
+ページのパッケージは `complete` が偽になり、再生でも worker が答えなかった。shared worker のリクエストは取り込むページの
+リクエストと重ならない（ページは shared worker を通らない）ので、記録しても同じ URL の記録が 2 つにならない。
+
+- **`#recording-scope`:** 記録する部分に「取り込みの shared worker」を足した。同じレコードで、同じ `urlPolicies`・
+  `contentTypePolicies`・上限のもとで記録する（MUST）。記録しないのは service worker だけになり、その文から shared worker を外した
+- **`archive/` の WARC を WARC Profile 1.14.0 に上げる。** 1.14.0 は `not-recorded` の説明から「service worker や
+  shared worker など」を外し、どの部分の交信を記録するかをこのプロファイルに任せる（決まりは 1.13.0 と同じ）
+- **互換:** 1.37.0 と後方互換ではない。1.37.0 までのパッケージは shared worker の交信を記録せず、WARC に WARC Profile 1.13.0 を
+  名乗る。`browserhive:capture` の member は変えていない
 
 ---
 
