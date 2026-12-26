@@ -103,8 +103,9 @@
   <p class="note" title="1.36.0 は 1.35.0 と後方互換ではありません">
     この版は、パッケージがブラウザのどの部分を記録するかを述べます（<a href="#recording-scope"></a> を参照）:
     ページと、それが持つどの深さのフレーム（別サイトのフレームも）と、それらが起こす dedicated worker です。
-    また <a>completeness</a> に 7 つ目の一覧 <code>unrecordedUrls</code> を足します: producer が交信を記録しない
-    ブラウザの部分（service worker や shared worker など）へ届いたレスポンスの URL で、パッケージはその本文を持ちません
+    また <a>completeness</a> に 7 つ目の一覧 <code>unrecordedUrls</code> を足します: producer がヘッダ部の届いたのを
+    見たのに、交信のほかを何も記録しなかったレスポンスの URL で —— 多くは、producer が記録しないブラウザの部分
+    （service worker や shared worker など）へ届いたもの —— パッケージはその本文を持ちません
     （<a href="#completeness-unrecorded"></a> を参照）。<code>complete</code> は、これも空のときだけ真です。
     そうしたリクエストは <code>interruptedUrls</code> には数えません。パッケージの WARC ファイルは
     <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.13.0/ja/">BrowserHive WARC Profile 1.13.0</a>
@@ -561,8 +562,9 @@
             <td>producer が終わる前に追うのを止めたので、アーカイブがその交信の何も持たない
             リクエストの URL（<a href="#completeness-evicted"></a> を参照）。</td></tr>
         <tr><td><code>unrecordedUrls</code></td><td>array of string</td><td>はい</td>
-            <td>producer が交信を記録しないブラウザの部分へ届いたので、アーカイブが本文を持たない
-            レスポンスの URL（<a href="#completeness-unrecorded"></a> を参照）。</td></tr>
+            <td>producer がヘッダ部の届いたのを見たのに、交信のほかを何も記録しなかったので（多くは、記録しない
+            ブラウザの部分へ届いたため）、アーカイブが本文を持たないレスポンスの URL
+            （<a href="#completeness-unrecorded"></a> を参照）。</td></tr>
         <tr><td><code>crashedTargets</code></td><td>array of object</td><td>はい</td>
             <td>取り込みの間に renderer が落ちた、主文書以外の target
             （<a href="#completeness-crashed-targets"></a> を参照）。</td></tr>
@@ -799,14 +801,16 @@
       <p>
         producer が記録を止めたとき、本文を読むためにまだ留めていたレスポンスは載りません: ページはその何も受けておらず、
         [[BROWSERHIVE-WARC-PROFILE]] はそうしたリクエストに <code>reason</code> が <code>not-recorded</code> のレコードを
-        与えません。方針で差し止めたリクエストと、方針で本文を省いたリクエストも載りません: producer はそれらに
-        このレコードを書きません。
+        与えません。方針で差し止めたリクエストと、方針で本文を省いたリクエストも載りません:
+        [[BROWSERHIVE-WARC-PROFILE]] はそれらにこのレコードを与えません。
       </p>
       <p class="note">
         同じ URL が、ここと <code>uninterceptedUrls</code> の両方に載ることがあります。ページのリクエストを先へ渡す
         service worker は、その URL のリクエストを 2 つ作ります: 網に出る自分のリクエスト（ここに載る）と、
         service worker が答えるページのリクエストです。後者の本文は、producer が本文を読む所を通らないので、
         <code>uninterceptedUrls</code> に載ります。どちらの一覧も、自分のリクエストについて言うことを言っています。
+        より広く、一覧どうしが互いを除くのはリクエストごとで、URL ごとではありません: 同じ URL の別々のリクエストが
+        違う終わり方をすれば、その URL はここと <code>evictedUrls</code> や <code>interruptedUrls</code> の両方に載りえます。
       </p>
     </section>
 
@@ -2062,7 +2066,7 @@
     <p>
       ブラウザはページを複数の部分で動かします: 別サイトのフレームはページと別に動き、ページは worker を起こせます。
       パッケージの WARC ファイルは、取り込むページと、それが持つどの深さのフレーム（別サイトのフレームも）と、
-      ページとそれらのフレームが起こす dedicated worker の交信を、ページ自身の交信と同じく —— 同じレコードで、同じ
+      ページとそれらのフレームが起こす、どの深さの dedicated worker（dedicated worker が起こすものも）の交信を、ページ自身の交信と同じく —— 同じレコードで、同じ
       <a>urlPolicies</a>・<a>contentTypePolicies</a>・上限のもとで —— 記録し<em class="rfc2119">なければならない</em>。
       producer がその部分を聞き始めるのが遅れて聞けなかった交信は、記録しない部分の交信として（下）申告します。
     </p>

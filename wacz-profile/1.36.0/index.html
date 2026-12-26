@@ -108,9 +108,11 @@
     <a href="#recording-scope"></a>): the page, the frames it holds at any
     depth, frames from other sites included, and the dedicated workers they
     start. It adds a seventh list to <a>completeness</a>,
-    <code>unrecordedUrls</code>: URLs of responses that reached a part of the
-    browser whose exchanges the producer does not record, such as a service
-    worker or a shared worker, so the package holds none of their bodies (see
+    <code>unrecordedUrls</code>: URLs of responses whose header section the
+    producer saw arrive but of whose exchange it recorded nothing else
+    &mdash; typically because they reached a part of the browser it does not
+    record, such as a service worker or a shared worker &mdash; so the package
+    holds none of their bodies (see
     <a href="#completeness-unrecorded"></a>), and <code>complete</code> is true
     only when it too is empty. Such a request is not counted in
     <code>interruptedUrls</code>. The WARC files of a package conform to
@@ -632,9 +634,11 @@
             ended, so the archive holds nothing of their exchange (see
             <a href="#completeness-evicted"></a>).</td></tr>
         <tr><td><code>unrecordedUrls</code></td><td>array of string</td><td>yes</td>
-            <td>URLs of responses that reached a part of the browser whose
-            exchanges the producer does not record, so the archive holds none of
-            their bodies (see <a href="#completeness-unrecorded"></a>).</td></tr>
+            <td>URLs of responses whose header section the producer saw arrive
+            but of whose exchange it recorded nothing else, typically because
+            they reached a part of the browser it does not record, so the archive
+            holds none of their bodies (see
+            <a href="#completeness-unrecorded"></a>).</td></tr>
         <tr><td><code>crashedTargets</code></td><td>array of object</td><td>yes</td>
             <td>Targets other than the main document whose renderer crashed during
             the capture (see <a href="#completeness-crashed-targets"></a>).</td></tr>
@@ -920,8 +924,8 @@
         stopped recording is not listed: the page had received nothing of it, and
         [[BROWSERHIVE-WARC-PROFILE]] gives such a request no record whose
         <code>reason</code> is <code>not-recorded</code>. Nor is a request
-        withheld by a policy, or one whose body a policy omitted: the producer
-        writes no such record for them.
+        withheld by a policy, or one whose body a policy omitted:
+        [[BROWSERHIVE-WARC-PROFILE]] gives them no such record.
       </p>
       <p class="note">
         The same URL can be listed both here and in
@@ -930,7 +934,10 @@
         network and is listed here, and the page's, which the service worker
         answers, so its body does not cross the wire where the producer reads
         bodies and is listed in <code>uninterceptedUrls</code>. Each list says
-        what it says of its own request.
+        what it says of its own request. More generally, the lists exclude one
+        another request by request, not URL by URL: the same URL can be listed
+        here and in <code>evictedUrls</code> or <code>interruptedUrls</code>
+        when different requests for it ended differently.
       </p>
     </section>
 
@@ -2374,7 +2381,8 @@
       package <em class="rfc2119">MUST</em> record the exchanges of the page
       being captured, of the frames it holds at any depth, frames from other
       sites included, and of the dedicated workers the page and those frames
-      start, as they record those of the page itself: the same records, under the
+      start, at any depth (a dedicated worker started by a dedicated worker
+      included), as they record those of the page itself: the same records, under the
       same <a>urlPolicies</a>, <a>contentTypePolicies</a> and limits. An exchange
       of those parts that the producer could not hear, because it began to
       listen to the part too late, is reported as one of a part it does not

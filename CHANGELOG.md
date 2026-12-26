@@ -89,11 +89,12 @@ WARC に入らないのに、`complete` は真のままだった。
 - **記録する範囲:** 新しい節 `#recording-scope`（Archive files の下）。WARC は、取り込むページ・それが持つどの深さのフレーム
   （別サイトのフレームも）・それらが起こす dedicated worker の交信を、ページ自身と同じレコードと方針・上限で記録しなければ
   ならない（MUST）。service worker と shared worker の交信は記録せず、レスポンスのヘッダ部を見たリクエストを名乗る。
-  聞き始めるのが遅れて聞けなかった交信も同じく名乗る
+  聞き始めるのが遅れて聞けなかった交信も同じく名乗る。dedicated worker はどの深さのもの（dedicated worker が起こすものも）も記録する
 - **`unrecordedUrls`:** 新しい member（節 `#completeness-unrecorded`）。パッケージの WARC が、`reason` が `not-recorded` で、
   `method` と `status` が本文を送るレスポンスのものである unfinished request のレコードを持つ URL を載せる（全部を持つ URL は除く）。
   本文を読むためにまだ留めていたレスポンスは載らない（WARC Profile 1.13.0 がそのレコードを与えない）
 - service worker が素通しした要求は、網の側が `unrecordedUrls` に、ページの側が `uninterceptedUrls` に載りうることを注に書いた
+- 一覧どうしが互いを除くのはリクエストごとで URL ごとではない（同じ URL が `evictedUrls`・`interruptedUrls` とも並びうる）ことを注に書いた
 - `interruptedUrls` は `reason: not-recorded` の記録を数えない。`endUnobservable` の注を、この版より前の producer の書いたものに
 - `complete` は 7 つの配列から。例の JSON・整列（URL の配列 6 つ）・別の member にする訳・隠すシークレットの置き換えの対象
 - `archive/` の WARC を WARC Profile 1.13.0 に。sotd の後方互換の注と前の版の一覧
