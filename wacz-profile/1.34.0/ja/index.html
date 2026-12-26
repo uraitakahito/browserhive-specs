@@ -700,10 +700,11 @@
       <p>
         パッケージがある URL の<dfn data-lt="holds the whole body|本文を全部持つ">本文を全部持つ</dfn>のは、
         その URL の <code>response</code> レコードのどれかが本文を持ち、ステータスが <code>200</code> の
-        とき。または、その URL のステータス <code>206</code> で本文を持つ <code>response</code> レコードが、
-        どれも <code>Content-Range: bytes a-b/N</code> で同じ全体の長さ <var>N</var> を言い、どれも同じ
-        <code>ETag</code> ヘッダを持ち、それらの範囲を合わせて 0 から <var>N</var>&minus;1 までのどのバイトも
-        覆うときです。ここで <code>response</code> レコードが本文を持つとは、そのメソッドとステータスが
+        とき。または、その URL のステータス <code>206</code> で本文を持つ <code>response</code> レコードのうち、
+        <code>Content-Range: bytes a-b/N</code> で同じ全体の長さ <var>N</var> を言い、同じ
+        <code>ETag</code> ヘッダを持つものの範囲を合わせて、0 から <var>N</var>&minus;1 までのどのバイトも
+        覆うときです。長さか <code>ETag</code> の違うほかの <code>206</code> が同じ URL に在っても妨げません:
+        そうした組ごとに別々に足し合わせ、どれか 1 組が自分の長さを覆えば足ります。ここで <code>response</code> レコードが本文を持つとは、そのメソッドとステータスが
         送る本文を持つレスポンスのもので、それを指す
         <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.11.0/ja/#records-of-bodies-not-kept">body not kept のレコード</a>が
         無いことです。<code>ETag</code> の値は書かれたとおりに比べ、弱い印の <code>W/</code> も含めます。

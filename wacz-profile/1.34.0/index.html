@@ -781,11 +781,15 @@
       <p>
         A package <dfn>holds the whole body</dfn> of a URL when one of its
         <code>response</code> records for that URL holds a body and has status
-        <code>200</code>; or when its <code>response</code> records for that URL
-        with status <code>206</code> that hold a body all give the same total
-        length <var>N</var> in <code>Content-Range: bytes a-b/N</code>, all carry
-        the same <code>ETag</code> header, and their ranges together cover every
-        byte from 0 to <var>N</var>&minus;1. Here a <code>response</code> record
+        <code>200</code>; or when, among its <code>response</code> records for that
+        URL with status <code>206</code> that hold a body, those that give one
+        and the same total length <var>N</var> in
+        <code>Content-Range: bytes a-b/N</code> and carry one and the same
+        <code>ETag</code> header together cover every byte from 0 to
+        <var>N</var>&minus;1. Other <code>206</code> records for the URL, of
+        another length or another <code>ETag</code>, do not prevent this: each
+        such group is added up on its own, and any one group that covers its
+        length is enough. Here a <code>response</code> record
         holds a body when its method and status are those of a response that
         sends a body and no
         <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.11.0/#records-of-bodies-not-kept">record of a body not kept</a>
