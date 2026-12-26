@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.34.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/) | 2026-12-26 | `completeness` に 5 つ目の一覧 `interruptedUrls`（ページが受け始めたのに、リクエストが終わらなかったので持たない本文の URL）を足し、`complete` はこれも空のときだけ真。`archive/` の WARC を WARC Profile 1.11.0 に上げる |
 | [1.33.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/) | 2026-12-25 | `archive/` の WARC を WARC Profile 1.10.0 に上げる。URI が http(s) の URL である（またはそれで終わる）レコードの `WARC-Target-URI` が RFC 3986 の認めない字を持ちうることを、WACZ 1.1.1 の求めから外れるただ 1 つの例外として Conformance に書く |
 | [1.32.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/) | 2026-12-23 | behavior と preload のスクリプトのコードを、要求がパッケージに入れないよう頼める。行は `source` の代わりに `digest`（nonce とコードの SHA-256）を持つ。行の profile は `/2`、`settings` の項目に `archive` |
 | [1.31.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/) | 2026-12-21 | `archive/` の WARC を WARC Profile 1.9.0 に上げる。`WARC-Block-Digest`・`WARC-Payload-Digest` と索引の `digest` は `sha256:` と小文字の 16 進 64 字 |
@@ -76,6 +77,24 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 合うこと、ja の冒頭の版が置き場の版と合うこと。
 
 ---
+
+## 1.34.0
+
+`completeness` に、終わらなかったリクエストの本文の一覧を足した（CAPTURE-417）。ページがレスポンスを受け始めたのに、
+取り消し・接続の切れ・記録を止めるのが早かったためにリクエストが終わらなかった時、パッケージはその本文を持たないのに、
+1.33.0 までの `completeness` はそれを言わず、`complete` は真のままだった（Chrome が途中で取り消した動画の要求など）。
+
+- **`interruptedUrls`:** 新しい member（節 `#completeness-interrupted`）。パッケージの WARC が、`status` を持ち、送る本文を持つ
+  レスポンスの（`HEAD`・`1xx`・`204`・`205`・`3xx`・`304` でない）、`endUnobservable` も `bodyOmitted` も持たない unfinished request の
+  レコードを持つ URL を載せる。`reason` は問わない。コードポイント順・同じ URL は 1 度
+- **全部を持つ URL は載せない:** 本文を持つ `200`、または同じ全体の長さと同じ `ETag` の `206` の範囲の和が全体を覆う時
+  （語「holds the whole body」）。`bytes */N` と `/*` の `206` は覆いに数えない
+- **`complete`:** 5 つの配列がすべて空のときに限り真
+- **終わりを観測できないリクエスト**（`endUnobservable`。別サイトのフレームの文書・worker の script）は、この member の外。
+  この版は、その本文を持つかを言わない
+- **隠すシークレット:** `interruptedUrls` の URL も置き換える対象に足した
+- **archive/ の WARC:** BrowserHive WARC Profile 1.11.0 に上げた（unfinished request のレコードを定めた版）
+- **互換:** 1.33.0 と後方互換ではない。1.33.0 までのパッケージは `interruptedUrls` を持たず、WARC で WARC Profile 1.10.0 を名乗る
 
 ## 1.33.0
 
