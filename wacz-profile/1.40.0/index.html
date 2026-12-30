@@ -124,17 +124,6 @@
     <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/">1.0.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/">1.1.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/">1.2.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/">1.3.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/">1.4.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/">1.5.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/">1.6.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/">1.7.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/">1.8.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/">1.9.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/">1.10.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/">1.11.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/">1.12.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/">1.13.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/">1.14.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/">1.15.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/">1.16.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/">1.17.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/">1.18.0</a>,
     <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/">1.19.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/">1.20.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/">1.21.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/">1.22.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/">1.23.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/">1.24.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/">1.25.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/">1.26.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/">1.27.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/">1.28.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/">1.29.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/">1.30.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/">1.31.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/">1.32.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/">1.33.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/">1.34.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/">1.35.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/">1.36.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/">1.37.0</a>, <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/">1.38.0</a> and <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.39.0/">1.39.0</a> &mdash; remain published at their own URLs for that reason, but BrowserHive no longer produces them.
   </p>
-  <p class="note" title="Why the wait is recorded">
-    A capture has to decide when a page is ready to be taken, and every way of
-    deciding is a bet: a fixed pause robs a page that was ready and cuts short
-    one that was not, and a signal-based wait can reach its deadline first.
-    Before version 1.7.0 a package could not say which of these happened. That
-    matters to a reader weighing the package as evidence, because the
-    difference between &ldquo;the page looked like this&rdquo; and &ldquo;the
-    page looked like this while it was still loading&rdquo; is recoverable from
-    nothing else in the package: the records say what arrived, not what was
-    still on its way when the capture moved on.
-  </p>
 </section>
 
 <section id="introduction" class="informative">
@@ -1129,6 +1118,17 @@
       <code>browserhive:capture</code> <em class="rfc2119">MUST</em> contain a
       member <dfn>settle</dfn> stating how the wait after navigation ended: on
       the page settling, or on a deadline with the page still changing.
+    </p>
+    <p class="note" title="Why the wait is recorded">
+      A capture has to decide when a page is ready to be taken, and every way of
+      deciding is a bet: a fixed pause robs a page that was ready and cuts short
+      one that was not, and a signal-based wait can reach its deadline first.
+      Before version 1.7.0 a package could not say which of these happened. That
+      matters to a reader weighing the package as evidence, because the
+      difference between &ldquo;the page looked like this&rdquo; and &ldquo;the
+      page looked like this while it was still loading&rdquo; is recoverable from
+      nothing else in the package: the records say what arrived, not what was
+      still on its way when the capture moved on.
     </p>
     <table class="simple">
       <thead>
