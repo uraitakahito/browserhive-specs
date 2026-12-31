@@ -276,66 +276,84 @@
       値は解決後の値で<em class="rfc2119">なければならない</em>。要求が指定した値ではありません。
       何も指定しない要求も何らかの設定の下で走っており、アーカイブが報告すべきなのはその設定です。
     </p>
+    <p>
+      「例」の列は、値の書き方を示すだけです。どの値が認められるかは、「意味」の列と
+      下の文が定めます。例は行ごとに独立していて、1 つの取り込みの設定を並べたものではありません。
+    </p>
     <table class="simple">
       <thead>
-        <tr><th>Member</th><th>型</th><th>必須</th><th>意味</th></tr>
+        <tr><th>Member</th><th>型</th><th>必須</th><th>意味</th><th>例</th></tr>
       </thead>
       <tbody>
         <tr><td><code>signature</code></td><td>string</td><td>はい</td>
             <td><code>"required"</code> または <code>"none"</code>。この取り込みが署名なしで
-            出されてよかったか。</td></tr>
+            出されてよかったか。</td>
+            <td><code>"required"</code></td></tr>
         <tr><td><code>viewport</code></td><td>object</td><td>はい</td>
-            <td>member <code>width</code> と <code>height</code>。ともに整数、単位は CSS ピクセル。</td></tr>
+            <td>member <code>width</code> と <code>height</code>。ともに整数、単位は CSS ピクセル。</td>
+            <td><code>{ "width": 1280, "height": 800 }</code></td></tr>
         <tr><td><code>devicePixelRatios</code></td><td>array of number</td><td>はい</td>
             <td>ページを読み込んだときの device pixel ratio を、読み込んだ順に。要素数が
-            そのまま読み込みの回数。</td></tr>
+            そのまま読み込みの回数。</td>
+            <td><code>[1, 2]</code></td></tr>
         <tr><td><code>session</code></td><td>string</td><td>はい</td>
             <td>その取り込みのために作られ、終われば捨てられる browser context で
             走ったのか、取り込みをまたいで使い回される context で走ったのか。
             前の取り込みが残した状態にパッケージが依存しうるかどうかを、
-            読み手はこれで判定します。</td></tr>
+            読み手はこれで判定します。</td>
+            <td><code>"isolated"</code></td></tr>
         <tr><td><code>userAgent</code></td><td>string</td><td>はい</td>
             <td>取り込みが送った <code>User-Agent</code>。要求が指定した値を解決した後の値で、
-            指定が無ければブラウザ自身の値。</td></tr>
+            指定が無ければブラウザ自身の値。</td>
+            <td><code>"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 BrowserHive"</code></td></tr>
         <tr><td><code>behaviors</code></td><td>array of object</td><td>はい</td>
             <td>読み込み後に走った behavior。走った順のまま。
             各項目は <code>id</code>（その behavior が走った名前）と
             <code>origin</code>（<code>"builtin"</code>・<code>"site"</code>・
             <code>"custom"</code> のいずれか）を持ちます。自前の behavior を
             持たない producer は、すべての項目に <code>"custom"</code> と書きます。
-            <a href="#behaviors-directory">behaviors ディレクトリ</a>を参照。</td></tr>
+            <a href="#behaviors-directory">behaviors ディレクトリ</a>を参照。</td>
+            <td><code>[{ "id": "autoscroll", "origin": "builtin" },<br>{ "id": "example.com:gallery", "origin": "custom" }]</code></td></tr>
         <tr><td><code>preload</code></td><td>array of object</td><td>はい</td>
             <td>遷移の前に走らせるために持ち込まれたスクリプト。登録した順のまま ——
             <strong>報告したもの</strong>ではありません（それら自身は何も報告できないため）。
             各項目は <code>id</code>（持ち込まれた名前）を持ちます。空の配列は
             「1 本も持ち込まれなかった」と述べます。
-            <a href="#preload-directory">preload ディレクトリ</a>を参照。</td></tr>
+            <a href="#preload-directory">preload ディレクトリ</a>を参照。</td>
+            <td><code>[{ "id": "example.com:init" }]</code></td></tr>
         <tr><td><code>variables</code></td><td>object</td><td>はい</td>
             <td>behavior が読むために要求が渡した値を、名前ごとに。値はどれも文字列。
             空のオブジェクトは「1 つも渡されなかった」と述べます。
-            <a href="#behaviors-runtime"></a> を参照。</td></tr>
+            <a href="#behaviors-runtime"></a> を参照。</td>
+            <td><code>{ "query": "gallery" }</code></td></tr>
         <tr><td><code>secrets</code></td><td>array of string</td><td>はい</td>
             <td>behavior が読むために要求が秘密として渡した値の名前を、名前順に。
             名前だけ —— この member は値を持ちません（下を参照）。空の配列は
-            「1 つも渡されなかった」と述べます。</td></tr>
+            「1 つも渡されなかった」と述べます。</td>
+            <td><code>["api_token", "member_id"]</code></td></tr>
         <tr><td><code>secretArchive</code></td><td>object</td><td>はい</td>
             <td>それらのシークレットのうち、要求が WARC のレコードに残すことを求めたもの。
             各 member の名前は <code>secrets</code> の項目で、値は文字列
             <code>"keep"</code>。ここに名前の無いシークレットは隠します。
             空のオブジェクトは「1 つも残さなかった」と述べます。
-            <a href="#secret-values"></a> を参照。</td></tr>
+            <a href="#secret-values"></a> を参照。</td>
+            <td><code>{ "member_id": "keep" }</code></td></tr>
         <tr><td><code>limits</code></td><td>object</td><td>はい</td>
             <td>この取り込みに効いていた上限。member <code>maxResponseBytes</code> と
             <code>maxTaskBytes</code>（本文の上限）、<code>maxWarcBytes</code>（新しい WARC ファイルを
-            始める大きさ。<a href="#archive-files"></a> を参照）。3 つとも整数で、単位はバイト。</td></tr>
+            始める大きさ。<a href="#archive-files"></a> を参照）。3 つとも整数で、単位はバイト。</td>
+            <td><code>{ "maxResponseBytes": 20971520,<br>"maxTaskBytes": 209715200,<br>"maxWarcBytes": 1000000000 }</code></td></tr>
         <tr><td><code>urlPolicies</code></td><td>array of object</td><td>はい</td>
             <td>効いていた URL パターンのそれぞれに対して取り込みが何をしたかを、
-            <strong>評価した順に</strong>。<a>urlPolicies</a> を参照。</td></tr>
+            <strong>評価した順に</strong>。<a>urlPolicies</a> を参照。</td>
+            <td><code>[{ "pattern": "*://*.example-analytics.com/*", "action": "deny" }]</code></td></tr>
         <tr><td><code>contentTypePolicies</code></td><td>array of object</td><td>はい</td>
             <td>効いていたメディア型のそれぞれに対して取り込みが何をしたか。
-            <a>contentTypePolicies</a> を参照。</td></tr>
+            <a>contentTypePolicies</a> を参照。</td>
+            <td><code>[{ "prefix": "video/", "action": "no-body" }]</code></td></tr>
         <tr><td><code>acceptLanguage</code></td><td>string</td><td>いいえ</td>
-            <td>取り込みが設定したときにのみ存在する。オリジンが返すものが変わるため。</td></tr>
+            <td>取り込みが設定したときにのみ存在する。オリジンが返すものが変わるため。</td>
+            <td><code>"ja,en;q=0.9"</code></td></tr>
       </tbody>
     </table>
     <pre class="json">
