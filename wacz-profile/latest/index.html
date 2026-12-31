@@ -279,9 +279,9 @@
       A reader orders two values by [[SEMVER]] precedence. Precedence ignores
       build metadata, so two values that differ only after the <code>+</code>
       have equal precedence: they can be different builds, and this member does
-      not say which came first. Equal <code>version</code> strings do not mean
-      the same build either. Whether two packages came from the same build is
-      read from <code>version</code> together with <code>revision</code>.
+      not say which came first. Equal <code>version</code> strings do not
+      necessarily mean the same build either. Whether two packages came
+      from the same build is read from <code>version</code> together with <code>revision</code>.
     </p>
     <p class="note" title="A pre-release ranks before its release">
       A value with a pre-release (after a <code>-</code>) has lower precedence
