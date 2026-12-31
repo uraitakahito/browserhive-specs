@@ -13,6 +13,7 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 | 版 | 日付 | 一言で |
 |---|---|---|
+| [1.41.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.41.0/) | 2026-12-31 | `build` の `version` を SemVer 2.0.0 の版の字にし、読み手の比べ方（順位は `+` の後ろを見ない・同じ build かは `revision` と組で見る）を定める |
 | [1.40.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.40.0/) | 2026-12-27 | `serviceWorkerScripts` を script ごとの object の配列にし、方針と伏せた文書の時は `url` を書かず、隠す値を置き換える（`crashedTargets` と同じ守り） |
 | [1.39.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.39.0/) | 2026-12-27 | ページのリクエストに service worker を答えさせず（迂回）、service worker 自身の交信を記録する。`settings.serviceWorkers`・`serviceWorkerScripts`・索引の行の `target` と、鍵と時刻を同じくする行の並びを足す |
 | [1.38.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/) | 2026-12-27 | 取り込みの shared worker の交信を、ページと同じく記録する（`#recording-scope`）。service worker は引き続き記録しない。`archive/` の WARC を WARC Profile 1.14.0 に上げる |
@@ -113,6 +114,22 @@ BrowserHive は最新版しか出力しないが、古い版の文書は
 
 同じ型が戻らないよう、CI（`build.yml` の assets の job）に 2 つの検査を足した: WARC の例の `Content-Length` が本文のバイト数と
 合うこと、ja の冒頭の版が置き場の版と合うこと。
+
+---
+
+## 1.41.0
+
+`build` の `version` の書式を決める（CAPTURE-616）。1.40.0 までは「書式は定めない」で、読み手は値を版として比べられなかった。
+BrowserHive が書いてきた値（`35.7.0`・`35.7.0+1.g302e8b9e`）は全て SemVer 2.0.0 の字なので、その字に決めた。
+
+- **`build.version`:** [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html) の版の字でなければならない（MUST）。頭に `v` を付けない。
+  pre-release と build metadata は SemVer が許すとおり持てる
+- **比べ方:** 前後は SemVer の順位で見る。順位は build metadata（`+` の後ろ）を見ないので、`+` の後ろだけが違う 2 つの値は順位が等しく、
+  別の build でありうる。`version` の字が同じでも同じ build とは限らず、同じ build かは `revision` と組で見る。
+  1.40.0 の「同じ値なら同じ build という識別子として扱うべき」の文は、言えないことを言っていたので消した
+- **注:** pre-release（`-` の後ろ）を持つ値は、そのリリースより前に並ぶ。リリースの後の build を `-` で書くと前と読まれる
+- **参照:** `localBiblio` に SEMVER を足した（SpecRef を引かない決まりのまま）
+- **互換:** 1.40.0 と後方互換ではない。1.40.0 のパッケージで `version` が SemVer の字でない物は 1.41.0 に合わない。`archive/` の WARC は WARC Profile 1.14.0 のまま
 
 ---
 
