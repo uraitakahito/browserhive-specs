@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>BrowserHive WACZ Profile 1.40.0 (日本語訳)</title>
+<title>BrowserHive WACZ Profile 1.41.0 (日本語訳)</title>
 <!--
   ReSpec は、この repo に同梱した写しを相対パスで読む（../../../assets/js/respec-w3c.js は
   wacz-profile/<版>/ja/ から repo の根まで上る）。Pages は main をそのまま配るので、
@@ -21,7 +21,7 @@
     // 書かなければ行が消えるのではなく、本物の URL を書いたときだけ埋まる。
     //
     // 指す先は動く `latest/ja/` で、その時点で最新の版の写し。転送ではなく、
-    // 版を出すたびに新しい版で上書きする。1.41.0 が出たときにこの文書が最新で
+    // 版を出すたびに新しい版で上書きする。1.42.0 が出たときにこの文書が最新で
     // なくなる —— それを言うのがこの行の役目なので、自分自身ではなく latest を指す。
     latestVersion:
       "https://uraitakahito.github.io/browserhive-specs/wacz-profile/latest/ja/",
@@ -33,7 +33,7 @@
     // <strong>本文と無関係に CI が赤くなる</strong>。実際 2026-08 以降 409 (Cloudflare 1001) を
     // 返し続けており、PR #23 はそれだけの理由で止まっていた。
     //
-    // 引く参照は 5 つしかない。外部サービスの可用性を、公開できるかどうかの条件に
+    // 引く参照は 6 つしかない。外部サービスの可用性を、公開できるかどうかの条件に
     // しておく理由が無い。
     localBiblio: {
       WACZ: {
@@ -51,6 +51,14 @@
         authors: ["S. Bradner"],
         date: "March 1997",
         publisher: "IETF",
+      },
+      // build の version の形（1.41.0 から）。版を固定する。
+      SEMVER: {
+        title: "Semantic Versioning 2.0.0",
+        href: "https://semver.org/spec/v2.0.0.html",
+        authors: ["T. Preston-Werner"],
+        publisher: "semver.org",
+        version: "2.0.0",
       },
       RFC3339: {
         title: "Date and Time on the Internet: Timestamps",
@@ -84,7 +92,7 @@
 
 <section id="abstract">
   <p class="note" title="非公式翻訳 (Unofficial translation)">
-    これは BrowserHive WACZ Profile 1.40.0 の日本語訳です。<strong>正典は
+    これは BrowserHive WACZ Profile 1.41.0 の日本語訳です。<strong>正典は
     <a href="../">英語原典</a></strong>であり、判断の根拠にする場面ではそちらを確認してください。
     訳と原典が食い違った場合は原典が優先します。
   </p>
@@ -102,16 +110,14 @@
     これは作業中の草案です。BrowserHive が現在書き出しているものを記述しています。同プロジェクト
     以外での位置づけを持たず、[[WACZ]] の発行者から承認されたものでもありません。
   </p>
-  <p class="note" title="1.40.0 は 1.39.0 と後方互換ではありません">
-    この版は、<code>serviceWorkerScripts</code> を、script ごとに 1 つの object の配列にします。方針が URL を残さないよう頼んだ時と
-    主文書を伏せた時は <code>url</code> を書かず、隠すシークレットの値は置き換えます。<code>crashedTargets</code> と同じです
-    （<a href="#service-worker-scripts"></a> を参照）。1.39.0 では URL そのものの配列で、この決まりが無かったので、要求した側が
-    残さないよう頼んだ URL をパッケージが持ち出しえました。パッケージの WARC ファイルは、引き続き
+  <p class="note" title="1.41.0 は 1.40.0 と後方互換ではありません">
+    この版は、<a>build</a> の <code>version</code> を [[SEMVER]] の版の字にすることを求め、読み手がそれをどう比べるかを定めます
+    （<a href="#build"></a> を参照）。1.40.0 では書式を定めていませんでした。パッケージの WARC ファイルは、引き続き
     <a href="https://uraitakahito.github.io/browserhive-warc-spec/1.14.0/ja/">BrowserHive WARC Profile 1.14.0</a>
-    に適合します。1.39.0 向けのパッケージは、そこに文字列の配列を持つので 1.40.0 に適合しません。この版のパッケージも 1.39.0 に適合しません。これは意図されたもので、
+    に適合します。1.40.0 向けのパッケージで <code>version</code> がその字でない物は 1.41.0 に適合しません。この版のパッケージは <a>conformsTo</a> で 1.41.0 を名乗るので、1.40.0 に適合しません。これは意図されたもので、
     <a>conformsTo</a> が版を名指ししているのはそのためです —— 古い
     パッケージを持つ読み手も、それが何に対して書かれたかを辿れます。
-    以前の版 —— <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/ja/">1.0.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/ja/">1.1.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/ja/">1.2.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/ja/">1.3.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/ja/">1.4.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/ja/">1.5.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/ja/">1.6.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/ja/">1.7.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/ja/">1.8.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/ja/">1.9.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/ja/">1.10.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/ja/">1.11.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/ja/">1.12.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/ja/">1.13.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/ja/">1.14.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/ja/">1.15.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/ja/">1.16.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/ja/">1.17.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/ja/">1.18.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/ja/">1.19.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/ja/">1.20.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/ja/">1.21.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/ja/">1.22.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/ja/">1.23.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/ja/">1.24.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/ja/">1.25.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/ja/">1.26.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/ja/">1.27.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/ja/">1.28.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/ja/">1.29.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/ja/">1.30.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/ja/">1.31.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/ja/">1.32.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/ja/">1.33.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/ja/">1.34.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/ja/">1.35.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/ja/">1.36.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/ja/">1.37.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/ja/">1.38.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.39.0/ja/">1.39.0</a> —— がそれぞれの URL で公開され続けるのはこの理由によりますが、
+    以前の版 —— <a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/ja/">1.0.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/ja/">1.1.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.2.0/ja/">1.2.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.3.0/ja/">1.3.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.4.0/ja/">1.4.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.5.0/ja/">1.5.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.6.0/ja/">1.6.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.7.0/ja/">1.7.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.8.0/ja/">1.8.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.9.0/ja/">1.9.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.10.0/ja/">1.10.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.11.0/ja/">1.11.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.12.0/ja/">1.12.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.13.0/ja/">1.13.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.14.0/ja/">1.14.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.15.0/ja/">1.15.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.16.0/ja/">1.16.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.17.0/ja/">1.17.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.18.0/ja/">1.18.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.19.0/ja/">1.19.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.20.0/ja/">1.20.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.21.0/ja/">1.21.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.22.0/ja/">1.22.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.23.0/ja/">1.23.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.24.0/ja/">1.24.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.25.0/ja/">1.25.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.26.0/ja/">1.26.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.27.0/ja/">1.27.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.28.0/ja/">1.28.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.29.0/ja/">1.29.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.30.0/ja/">1.30.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.31.0/ja/">1.31.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.32.0/ja/">1.32.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.33.0/ja/">1.33.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.34.0/ja/">1.34.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.35.0/ja/">1.35.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.36.0/ja/">1.36.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.37.0/ja/">1.37.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.38.0/ja/">1.38.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.39.0/ja/">1.39.0</a>・<a href="https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.40.0/ja/">1.40.0</a> —— がそれぞれの URL で公開され続けるのはこの理由によりますが、
     BrowserHive はもうそれらを出力しません。
   </p>
 </section>
@@ -202,7 +208,7 @@
     </p>
     <pre class="json">
 "browserhive:capture": {
-  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.40.0/"
+  "conformsTo": "https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.41.0/"
 }</pre>
     <p>
       宣言をここに置き、<code>datapackage.json</code> の <code>profile</code> member に置かないのは、
@@ -227,7 +233,7 @@
         <tr><th>Member</th><th>型</th><th>必須</th><th>意味</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>version</code></td><td>string</td><td>はい</td><td>リリースの識別子。</td></tr>
+        <tr><td><code>version</code></td><td>string</td><td>はい</td><td>リリースの識別子。[[SEMVER]] の版の字。</td></tr>
         <tr><td><code>revision</code></td><td>string</td><td>はい</td><td>ビルド元のソース revision。</td></tr>
         <tr><td><code>buildTime</code></td><td>string</td><td>はい</td><td>ソフトウェアがビルドされた時刻。</td></tr>
       </tbody>
@@ -239,12 +245,23 @@
   "buildTime": "2026-08-21T04:04:09.000Z"
 }</pre>
     <p>
-      <code>version</code> の書式は定めません。リリースそのものから作られた build は
-      <code>"3.4.0"</code> のような値を持ちますが、リリースとリリースの間で作られた build は
-      <code>"3.4.0+12.gabc1234"</code> のように、直近のリリースからの距離を含んだ値になり
-      得ます。どちらも「どの build か」を言うという点では同じで、読み手はこれを版数として
-      解釈するのではなく、<strong>同じ値なら同じ build である</strong>という識別子として
-      扱うべきです。
+      <code>version</code> は、[[SEMVER]] が定める版の字で<em class="rfc2119">なければならない</em>。頭に
+      <code>v</code> を付けません。pre-release と build metadata は、[[SEMVER]] が許すとおりに持てます。
+      リリースそのものから作られた build は <code>"3.4.0"</code> のような値を持ちます。BrowserHive は、
+      リリースとリリースの間で作られた build を、直近のリリースからの距離を build metadata に含めて
+      <code>"3.4.0+12.gabc1234"</code> のように書きます。
+    </p>
+    <p>
+      読み手は 2 つの値を [[SEMVER]] の順位で並べます。順位は build metadata を見ないので、
+      <code>+</code> の後ろだけが違う 2 つの値は順位が等しくなります。それらは別の build でありえ、
+      この member はどちらが先かを言いません。<code>version</code> の字が同じでも、同じ build とは
+      限りません。2 つのパッケージが同じ build から来たかは、<code>version</code> と
+      <code>revision</code> を組で見て読みます。
+    </p>
+    <p class="note" title="pre-release はそのリリースより前に並ぶ">
+      pre-release（<code>-</code> の後ろ）を持つ値は、同じ版の核で pre-release を持たない値より
+      順位が低くなります。リリースの後に作った build を <code>"3.4.0-12-gabc1234"</code> のように
+      <code>-</code> で書くと、<code>3.4.0</code> より前と読まれます。
     </p>
     <p class="note">
       [[WACZ]] は既に <code>software</code> を定めています。あちらは散文で、書き方が producer
