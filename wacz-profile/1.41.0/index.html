@@ -15,6 +15,34 @@
   checks both without a browser. CI also renders this document with
   spec-prod, but only to check it; nothing it renders is published.
 -->
+<style>
+  /* 表の見た目。w3.org の stylesheet は table.simple に線も余白も付けない。 */
+  table.simple { width: 100%; margin: 1em 0; border-collapse: collapse; }
+  table.simple th, table.simple td {
+    padding: .5em .4em; border-bottom: 1px solid #ccc;
+    text-align: left; vertical-align: top;
+  }
+  table.simple thead th { border-bottom: 2px solid #999; }
+  table.simple th, table.simple td:first-child { white-space: nowrap; }
+  /* 「必須」の列。「はい」「いいえ」が折れない幅を取る（条件を書く欄もあるので、折り返しは許す）。 */
+  table.simple td:nth-child(3):not(:last-child) { min-width: 3em; overflow-wrap: anywhere; }
+  table.simple .member-example {
+    margin-top: .4em; padding: .3em .5em; background: #f2f2f2; overflow-wrap: anywhere;
+  }
+  /* 狭い画面では、説明（最後の列）をほかの列の下の行に置く。 */
+  @media (max-width: 40em) {
+    table.simple { display: grid; grid-template-columns: auto auto minmax(min-content, 1fr); }
+    table.simple thead, table.simple tbody, table.simple tr {
+      display: grid; grid-column: 1 / -1; grid-template-columns: subgrid;
+    }
+    table.simple th:not(:last-child), table.simple td:not(:last-child) {
+      padding-bottom: 0; border-bottom: 0;
+    }
+    table.simple th:last-child, table.simple td:last-child {
+      grid-column: 1 / -1; overflow-wrap: anywhere;
+    }
+  }
+</style>
 <script src="../../assets/js/respec-w3c.js" class="remove" defer></script>
 <script class="remove">
   var respecConfig = {
@@ -385,45 +413,45 @@
       setting, and it is that setting the archive has to report.
     </p>
     <p>
-      The Example column only shows how a value is written; which values are
-      allowed is set by the Description column and the text below. Each row is an
-      example on its own, and the rows together do not describe one capture.
+      Each example only shows how a value is written; which values are allowed is
+      set by the description above it and the text below. Each example stands on
+      its own, and together they do not describe one capture.
     </p>
     <table class="simple">
       <thead>
-        <tr><th>Member</th><th>Type</th><th>Required</th><th>Description</th><th>Example</th></tr>
+        <tr><th>Member</th><th>Type</th><th>Required</th><th>Description</th></tr>
       </thead>
       <tbody>
         <tr><td><code>signature</code></td><td>string</td><td>yes</td>
             <td>Either <code>"required"</code> or <code>"none"</code>: whether this
-            capture was permitted to be published unsigned.</td>
-            <td><code>"required"</code></td></tr>
+            capture was permitted to be published unsigned.
+            <div class="member-example">Example: <code>"required"</code></div></td></tr>
         <tr><td><code>viewport</code></td><td>object</td><td>yes</td>
-            <td>Members <code>width</code> and <code>height</code>, both integers, in CSS pixels.</td>
-            <td><code>{ "width": 1280, "height": 800 }</code></td></tr>
+            <td>Members <code>width</code> and <code>height</code>, both integers, in CSS pixels.
+            <div class="member-example">Example: <code>{ "width": 1280, "height": 800 }</code></div></td></tr>
         <tr><td><code>devicePixelRatios</code></td><td>array of number</td><td>yes</td>
             <td>The device pixel ratios the page was loaded at, in the order it was
-            loaded. The number of entries is the number of loads.</td>
-            <td><code>[1, 2]</code></td></tr>
+            loaded. The number of entries is the number of loads.
+            <div class="member-example">Example: <code>[1, 2]</code></div></td></tr>
         <tr><td><code>session</code></td><td>string</td><td>yes</td>
             <td>Whether the capture ran in a browser context created for it and
             discarded afterwards, or in one the capturing process reuses across
             captures. It tells a reader whether the package could depend on
-            state left by an earlier capture.</td>
-            <td><code>"isolated"</code></td></tr>
+            state left by an earlier capture.
+            <div class="member-example">Example: <code>"isolated"</code></div></td></tr>
         <tr><td><code>userAgent</code></td><td>string</td><td>yes</td>
             <td>The <code>User-Agent</code> the capture sent, after resolving what
             the request asked for. Without a request for one, the browser's own
-            value.</td>
-            <td><code>"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 BrowserHive"</code></td></tr>
+            value.
+            <div class="member-example">Example: <code>"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 BrowserHive"</code></div></td></tr>
         <tr><td><code>serviceWorkers</code></td><td>string</td><td>yes</td>
             <td>What the capture did about the service workers of the page. The
             only value is <code>"bypass"</code>: the requests of the page, of its
             frames and of the dedicated workers they start did not go through a
             service worker, and the service workers' own exchanges were recorded
             (see <a href="#recording-scope"></a>). A later version can add
-            values.</td>
-            <td><code>"bypass"</code></td></tr>
+            values.
+            <div class="member-example">Example: <code>"bypass"</code></div></td></tr>
         <tr><td><code>behaviors</code></td><td>array of object</td><td>yes</td>
             <td>Behaviors the producer placed in the page after load, in the
             order the request listed them, whether or not each ran to
@@ -437,8 +465,8 @@
             <code>"digest"</code>: whether the package holds the behavior's
             code or a digest in its place (see
             <a href="#withheld-sources"></a>).
-            See <a href="#behaviors-directory">the behaviors directory</a>.</td>
-            <td><code>[{ "id": "autoscroll", "origin": "builtin" },<br>{ "id": "example.com:gallery", "origin": "custom", "archive": "source" }]</code></td></tr>
+            See <a href="#behaviors-directory">the behaviors directory</a>.
+            <div class="member-example">Example: <code>[{ "id": "autoscroll", "origin": "builtin" },<br>{ "id": "example.com:gallery", "origin": "custom", "archive": "source" }]</code></div></td></tr>
         <tr><td><code>preload</code></td><td>array of object</td><td>yes</td>
             <td>Scripts that were supplied to run before navigation, in the
             order they were registered &mdash; <em>not</em> the ones that
@@ -448,26 +476,26 @@
             <code>"digest"</code>: whether the package holds the script's code
             or a digest in its place (see <a href="#withheld-sources"></a>). An
             empty array states that none were supplied.
-            See <a href="#preload-directory">the preload directory</a>.</td>
-            <td><code>[{ "id": "example.com:init", "archive": "source" }]</code></td></tr>
+            See <a href="#preload-directory">the preload directory</a>.
+            <div class="member-example">Example: <code>[{ "id": "example.com:init", "archive": "source" }]</code></div></td></tr>
         <tr><td><code>variables</code></td><td>object</td><td>yes</td>
             <td>The values the request supplied for the behaviors to read, by
             name. Each value is a string. An empty object states that none were
-            supplied. See <a href="#behaviors-runtime"></a>.</td>
-            <td><code>{ "query": "gallery" }</code></td></tr>
+            supplied. See <a href="#behaviors-runtime"></a>.
+            <div class="member-example">Example: <code>{ "query": "gallery" }</code></div></td></tr>
         <tr><td><code>secrets</code></td><td>array of string</td><td>yes</td>
             <td>The names of the values the request supplied in confidence for
             the behaviors to read, in lexicographic order. Names only &mdash;
             this member holds no value (see below). An empty array states that
-            none were supplied.</td>
-            <td><code>["api_token", "member_id"]</code></td></tr>
+            none were supplied.
+            <div class="member-example">Example: <code>["api_token", "member_id"]</code></div></td></tr>
         <tr><td><code>secretArchive</code></td><td>object</td><td>yes</td>
             <td>Which of those secrets the request asked to keep in the records
             of the WARC. Each member's name is an entry of <code>secrets</code>
             and its value is the string <code>"keep"</code>. A secret not named
             here is hidden. An empty object states that none were kept. See
-            <a href="#secret-values"></a>.</td>
-            <td><code>{ "member_id": "keep" }</code></td></tr>
+            <a href="#secret-values"></a>.
+            <div class="member-example">Example: <code>{ "member_id": "keep" }</code></div></td></tr>
         <tr><td><code>limits</code></td><td>object</td><td>yes</td>
             <td>The caps that were in force for this capture. Members
             <code>maxResponseBytes</code> and <code>maxTaskBytes</code>, the body caps, and
@@ -476,25 +504,25 @@
             <code>maxPendingRequests</code>, the size of the table in which the
             producer follows requests across the page and the frames and workers
             it records (see <a href="#completeness-evicted"></a>). All four
-            integers, 1 or more.</td>
-            <td><code>{ "maxResponseBytes": 20971520,<br>"maxTaskBytes": 209715200,<br>"maxWarcBytes": 1000000000,<br>"maxPendingRequests": 5000 }</code></td></tr>
+            integers, 1 or more.
+            <div class="member-example">Example: <code>{ "maxResponseBytes": 20971520,<br>"maxTaskBytes": 209715200,<br>"maxWarcBytes": 1000000000,<br>"maxPendingRequests": 5000 }</code></div></td></tr>
         <tr><td><code>urlPolicies</code></td><td>array of object</td><td>yes</td>
             <td>What the capture did about each URL pattern that was in force,
             <strong>in the order the patterns were evaluated</strong>. See
-            <a>urlPolicies</a>.</td>
-            <td><code>[{ "pattern": "*://*.example-analytics.com/*", "action": "deny" }]</code></td></tr>
+            <a>urlPolicies</a>.
+            <div class="member-example">Example: <code>[{ "pattern": "*://*.example-analytics.com/*", "action": "deny" }]</code></div></td></tr>
         <tr><td><code>contentTypePolicies</code></td><td>array of object</td><td>yes</td>
             <td>What the capture did about each media type that was in force.
-            See <a>contentTypePolicies</a>.</td>
-            <td><code>[{ "prefix": "video/", "action": "no-body" }]</code></td></tr>
+            See <a>contentTypePolicies</a>.
+            <div class="member-example">Example: <code>[{ "prefix": "video/", "action": "no-body" }]</code></div></td></tr>
         <tr><td><code>acceptLanguage</code></td><td>string</td><td>no</td>
             <td>The <code>Accept-Language</code> value the request asked the capture
             to send. Present only when the capture set one, since it changes what
             origins return. This member is an exception to the rule above that
             values are the resolved ones: when the request sets none, the member is
             absent although the browser still sends its own header, which the
-            <code>request</code> records in <code>archive/</code> carry.</td>
-            <td><code>"ja,en;q=0.9"</code></td></tr>
+            <code>request</code> records in <code>archive/</code> carry.
+            <div class="member-example">Example: <code>"ja,en;q=0.9"</code></div></td></tr>
       </tbody>
     </table>
     <pre class="json">
