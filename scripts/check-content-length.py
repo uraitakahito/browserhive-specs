@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # build.yml の assets の job から呼ぶ。手元でも repo の根で `python3 scripts/check-content-length.py` で同じ検査になる。
 #
-# 例のレコードの Content-Length は人が手で数えて書いた値で、版を写すたびに一緒に写る。
-# 1.2.0 の 118（実際は 115）と 1.3.0〜1.15.0 の 112（実際は 87）が、13 版のあいだ誰にも
+# 例のレコードの Content-Length は人が手で数えて書いた値で、バージョンを写すたびに一緒に写る。
+# 1.2.0 の 118（実際は 115）と 1.3.0〜1.15.0 の 112（実際は 87）が、13 のバージョンのあいだ誰にも
 # 気づかれずに残っていた（2026-11-01 に訂正）。application/warc-fields の行の終わりは
 # CRLF なので、本文を CRLF で数え直して照らす。
 import glob, html, os, re, sys

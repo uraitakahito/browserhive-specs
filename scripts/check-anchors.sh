@@ -11,8 +11,8 @@ set -e
 # section で包まずに置いた見出し（1.14.0 の tls.hosts と tls.chains がそうだった）
 # も、ReSpec が描くときに包んで id を付ける。これも原稿には無い。
 #
-# 見るのは latest/ だけ。新しい版を出すときは latest/ をその版で上書きするので、
-# ここがいつも最新の版になる。
+# 見るのは latest/ だけ。新しいバージョンを出すときは latest/ をそのバージョンで上書きするので、
+# ここがいつも最新バージョンになる。
 #
 # Conformance の節だけは id を書かない。ReSpec は section#conformance を特別に
 # 扱い、書くと RFC 2119 の定型文が入り、参考文献が Informative から Normative に

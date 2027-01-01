@@ -18,7 +18,7 @@ WARC のレコードの決まりは [browserhive-warc-spec](https://github.com/u
 （BrowserHive WARC Profile）に在る。この repo の WACZ Profile は 1.16.0 から、`archive/` の WARC が
 その仕様に適合することを求めて、そちらを指す。
 
-| 仕様 | 版 | 日本語訳 |
+| 仕様 | バージョン | 日本語訳 |
 |---|---|---|
 | [BrowserHive WACZ Profile](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.41.0/) | **1.41.0** | [あり](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.41.0/ja/) |
 | [BrowserHive WACZ Profile](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.40.0/) | 1.40.0 | [あり](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.40.0/ja/) |
@@ -63,20 +63,20 @@ WARC のレコードの決まりは [browserhive-warc-spec](https://github.com/u
 | [BrowserHive WACZ Profile](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/) | 1.1.0 | [あり](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.1.0/ja/) |
 | [BrowserHive WACZ Profile](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/) | 1.0.0 | [あり](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.0.0/ja/) |
 
-Profile の版どうしは、**そのままでは移らない**。パッケージは `conformsTo` で 1 つの版を名乗るので、
-前の版向けのパッケージが、そのまま次の版のパッケージになるわけではない。要求を変える版
-（WARC Profile を上げる版など）は後方互換ではない。任意の member を足すだけの版（1.29.0 など）では、
-前の版向けの読み手は、その member を認識しない member として無視できる。
-BrowserHive は最新版しか出力しないが、古い版の文書は
+Profile のバージョンどうしは、**そのままでは移らない**。パッケージは `conformsTo` で 1 つのバージョンを名乗るので、
+前のバージョン向けのパッケージが、そのまま次のバージョンのパッケージになるわけではない。要求を変えるバージョン
+（WARC Profile を上げるバージョンなど）は後方互換ではない。任意の member を足すだけのバージョン（1.29.0 など）では、
+前のバージョン向けの読み手は、その member を認識しない member として無視できる。
+BrowserHive は最新バージョンしか出力しないが、古いバージョンの文書は
 それぞれの URL に残す —— 既存アーカイブの `conformsTo` がそこを指しており、消すと
-「何に適合していたか」を辿れなくなるため。版ごとに何が変わったか（互換を含む）は
+「何に適合していたか」を辿れなくなるため。バージョンごとに何が変わったか（互換を含む）は
 [変更履歴](CHANGELOG.md)。
 
-版を固定せず参照するなら
+バージョンを固定せず参照するなら
 [`wacz-profile/latest/`](https://uraitakahito.github.io/browserhive-specs/wacz-profile/latest/)
 （[日本語](https://uraitakahito.github.io/browserhive-specs/wacz-profile/latest/ja/)）。
-その時点で最新の版の写しで、各版の文書がヘッダの「最新バージョン」としてここを指す。
-転送ではないので、新しい版を出すときは、その版の `index.html` と `ja/index.html` で上書きする。
+その時点で最新バージョンの写しで、各バージョンの文書がヘッダの「最新バージョン」としてここを指す。
+転送ではないので、新しいバージョンを出すときは、そのバージョンの `index.html` と `ja/index.html` で上書きする。
 
 正典は英語版。訳は非公式で、食い違った場合は英語版が優先する。
 
@@ -90,15 +90,15 @@ CI の assets job がブラウザを使わずにその 2 つを確かめる。
 CI（`.github/workflows/build.yml`）は公開の経路に居らず、`main` への push と PR で検査だけをする。
 描いたものは公開しない:
 
-- 各版を [`w3c/spec-prod`](https://github.com/w3c/spec-prod) で描けること（markup の検査を含む）
+- 各バージョンを [`w3c/spec-prod`](https://github.com/w3c/spec-prod) で描けること（markup の検査を含む）
 - 同梱の ReSpec が各原稿から解決すること
-- 最新の版（`latest/`）の節が、原稿に id を持つこと
+- 最新バージョン（`latest/`）の節が、原稿に id を持つこと
 - 例の WARC レコードの `Content-Length` が、本文のバイト数と合うこと
-- 日本語訳の冒頭の版が、置き場の版と合うこと
+- 日本語訳の冒頭のバージョンが、置き場のバージョンと合うこと
 - PR が足した外のリンクが 200 を返すこと（PR を落とすのは、その PR が足したリンクだけ。外のサイトは
   この repo の変更と関わりなく応えなくなるので、全部のリンクは毎日の回 `.github/workflows/linkwatch.yml`
   が引き、切れた物・応えないサイトを赤にする。判定は `scripts/check-links.py`）。姉妹の仕様（[browserhive-warc-spec](https://github.com/uraitakahito/browserhive-warc-spec) など）の
-  新しい版を指す版は、指す先の PR が merge・公開されるまで linkcheck が赤になる（揺れではない）。PR は先に出してよいが、
+  新しいバージョンを指すバージョンは、指す先の PR が merge・公開されるまで linkcheck が赤になる（揺れではない）。PR は先に出してよいが、
   merge は、指す先の公開の後に linkcheck を流し直して緑にしてから
 - そのリンクの判定が、偽のサイトに当てた試験（`scripts/test-check-links.py`）を通ること
 
