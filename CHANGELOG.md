@@ -1,17 +1,17 @@
 # 変更履歴
 
-BrowserHive WACZ Profile の版ごとの変更。
+BrowserHive WACZ Profile のバージョンごとの変更。
 
-**版どうしは、そのままでは移らない。** パッケージは `conformsTo` で 1 つの版を名乗るので、
-前の版向けのパッケージが、そのまま次の版のパッケージになるわけではない。要求を変える版
-（WARC Profile を上げる版など）は後方互換ではない。任意の member を足すだけの版（1.29.0 など）では、
-前の版向けの読み手は、その member を認識しない member として無視できる。
-版ごとの互換は、各版の「互換」「後方互換の注」などの項に書く。
-BrowserHive は最新版しか出力しないが、古い版の文書は
+**バージョンどうしは、そのままでは移らない。** パッケージは `conformsTo` で 1 つのバージョンを名乗るので、
+前のバージョン向けのパッケージが、そのまま次のバージョンのパッケージになるわけではない。要求を変えるバージョン
+（WARC Profile を上げるバージョンなど）は後方互換ではない。任意の member を足すだけのバージョン（1.29.0 など）では、
+前のバージョン向けの読み手は、その member を認識しない member として無視できる。
+バージョンごとの互換は、各バージョンの「互換」「後方互換の注」などの項に書く。
+BrowserHive は最新バージョンしか出力しないが、古いバージョンの文書は
 それぞれの URL に残す —— 既存アーカイブの `conformsTo` がそこを指しており、消すと
 「何に適合していたか」を辿れなくなるため。
 
-| 版 | 日付 | 一言で |
+| バージョン | 日付 | 一言で |
 |---|---|---|
 | [1.41.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.41.0/) | 2026-12-31 | `build` の `version` を SemVer 2.0.0 の版の字にし、読み手の比べ方（順位は `+` の後ろを見ない・同じ build かは `revision` と組で見る）を定める |
 | [1.40.0](https://uraitakahito.github.io/browserhive-specs/wacz-profile/1.40.0/) | 2026-12-27 | `serviceWorkerScripts` を script ごとの object の配列にし、方針と伏せた文書の時は `url` を書かず、隠す値を置き換える（`crashedTargets` と同じ守り） |
